@@ -1,6 +1,5 @@
-import { fr } from "@/i18n/fr";
-import { PlaceholderScreen } from "@/ui/PlaceholderScreen";
+import { PlayScreen } from "@/features/play/PlayScreen";
 
 export default function PlayRoute() {
-  return <PlaceholderScreen title={fr.hunt.play} />;
+  return <PlayScreen />;
 }

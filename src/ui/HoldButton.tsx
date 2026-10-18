@@ -1,0 +1,59 @@
+import { useRef } from "react";
+import { Animated, Easing, Pressable, Text, View } from "react-native";
+import { palette } from "./palette";
+
+type HoldButtonProps = {
+  label: string;
+  /** Read by screen readers; explains that the button must be held. */
+  hint: string;
+  onComplete: () => void;
+  durationMs?: number;
+};
+
+/** Parental gate: the action runs only after a continuous press; releasing early cancels it. */
+export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldButtonProps) {
+  const progress = useRef(new Animated.Value(0)).current;
+
+  const start = () => {
+    Animated.timing(progress, {
+      toValue: 1,
+      duration: durationMs,
+      easing: Easing.linear,
+      useNativeDriver: false,
+    }).start(({ finished }) => {
+      if (finished) {
+        progress.setValue(0);
+        onComplete();
+      }
+    });
+  };
+  const cancel = () => {
+    progress.stopAnimation();
+    progress.setValue(0);
+  };
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      onPressIn={start}
+      onPressOut={cancel}
+      className="min-h-11 justify-center overflow-hidden rounded-card border border-night"
+    >
+      <Animated.View
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: 0,
+          backgroundColor: palette.mist,
+          width: progress.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }),
+        }}
+      />
+      <View className="items-center px-5 py-3">
+        <Text className="font-semibold text-base text-night">{label}</Text>
+      </View>
+    </Pressable>
+  );
+}

@@ -1,10 +1,11 @@
 import { NetworkStateType, useNetworkState } from "expo-network";
 import { Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
-import { substituteHero } from "@/domain/heroToken";
+import { heroAddress, substituteHero } from "@/domain/heroToken";
+import { spotLabel } from "@/domain/hunt";
 import { buildStoryContext } from "@/domain/storyContext";
 import { type BlockRef, isBlockEmpty } from "@/domain/storyEdits";
-import { HERO_TOKEN, type Hunt } from "@/domain/types";
+import { HERO_TOKEN } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { describeIssue } from "@/i18n/issues";
 import { useHuntDraft } from "@/state/huntDraftStore";
@@ -14,19 +15,6 @@ import { LinkButton } from "@/ui/LinkButton";
 import { Screen } from "@/ui/Screen";
 import { StoryBlockCard } from "./StoryBlockCard";
 import { type Busy, blockAt, emptyBlocks, useStoryGeneration } from "./useStoryGeneration";
-
-function heroFallback(hunt: Hunt): string {
-  const character = hunt.setup.character;
-  if (character?.kind === "custom") return character.label;
-  const option = SETUP_CATALOG.find((o) => o.id === character?.optionId);
-  return option?.defaultAddress ?? fr.story.heroFallback;
-}
-
-function spotLabel(hunt: Hunt, spotId: string): string {
-  const spot = hunt.houseMap.hidingSpots.find((s) => s.id === spotId);
-  const zone = hunt.houseMap.zones.find((z) => z.id === spot?.zoneId);
-  return [zone?.label, spot?.label].filter(Boolean).join(" · ");
-}
 
 const sameRef = (busy: Busy, ref: BlockRef) =>
   busy !== null &&
@@ -48,7 +36,7 @@ export function StoryScreen() {
   const canUseAi = Boolean(provider) && !offline && built.ok && busy === null;
   const { story } = hunt;
   const firstName = hunt.child.firstName;
-  const fallback = heroFallback(hunt);
+  const fallback = heroAddress(hunt, SETUP_CATALOG) ?? fr.story.heroFallback;
   const display = (text: string) => substituteHero(text, firstName, fallback);
   const editable = (text: string) => substituteHero(text, firstName, HERO_TOKEN);
   const missing = story ? emptyBlocks(hunt).length : 0;

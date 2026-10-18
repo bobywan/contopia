@@ -1,4 +1,23 @@
-import { containsHeroToken, retokenizeHero, substituteHero } from "./heroToken";
+import { buildHunt, CATALOG } from "@/test/factories";
+import { containsHeroToken, heroAddress, retokenizeHero, substituteHero } from "./heroToken";
+
+describe("heroAddress", () => {
+  it("uses the character's address, a custom role, or nothing", () => {
+    const hunt = buildHunt(3);
+    const withCharacter = (character: typeof hunt.setup.character) => ({
+      ...hunt,
+      setup: { ...hunt.setup, character },
+    });
+    expect(heroAddress(withCharacter({ kind: "catalog", optionId: "cabin-boy" }), CATALOG)).toBe(
+      "moussaillon",
+    );
+    expect(heroAddress(withCharacter({ kind: "custom", label: "Pilote" }), CATALOG)).toBe("Pilote");
+    expect(
+      heroAddress(withCharacter({ kind: "catalog", optionId: "explorer" }), CATALOG),
+    ).toBeNull();
+    expect(heroAddress(withCharacter(null), CATALOG)).toBeNull();
+  });
+});
 
 describe("retokenizeHero", () => {
   it("replaces the whole-word first name, whatever its case or accents", () => {

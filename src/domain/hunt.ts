@@ -23,6 +23,13 @@ export function createHunt(id: Id, now: IsoDateTime): Hunt {
   };
 }
 
+/** "Zone · hiding spot", as the parent named them. */
+export function spotLabel(hunt: Hunt, spotId: Id): string {
+  const spot = hunt.houseMap.hidingSpots.find((s) => s.id === spotId);
+  const zone = hunt.houseMap.zones.find((z) => z.id === spot?.zoneId);
+  return [zone?.label, spot?.label].filter(Boolean).join(" · ");
+}
+
 /** Empty title means "untitled"; the UI provides the fallback copy. */
 export function summarizeHunt(hunt: Hunt): HuntSummary {
   return {
