@@ -1,4 +1,23 @@
-import { containsHeroToken, substituteHero } from "./heroToken";
+import { containsHeroToken, retokenizeHero, substituteHero } from "./heroToken";
+
+describe("retokenizeHero", () => {
+  it("replaces the whole-word first name, whatever its case or accents", () => {
+    expect(retokenizeHero("Léa, bravo ! LEA et lea gagnent.", "Léa")).toBe(
+      "[[HERO]], bravo ! [[HERO]] et [[HERO]] gagnent.",
+    );
+  });
+
+  it("leaves words that merely contain the name and empty names alone", () => {
+    expect(retokenizeHero("Le Léandre de Léa", "Léa")).toBe("Le Léandre de [[HERO]]");
+    expect(retokenizeHero("Bravo Léa", null)).toBe("Bravo Léa");
+    expect(retokenizeHero("Bravo A", "A")).toBe("Bravo A");
+  });
+
+  it("is the inverse of substituteHero", () => {
+    const text = "[[HERO]], cherche sous le lit.";
+    expect(retokenizeHero(substituteHero(text, "Tom", "x"), "Tom")).toBe(text);
+  });
+});
 
 describe("substituteHero", () => {
   it("uses the first name when given", () => {
