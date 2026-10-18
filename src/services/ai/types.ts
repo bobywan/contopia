@@ -15,8 +15,6 @@ export interface ProviderDescriptor {
     streaming: boolean;
     jsonSchemaOutput: boolean;
   };
-  /** i18n key of the data-usage notice shown before the parent saves a key. */
-  dataUsageNoticeKey: string;
 }
 
 /** Passed per call and never retained by a provider instance. */
