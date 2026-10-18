@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import type { HuntSummary } from "@/domain/types";
 import { fr } from "@/i18n/fr";
@@ -17,11 +18,13 @@ function huntMeta(hunt: HuntSummary): string {
     .join(" · ");
 }
 
-export function HomeScreen() {
+/** `banner` lets the route mount another feature's card (install help) without a cross-feature import. */
+export function HomeScreen({ banner }: { banner?: ReactNode }) {
   const { hunts, notice, createHunt, importHunt, exportHunt } = useHuntLibrary();
 
   return (
     <Screen title={fr.home.title}>
+      {banner}
       <Button label={fr.home.newHunt} onPress={() => void createHunt()} />
       <Button label={fr.home.importHunt} variant="secondary" onPress={() => void importHunt()} />
 
