@@ -5,6 +5,6 @@ export const palette = {
   night: "#1F3A5F",
   treasure: "#E0A526",
   leaf: "#3F7D58",
-  coral: "#E4572E",
+  coral: "#B33A1F",
   mist: "#E7ECF2",
 } as const;
