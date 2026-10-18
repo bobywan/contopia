@@ -1,6 +1,5 @@
-import { fr } from "@/i18n/fr";
-import { PlaceholderScreen } from "@/ui/PlaceholderScreen";
+import { PrintScreen } from "@/features/print/PrintScreen";
 
 export default function PrintRoute() {
-  return <PlaceholderScreen title={fr.hunt.print} />;
+  return <PrintScreen />;
 }

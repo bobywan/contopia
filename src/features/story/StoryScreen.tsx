@@ -153,6 +153,10 @@ export function StoryScreen() {
                 href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
                 label={fr.story.play}
               />
+              <LinkButton
+                href={{ pathname: "/hunt/[huntId]/print", params: { huntId: hunt.id } }}
+                label={fr.hunt.print}
+              />
             </View>
           ) : null}
         </View>
