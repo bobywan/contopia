@@ -137,4 +137,27 @@
 
 **Conséquences :** Les mises à jour du boilerplate se reportent à la main, après comparaison.
 
+---
+
+## [2026-10-18] Une seule clé IA par appareil
+
+**Contexte :** Le parent configure un service d'IA ; il faut savoir lequel utiliser sans ajouter de stockage de réglages.
+
+**Décision :** Le `SecretStore` garde un seul identifiant `{ providerId, apiKey }`. Le service actif est celui de cette clé, avec le modèle par défaut de `providers/config.ts`. La clé n'est enregistrée qu'après un appel de vérification réussi.
+
+**Alternatives écartées :**
+- Une clé par service et un réglage « service actif » : un second stockage pour un cas rare
+
+**Conséquences :** Changer de service remplace la clé précédente. Le choix du modèle par le parent n'existe pas.
+
+---
+
+## [2026-10-18] Hôtes de la CSP lus dans la configuration des fournisseurs
+
+**Contexte :** Tout nouvel hôte sortant doit figurer dans `connect-src`.
+
+**Décision :** `scripts/build-web.mjs` importe `providers/config.ts` (suppression des types native de Node 24) et construit `connect-src` à partir des fournisseurs non réservés au dev. `config.ts` reste donc de la donnée pure, sans `__DEV__`.
+
+**Conséquences :** Ajouter un fournisseur met la CSP à jour automatiquement ; Ollama n'y figure jamais.
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->
