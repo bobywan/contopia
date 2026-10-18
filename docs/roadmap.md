@@ -67,6 +67,18 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 
 **Sortie :** une chasse valide (paramétrage complet + parcours conforme) se crée en moins de cinq minutes sur les trois cibles.
 
+**État (18/10/2026) :**
+
+- Fait : 8 univers génériques avec rôles, compagnons et quêtes compatibles, choix libre « Autre… » ;
+  pictogrammes `@expo/vector-icons` (Material Community, police embarquée, hors ligne) ;
+  cartes animées (Reanimated, mouvement réduit du système respecté) ; terrain, pièces et cachettes suggérées
+  (sans appareil électrique, eau ni hauteur), trésor, parcours ordonné avec boutons monter/descendre ;
+  bornes d'étapes du profil d'âge ; alertes `privacyLint` sous chaque libellé ; prénom facultatif local.
+- Vérifié : 71 tests ; dans Chrome, chasse complète (paramétrage + 4 étapes) créée, alerte prénom affichée,
+  tout est restauré après rechargement ; `aria-checked` exposé, pictogrammes masqués aux lecteurs d'écran.
+- Reste : mesurer le parcours sur iOS et Android (Expo Go) ; renommer une pièce ou une cachette et la note
+  privée du parent (`parentNote`) n'ont pas encore d'interface.
+
 ## Sprint 3 – Couche IA
 
 **But :** un fournisseur gratuit produit des lignes validées en streaming.
