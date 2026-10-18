@@ -22,8 +22,8 @@ alwaysApply: false
 ## Avant de commiter
 
 1. `npm run check` — lint + format + imports
-2. `npm run typecheck` — vérification TypeScript
-3. `npm run build` — vérification que le build passe (si impactant)
+2. `npm run verify` — typecheck + `biome ci` + tests
+3. `npm run build` — export Web, si le changement touche la config ou les dépendances
 
 ## Ne jamais commiter
 

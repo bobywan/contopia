@@ -1,0 +1,15 @@
+---
+description: Local persistence, migrations and export/import
+globs: src/services/persistence/**
+alwaysApply: false
+---
+
+# Persistence
+
+- `HuntRepository` interface: `list(): HuntSummary[]`, `get(id)`, `save(hunt)`, `remove(id)`, plus play-session get/save.
+- Native: expo-sqlite, one `hunts` table (`id`, `schema_version`, `updated_at`, `summary_json`, `document_json`).
+- Web: IndexedDB through `idb`, same logical shape; call `navigator.storage.persist()` on first save.
+- Every read goes through `migrate(raw)` then Zod parse; a document that fails parsing is kept aside, never deleted.
+- Migrations are pure functions `vN -> vN+1`, tested with fixture documents of each past version.
+- Export/import is a JSON file `{ format: 'contopia-hunt', schemaVersion, hunt }`; it never contains settings or keys.
+- No business rule here: the repository stores what it is given.

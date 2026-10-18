@@ -1,0 +1,17 @@
+{
+  "short_name": "Contopia",
+  "name": "Contopia – chasses au trésor à la maison",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1F3A5F",
+  "background_color": "#FFF8EC"
+}

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,7 +7,16 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!out", "!coverage"]
+    "includes": [
+      "**",
+      "!node_modules",
+      "!dist",
+      "!coverage",
+      "!.expo",
+      "!ios",
+      "!android",
+      "!expo-env.d.ts"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -18,7 +27,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "noUnusedVariables": "warn",
         "noUnusedImports": "warn"
@@ -28,6 +37,15 @@
       },
       "suspicious": {
         "noExplicitAny": "error"
+      },
+      "nursery": {
+        "useSortedClasses": {
+          "level": "warn",
+          "fix": "safe",
+          "options": {
+            "attributes": ["className", "contentContainerClassName"]
+          }
+        }
       }
     }
   },
@@ -39,11 +57,352 @@
       }
     }
   },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
       "trailingCommas": "all",
       "semicolons": "always"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["global.css"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUnknownAtRules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/**",
+                      "@/state/**",
+                      "@/services/**",
+                      "@/app/**",
+                      "@/ui/**",
+                      "react",
+                      "react-native",
+                      "react-native-*",
+                      "expo",
+                      "expo-*",
+                      "@expo/*"
+                    ],
+                    "message": "domain is pure TypeScript: no UI, state, services or platform imports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/services/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "@/state/**", "@/app/**", "@/ui/**"],
+                    "message": "services may only depend on domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/state/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "@/app/**", "@/ui/**"],
+                    "message": "state may depend on domain and services only."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/**", "@/state/**", "@/services/**", "@/app/**"],
+                    "message": "ui holds presentational components only."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/setup/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/house-map/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/story/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/play/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/print/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/settings/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/pwa/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/dev-tools/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/dev-tools/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

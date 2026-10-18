@@ -1,0 +1,17 @@
+---
+description: UI, NativeWind styling, animations and accessibility
+globs: src/features/**,src/ui/**,src/app/**
+alwaysApply: false
+---
+
+# UI and styling
+
+- Style with NativeWind classes and tokens from `tailwind.config.js`; no inline hex colours.
+- No `Platform.OS` in features; platform differences belong in services or `.web.tsx` / `.native.tsx` components.
+- Choice cards: Reanimated transforms only (scale, rotate, opacity), 150–250 ms, spring without bounce overshoot.
+  Respect `useReducedMotion()`: replace motion with an opacity change.
+- Touch targets ≥ 44 pt, visible focus on web, `accessibilityRole` and French `accessibilityLabel` on every control.
+- Every screen works offline; AI actions are disabled with an explanation when `useOnline()` is false.
+- During streaming, render steps as they arrive and keep already-received content editable.
+- Play mode is full screen, high contrast, large type; exiting it goes through `ui/ParentalGate`.
+- Copy comes from `src/i18n/fr.ts`.
