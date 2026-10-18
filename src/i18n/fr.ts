@@ -169,6 +169,16 @@ export const fr = {
     quitHint: "Maintiens le bouton appuyé 3 secondes pour quitter.",
     saveFailed: "La progression n’a pas pu être enregistrée sur l’appareil.",
   },
+  pwa: {
+    updateReady: "Une nouvelle version de Contopia est disponible.",
+    update: "Mettre à jour",
+    installTitle: "Installer Contopia",
+    installHelp: "Ajoute l’app à ton écran d’accueil pour jouer même sans connexion.",
+    installIos:
+      "Dans Safari, touche le bouton Partager puis « Sur l’écran d’accueil » : l’app fonctionnera même sans connexion.",
+    install: "Installer l’app",
+    dismiss: "Masquer",
+  },
   settings: {
     title: "Réglages",
     aiProvider: "Fournisseur d’IA",

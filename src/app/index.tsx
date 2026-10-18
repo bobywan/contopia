@@ -1,5 +1,6 @@
 import { HomeScreen } from "@/features/home/HomeScreen";
+import { InstallHelp } from "@/features/pwa/InstallHelp";
 
 export default function HomeRoute() {
-  return <HomeScreen />;
+  return <HomeScreen banner={<InstallHelp />} />;
 }
