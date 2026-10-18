@@ -1,6 +1,5 @@
-import { fr } from "@/i18n/fr";
-import { PlaceholderScreen } from "@/ui/PlaceholderScreen";
+import { SetupScreen } from "@/features/setup/SetupScreen";
 
 export default function SetupRoute() {
-  return <PlaceholderScreen title={fr.hunt.setup} />;
+  return <SetupScreen />;
 }

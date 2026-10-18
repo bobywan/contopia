@@ -1,6 +1,5 @@
 import type { Hunt, PlaySession } from "@/domain/types";
 import type { HuntRepository } from "@/services/persistence/types";
-import { CATALOG } from "@/test/factories";
 import { startAutosave } from "./autosave";
 import { useHuntDraft } from "./huntDraftStore";
 
@@ -43,7 +42,7 @@ describe("hunt draft lifecycle", () => {
     const id = await store.createDraft();
     expect(stored.has(id)).toBe(true);
 
-    store.selectSetupOption("theme", { kind: "catalog", optionId: "pirates" }, CATALOG);
+    store.selectSetupOption("theme", { kind: "catalog", optionId: "pirates" });
     store.setAgeBand("age7to9");
     expect(useHuntDraft.getState().saveState).toBe("pending");
     const edited = useHuntDraft.getState().hunt;

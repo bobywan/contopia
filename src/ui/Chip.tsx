@@ -1,0 +1,42 @@
+import { Pressable, Text } from "react-native";
+import { Pictogram } from "./Pictogram";
+import { palette } from "./palette";
+
+type ChipProps = {
+  label: string;
+  onPress: () => void;
+  selected?: boolean;
+  pictogram?: string;
+  accessibilityRole?: "radio" | "button";
+};
+
+export function Chip({
+  label,
+  onPress,
+  selected = false,
+  pictogram,
+  accessibilityRole = "radio",
+}: ChipProps) {
+  return (
+    <Pressable
+      accessibilityRole={accessibilityRole}
+      accessibilityLabel={label}
+      aria-checked={accessibilityRole === "radio" ? selected : undefined}
+      onPress={onPress}
+      className={`min-h-11 flex-row items-center gap-2 rounded-full border px-4 py-2 active:opacity-80 ${
+        selected ? "border-night bg-night" : "border-night/30 bg-white"
+      }`}
+    >
+      {pictogram ? (
+        <Pictogram
+          name={pictogram}
+          size={18}
+          color={selected ? palette.parchment : palette.night}
+        />
+      ) : null}
+      <Text className={`text-sm ${selected ? "font-semibold text-parchment" : "text-night"}`}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}

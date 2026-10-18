@@ -1,0 +1,96 @@
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { View } from "react-native";
+import { zonePresetsForTerrain } from "@/domain/catalog/housePresets";
+import type { SpotLocation, Terrain } from "@/domain/types";
+import { fr } from "@/i18n/fr";
+import { useHuntDraft } from "@/state/huntDraftStore";
+import { Button } from "@/ui/Button";
+import { Chip } from "@/ui/Chip";
+import { InlineForm } from "@/ui/InlineForm";
+import { Screen } from "@/ui/Screen";
+import { Section } from "@/ui/Section";
+import { RouteList } from "./RouteList";
+import { ZoneCard } from "./ZoneCard";
+
+const TERRAINS: readonly Terrain[] = ["indoor", "garden", "mixed"];
+const LOCATIONS: readonly SpotLocation[] = ["indoor", "outdoor"];
+
+export function HouseMapScreen() {
+  const router = useRouter();
+  const hunt = useHuntDraft((s) => s.hunt);
+  const setTerrain = useHuntDraft((s) => s.setTerrain);
+  const addZone = useHuntDraft((s) => s.addZone);
+  const [customLocation, setCustomLocation] = useState<SpotLocation>("indoor");
+  if (!hunt) return null;
+
+  const { terrain, zones } = hunt.houseMap;
+  const usedPresets = new Set(zones.map((z) => z.presetId));
+  const presets = zonePresetsForTerrain(terrain).filter((p) => !usedPresets.has(p.id));
+  const location: SpotLocation =
+    terrain === "garden" ? "outdoor" : terrain === "indoor" ? "indoor" : customLocation;
+
+  return (
+    <Screen title={fr.map.title}>
+      <Section title={fr.map.terrain}>
+        <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
+          {TERRAINS.map((t) => (
+            <Chip
+              key={t}
+              label={fr.map.terrains[t]}
+              selected={terrain === t}
+              onPress={() => setTerrain(t)}
+            />
+          ))}
+        </View>
+      </Section>
+
+      {terrain ? (
+        <Section title={fr.map.zones}>
+          {presets.length > 0 ? (
+            <View className="flex-row flex-wrap gap-2">
+              {presets.map((preset) => (
+                <Chip
+                  key={preset.id}
+                  accessibilityRole="button"
+                  label={`+ ${preset.label}`}
+                  pictogram={preset.pictogramId}
+                  onPress={() => addZone(preset.label, preset.location, preset.id)}
+                />
+              ))}
+            </View>
+          ) : null}
+          {terrain === "mixed" ? (
+            <View accessibilityRole="radiogroup" className="flex-row gap-2">
+              {LOCATIONS.map((l) => (
+                <Chip
+                  key={l}
+                  label={fr.map.locations[l]}
+                  selected={customLocation === l}
+                  onPress={() => setCustomLocation(l)}
+                />
+              ))}
+            </View>
+          ) : null}
+          <InlineForm
+            placeholder={fr.map.customZonePlaceholder}
+            submitLabel={fr.common.add}
+            onSubmit={(label) => addZone(label, location, null)}
+          />
+          {zones.map((zone) => (
+            <ZoneCard key={zone.id} zone={zone} hunt={hunt} />
+          ))}
+        </Section>
+      ) : null}
+
+      <RouteList hunt={hunt} />
+
+      <Button
+        label={fr.map.next}
+        onPress={() =>
+          router.push({ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } })
+        }
+      />
+    </Screen>
+  );
+}
