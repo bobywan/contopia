@@ -190,7 +190,8 @@
                       "@/features/print/**",
                       "@/features/settings/**",
                       "@/features/pwa/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -219,7 +220,8 @@
                       "@/features/print/**",
                       "@/features/settings/**",
                       "@/features/pwa/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -248,7 +250,8 @@
                       "@/features/print/**",
                       "@/features/settings/**",
                       "@/features/pwa/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -277,7 +280,8 @@
                       "@/features/print/**",
                       "@/features/settings/**",
                       "@/features/pwa/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -306,7 +310,8 @@
                       "@/features/play/**",
                       "@/features/settings/**",
                       "@/features/pwa/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -335,7 +340,8 @@
                       "@/features/play/**",
                       "@/features/print/**",
                       "@/features/pwa/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -364,7 +370,8 @@
                       "@/features/play/**",
                       "@/features/print/**",
                       "@/features/settings/**",
-                      "@/features/dev-tools/**"
+                      "@/features/dev-tools/**",
+                      "@/features/home/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
@@ -393,7 +400,38 @@
                       "@/features/play/**",
                       "@/features/print/**",
                       "@/features/settings/**",
-                      "@/features/pwa/**"
+                      "@/features/pwa/**",
+                      "@/features/home/**"
+                    ],
+                    "message": "features never import routes or another feature; move shared code to ui or domain."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/home/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/setup/**",
+                      "@/features/house-map/**",
+                      "@/features/story/**",
+                      "@/features/play/**",
+                      "@/features/print/**",
+                      "@/features/settings/**",
+                      "@/features/pwa/**",
+                      "@/features/dev-tools/**"
                     ],
                     "message": "features never import routes or another feature; move shared code to ui or domain."
                   }
