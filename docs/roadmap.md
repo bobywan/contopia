@@ -174,5 +174,8 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
   explicite) et partage PDF. Les cartes enfant n’ont jamais la réponse, les indices ni les notes
   du parent. Vérifié : 123 tests + instantané HTML ; Chrome (build de production) : écran d’impression,
   génération du kit, CSP respectée, aperçu des cartes / route / diplôme.
-- 6b à faire : passe accessibilité, fiches store, relecture des conditions d’usage des clés
-  gratuites, déploiement PWA et builds bêta. Impression réelle et rendu iOS/Android à essayer.
+- 6b (web) : page Vie privée (app + `privacy.html`), notices fournisseurs relues (Gemini EEE /
+  facturation, Groq développeurs, OpenRouter modèles gratuits), contraste et focus clavier,
+  `vercel.json` + job de deploy sur `main` (skip si secrets absents). Stores / EAS hors PR.
+- Reste : brancher le projet Vercel (secrets GitHub), essai impression réelle, iOS/Android,
+  TestFlight / Play plus tard.

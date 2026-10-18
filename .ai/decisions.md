@@ -226,4 +226,30 @@ dessine déjà ses pages.
 
 **Conséquences :** Sans ce réglage, les cartes A6 seraient écrasées sur du Letter.
 
+---
+
+## [2026-10-18] Notices IA alignées sur les conditions d’octobre 2026
+
+**Contexte :** Une appli proposée à des parents en France (EEE), clé collée par le parent.
+
+**Décision :**
+- Gemini : en EEE Google demande un projet facturé pour un client API ; les textes ne servent alors
+  pas à l’entraînement. Hors EEE, l’offre gratuite sans facturation peut améliorer les produits.
+  Titulaire de la clé : 18 ans. L’enfant n’appelle pas le modèle.
+- Groq Cloud : « not for consumer use », 18 ans ; pas d’entraînement annoncé sur les prompts.
+- OpenRouter gratuit : l’hébergeur du modèle peut conserver / entraîner.
+
+Les notices dans Réglages reprennent ces points, sans copier les contrats.
+
+---
+
+## [2026-10-18] Déploiement Vercel après CI, secrets optionnels
+
+**Contexte :** PWA à publier ; le compte Vercel n’est pas dans le dépôt.
+
+**Décision :** `vercel.json` (rewrite SPA) et un job GitHub sur `main` après un `ci` vert. Si
+`VERCEL_TOKEN` / `ORG_ID` / `PROJECT_ID` manquent, le job se termine sans échec.
+
+**Conséquences :** Tant que les secrets ne sont pas posés, `main` est vert mais rien n’est en ligne.
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->
