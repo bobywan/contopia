@@ -91,6 +91,23 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 
 **Sortie :** une histoire complète arrive ligne par ligne pour chaque tranche d'âge avec Gemini et Groq ; les tests du parseur couvrent sorties tronquées, enveloppées de Markdown et désordonnées.
 
+**État (18/10/2026) :**
+
+- Fait : `SecretStore` (Keychain/Keystore sur mobile, AES-GCM avec clé WebCrypto non exportable sur le Web,
+  mode « session » en mémoire) ; une seule clé par appareil, changer de service la remplace ;
+  fournisseurs Gemini (`gemini-3.8-flash`, réflexion `LOW`), Groq (`openai/gpt-oss-120b`, `reasoning_effort: low`),
+  OpenRouter (`google/gemma-4-31b-it:free`) et Ollama (dev seulement), identifiants vérifiés dans les docs ;
+  mapping des erreurs HTTP et en cours de flux, 2 nouvelles tentatives au plus (`Retry-After` respecté),
+  repli non-streaming si le flux échoue avant toute ligne ; parseur JSON Lines tolérant ;
+  validation Zod + `contentChecks` de chaque ligne ; prompts de tâche ; écran « Fournisseur d'IA »
+  avec assistant de clé et avis sur les données ; CSP injectée par `scripts/build-web.mjs` ;
+  écran dev « Test de génération » à la place du spike.
+- Vérifié : 93 tests ; dans Chrome (build de production), CSP sans violation et hôte inconnu bloqué ;
+  en dev avec un faux serveur Ollama, clé chiffrée dans IndexedDB, conservée ou non selon le choix,
+  histoire reçue en streaming et validée ligne par ligne, seule la `StoryContext` envoyée.
+- Reste : essai réel avec une clé Gemini et une clé Groq sur les trois tranches d'âge (écran dev) ;
+  ajuster les prompts et remplacer les fixtures par des sorties réelles ; essai sur iOS et Android.
+
 ## Sprint 4 – Phase 3 (co-création de l'histoire)
 
 **But :** le parent obtient une histoire qu'il a relue et validée.
