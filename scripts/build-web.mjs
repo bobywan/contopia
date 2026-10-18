@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { fr } from "../src/i18n/fr.ts";
 import { productionOrigins } from "../src/services/ai/providers/config.ts";
 
 const csp = [
@@ -29,6 +30,17 @@ writeFileSync(
   html.replace("<head>", `<head><meta http-equiv="Content-Security-Policy" content="${csp}" />`),
 );
 console.log(`CSP injected into ${file}`);
+
+const escapeHtml = (text) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const privacyBody = fr.privacy.sections
+  .map((section) => `<h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>`)
+  .join("");
+writeFileSync(
+  "dist/privacy.html",
+  `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(fr.privacy.title)} – Contopia</title><style>body{font-family:-apple-system,"Segoe UI",sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#1F2933;background:#FFF8EC;line-height:1.5}h1,h2{color:#1F3A5F}a{color:#1F3A5F}</style></head><body><h1>${escapeHtml(fr.privacy.title)}</h1><p>${escapeHtml(fr.privacy.updated)}</p>${privacyBody}<p><a href="/">${escapeHtml(fr.notFound.backHome)}</a></p></body></html>`,
+);
+console.log("privacy.html written");
 
 // Service worker: precaches every exported file; its version is a hash of their contents.
 const SKIPPED = new Set(["sw.js", "metadata.json"]);
