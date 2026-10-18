@@ -1,0 +1,30 @@
+---
+description: LLM provider layer, streaming and error handling
+globs: src/services/ai/**
+alwaysApply: false
+---
+
+# AI services
+
+Contract: `src/services/ai/types.ts` (`LlmProvider`, `StoryService`, `LlmError`, `ModelLine`).
+
+## Providers
+- `gemini.ts` (native Gemini API, default) and `openaiCompatible.ts` (groq, openrouter, ollama).
+- Model ids, base URLs and capabilities live in `providers/config.ts` only.
+- `ollama` is registered only when `__DEV__`; it must never be reachable in production builds.
+- No vendor SDK: plain HTTP through `transport/streamFetch` (`expo/fetch` on native, `fetch` on web).
+
+## Streaming
+- Parse SSE with `transport/sse.ts`, then JSON Lines with `parsing/jsonLines.ts`.
+- Validate each complete line with Zod and `domain/contentChecks.ts`; emit `line` or `lineRejected`.
+- On transport failure before any line, retry once in non-streaming mode with `responseFormat: jsonSchema` when supported.
+- Always honour `AbortSignal`; leaving the story screen aborts the request.
+
+## Errors
+- Map every HTTP/provider failure to an `LlmErrorCode`; UI shows French copy per code.
+- `rateLimited` respects `retryAfterMs`; at most 2 automatic retries with backoff.
+- Error messages and logs never include the key, headers or prompt text.
+
+## Budget
+Free tiers have low tokens-per-minute: keep the system prompt compact, prefer per-step
+regeneration, set the model's thinking/reasoning budget to the minimum the docs allow.

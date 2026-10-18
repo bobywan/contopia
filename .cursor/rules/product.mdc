@@ -1,0 +1,29 @@
+---
+description: Product context, language conventions and first-increment scope
+alwaysApply: true
+---
+
+# Product: home treasure hunt builder
+
+A parent builds, on their own device, an immersive treasure hunt for a child:
+setup tree → house map → story co-written with an LLM → play as game master → printable kit.
+One Expo codebase for Web (real client, installable PWA), iOS and Android.
+
+## Language
+
+- Everything the user or child reads is French: UI strings, generated stories, PDF.
+- Code, file names, identifiers, commits and code comments are English.
+- UI strings live in `src/i18n/fr.ts`; never inline French copy in components.
+
+## First increment scope
+
+In: local hunt creation, story generation, editing, local save, offline replay, PDF kit, parent play mode.
+Out (do not add, do not scaffold): accounts, cloud sync, backend/proxy, multiplayer, GPS, AR,
+image generation, store/payments, analytics, React Query.
+
+## Non-negotiables
+
+- Offline-first: anything except AI generation works with no network.
+- No API key in the repo, the bundle, `app.config.ts` or any `EXPO_PUBLIC_*` variable.
+- The parent validates every generated text before the child sees it.
+- See `privacy-ai.mdc` before touching anything that leaves the device.

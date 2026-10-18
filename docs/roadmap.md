@@ -1,0 +1,104 @@
+# Roadmap – premier incrément
+
+Hypothèse de cadence : un sprint ≈ une semaine pour un développeur assisté par Cursor.
+Chaque sprint se termine par un critère de sortie vérifiable sur les trois cibles (Web, iOS, Android) sauf mention contraire.
+
+Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/domain/ageProfiles.ts`,
+`src/services/ai/types.ts`, `src/services/ai/prompts/system.ts`, `.cursor/rules/`.
+
+---
+
+## Sprint 0 – Socle multiplateforme
+
+**But :** une coquille Expo qui démarre partout, avec les garde-fous en place.
+
+- Projet Expo (SDK à vérifier le jour J) avec Expo Router dans `src/app/`, TypeScript strict, alias `@/`.
+- Sortie Web en SPA, manifeste PWA minimal.
+- NativeWind configuré (compatibilité NativeWind / Tailwind / Reanimated vérifiée dans la doc officielle).
+- Biome (lint, format, frontières entre couches) ; Jest (`jest-expo`) ; scripts `typecheck`, `lint`, `test`.
+- `.gitignore` couvrant `.env*`, scan de secrets dans la CI (gitleaks ou équivalent).
+- Routes vides de l'arborescence cible, `src/i18n/fr.ts`, polices embarquées.
+- **Spike streaming** : appel de démonstration en streaming via `expo/fetch` (natif) et `fetch` (Web) vers un fournisseur gratuit, clé saisie à la main, rien de persisté.
+
+**Sortie :** l'app démarre sur Web, simulateur iOS et émulateur Android ; CI verte ; le spike affiche un flux de texte sur les trois cibles.
+
+**État (18/10/2026) :**
+
+- Fait : Expo SDK 57 (SDK 58 sorti le 14/10 mais NativeWind stable 4.2.7 ne le supporte pas encore), Node 24 LTS,
+  Expo Router en SPA, NativeWind 4 + Tailwind 3, Biome avec frontières de couches vérifiées, Jest,
+  routes vides, `fr.ts`, manifeste PWA, écran de spike streaming (`/dev/streaming`, dev uniquement),
+  intégration de l'environnement IA du boilerplate, CI GitHub Actions (Biome, types, tests, versions Expo,
+  export Web, gitleaks).
+- Vérifié : `npm run verify` vert (10 tests), export Web de production et rendu dans Chrome, écran de spike en dev Web.
+- Reste : exécuter le spike avec une vraie clé sur Web, iOS et Android (Expo Go SDK 57 sur téléphone, aucun simulateur
+  sur la machine actuelle) ; polices embarquées (sprint 2, avec la charte graphique).
+
+## Sprint 1 – Domaine et persistance
+
+**But :** le document `Hunt` vit, se valide et survit au redémarrage.
+
+- `schemas.ts` (Zod) alignés sur `types.ts` avec vérification de type.
+- Règles pures : `setupRules`, `routeRules`, `storyRules`, `storyContext`, `heroToken`, `privacyLint`, `contentChecks`.
+- `HuntRepository` natif (expo-sqlite) et Web (IndexedDB), migrations, `navigator.storage.persist()`.
+- `huntDraftStore` + `autosave`, écran d'accueil listant les chasses.
+- Export/import JSON.
+
+**Sortie :** tests unitaires du domaine verts ; une chasse créée, fermée, rouverte est identique ; export puis import sur une autre plateforme fonctionne.
+
+## Sprint 2 – Phases 1 et 2 (paramétrage et carte)
+
+**But :** le parent compose une chasse complète sans IA.
+
+- Catalogue d'archétypes (thèmes, personnages, compagnons, quêtes) sans nom sous licence, champ « thème libre ».
+- Grille de cartes illustrées animées (Reanimated, mouvement réduit respecté).
+- Terrain, zones, cachettes avec suggestions, cachette finale, construction du parcours.
+- Bornes d'étapes issues du profil d'âge, alertes du `privacyLint` sur les libellés.
+
+**Sortie :** une chasse valide (paramétrage complet + parcours conforme) se crée en moins de cinq minutes sur les trois cibles.
+
+## Sprint 3 – Couche IA
+
+**But :** un fournisseur gratuit produit des lignes validées en streaming.
+
+- `SecretStore` natif (expo-secure-store) et Web (WebCrypto + IndexedDB, mode session).
+- Assistant « Obtenir une clé gratuite » pour Gemini et Groq, test de clé, avis sur l'usage des données.
+- Fournisseurs `gemini`, `openaiCompatible` (groq, openrouter, ollama en dev seulement), `config.ts` avec identifiants vérifiés.
+- Transport SSE, parseur JSON Lines, repli non-streaming, mapping des erreurs, CSP `connect-src`.
+- Prompts de tâche (`generateStory`, `regenerateStep`, `refineStep`) et fixtures de sorties réelles.
+
+**Sortie :** une histoire complète arrive ligne par ligne pour chaque tranche d'âge avec Gemini et Groq ; les tests du parseur couvrent sorties tronquées, enveloppées de Markdown et désordonnées.
+
+## Sprint 4 – Phase 3 (co-création de l'histoire)
+
+**But :** le parent obtient une histoire qu'il a relue et validée.
+
+- Écran histoire : affichage progressif, statuts, éditer, régénérer, affiner, revenir à une version, réordonner.
+- Étapes marquées `stale` après réordonnancement ou modification amont, sans écrasement des textes du parent.
+- Barrière de validation : passage à `ready` seulement si tout est validé.
+- Hors ligne : actions IA désactivées avec explication, édition manuelle toujours possible.
+
+**Sortie :** parcours complet création → histoire validée sur les trois cibles ; coupure réseau pendant un streaming gérée sans perte.
+
+## Sprint 5 – Mode parent et PWA hors ligne
+
+**But :** jouer la partie sans réseau, y compris sur le Web.
+
+- Mode maître du jeu : étape courante, réponse pour le parent, indices progressifs avec délai, écran maintenu allumé, reprise de session.
+- `ParentalGate` pour quitter le jeu et accéder aux réglages.
+- Service worker (cache du shell, des polices, des SVG, repli de navigation vers `index.html`), bandeau de mise à jour, aide à l'installation iOS.
+- Script de build Web : export, injection de la CSP dans `dist/index.html`, génération du service worker ; réécriture SPA côté hébergeur.
+- Test Playwright : hors ligne → rechargement → rejeu.
+
+**Sortie :** une chasse `ready` se joue de bout en bout en mode avion sur iOS, Android et la PWA installée.
+
+## Sprint 6 – Kit imprimable et finition
+
+**But :** un kit prêt à découper, et une app prête pour une bêta.
+
+- `renderPrintKit` : cartes d'indices, diplôme, feuille de route, page de test d'alignement.
+- Impression native (expo-print + partage) et Web (iframe + `print()`), consignes de marges sur le Web.
+- Tests visuels sur WKWebView, WebView Android, Chrome, Safari, Firefox.
+- Passe accessibilité, textes d'interface, fiches store (catégorie Famille, audience adulte, déclarations de confidentialité).
+- Relecture des conditions d'utilisation des fournisseurs (usage grand public des clés gratuites).
+
+**Sortie :** kit imprimé en A4 sur les trois cibles avec cartes alignées aux traits de coupe ; build bêta TestFlight / test interne Play et PWA déployée.

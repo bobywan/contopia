@@ -7,11 +7,10 @@
 
 ## Objectif du projet
 
-<!-- Décris en 2-3 phrases ce que ce projet fait et pourquoi il existe. -->
-
-boby-boilerplate est un template Next.js (App Router) fullstack, prêt à l'emploi.
-Il sert de base réutilisable pour démarrer rapidement de nouveaux projets web modernes
-avec une configuration IA avancée intégrée.
+Contopia aide un parent à créer une chasse au trésor immersive pour son enfant, à la maison.
+Le parent choisit un univers (arbre de choix), cartographie les pièces et cachettes, co-écrit l'histoire
+et les énigmes avec un modèle de langage, imprime un kit PDF, puis anime la partie en mode maître du jeu.
+Cible : Web (PWA hors ligne), iOS et Android. Catégorie store : Famille.
 
 ---
 
@@ -19,40 +18,50 @@ avec une configuration IA avancée intégrée.
 
 | Outil | Version | Rôle |
 |-------|---------|------|
-| Next.js | 16 (App Router) | Framework fullstack |
-| React | 19 | UI |
-| TypeScript | 5 (strict) | Typage |
-| Tailwind CSS | v4 | Styles (via CSS, sans config file) |
-| BiomeJS | v2 | Lint + format (remplace ESLint + Prettier) |
-| Node.js | 24 LTS | Runtime |
+| Expo SDK | 57 | Plateforme (SDK 58 écarté : NativeWind stable non compatible) |
+| React Native / React | 0.86 / 19.2 | UI |
+| Expo Router | 57 | Routes dans `src/app`, `typedRoutes`, web en `single` (SPA) |
+| NativeWind / Tailwind | 4.2 / 3.4 | Styles, `darkMode: 'class'` |
+| Zustand + Immer, Zod | — | État, validation |
+| TypeScript | 6 (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | Typage |
+| Biome | 2.5 | Lint, format, frontières entre couches |
+| Jest (`jest-expo`) | — | Tests |
+| Node.js | 24 LTS | Outillage |
 
 ---
 
 ## Architecture
 
 ```
-app/                    # App Router — pages, layouts, routes
-public/                 # Assets statiques
-scripts/                # Scripts utilitaires (init, sync, dev)
-.cursor/                # Configuration Cursor + règles IA
-.ai/                    # Mémoire projet IA (ce dossier)
-.github/workflows/      # CI GitHub Actions
+src/app/        # Routes, écrans fins
+src/features/   # setup, house-map, story, play, print, settings, pwa, dev-tools
+src/state/      # Stores Zustand
+src/services/   # ai (fournisseurs, prompts, transport), persistance, clé API
+src/domain/     # Types et règles métier, TypeScript pur
+src/ui/         # Composants partagés
+src/i18n/       # Textes français
 ```
 
 **Principes :**
-- Server Components par défaut — `"use client"` uniquement si nécessaire
-- Imports internes via l'alias `@/`
-- Pas de `var`, pas d'`any` explicite
+- Dépendances `app → features → state → services → domain`, appliquées par Biome (`overrides`).
+- Pas d'import entre features. Le domaine n'importe ni React ni Expo.
+- Fichier sans suffixe = web, `.native.ts` = iOS/Android.
+- Produit en français, code et identifiants en anglais.
 
 ---
 
 ## Contraintes métier
 
-<!-- Liste les contraintes non techniques qui influencent le code. -->
-
-- Le boilerplate doit rester utilisable pour plusieurs types de projets : web apps, APIs, scripts, Docker
-- Aucune dépendance inutile — préférer les solutions natives
-- Configuration portable : pas de secrets hardcodés, tout via `.env.local`
+- Aucune clé API dans le dépôt ni le bundle : le parent fournit sa clé, stockée sur l'appareil
+  (expo-secure-store sur mobile, WebCrypto + IndexedDB ou session sur le web).
+- Le modèle ne reçoit qu'un `StoryContext` en liste blanche : pièce, cachette, thème, âge, ton.
+  Jamais d'adresse, nom de famille, photo, géolocalisation, ni `parentNote`.
+- Prénom optionnel, exclu de l'appel par défaut : jeton `[[HERO]]` substitué localement.
+- Le parent valide tout texte avant que l'enfant le voie.
+- IA gratuite d'abord : Gemini (`gemini-3.8-flash`) par défaut, Groq et OpenRouter en alternative,
+  Ollama en développement uniquement.
+- Hors périmètre : comptes, synchronisation, multijoueur, GPS, AR, génération d'images, boutique,
+  analytics nominatifs.
 
 ---
 
@@ -60,27 +69,19 @@ scripts/                # Scripts utilitaires (init, sync, dev)
 
 | Outil | Rôle |
 |-------|------|
-| Context Mode | Serveur MCP — protection de la fenêtre de contexte, session persistante |
-| Headroom | Serveur MCP — compression de contexte (60-95% de tokens économisés) |
-| Serena | Serveur MCP — navigation symbolique IDE (find refs, rename cross-file, refactoring LSP) |
-| Ponytail | Règle Cursor — mode "lazy senior dev" (YAGNI ladder) |
-| Règles 00-06 | Règles Cursor — comportement de l'agent, qualité, sécurité, git, Docker |
+| Context Mode | MCP — protection de la fenêtre de contexte, session persistante |
+| Headroom | MCP — compression de contexte |
+| Serena | MCP — navigation symbolique (références, renommage) |
+| Ponytail | Règle Cursor — YAGNI ladder |
+| Règles `.cursor/rules/` | Générales (00-06), produit, stack, architecture, vie privée, et par dossier |
 
 ---
 
 ## Points d'entrée importants
 
-- `npm run dev` — lance le serveur de développement
-- `npm run init-project` — initialise un nouveau projet depuis le boilerplate
-- `npm run sync` — synchronise les configs depuis le boilerplate distant
-- `npm run check` — lint + format + imports (BiomeJS)
-
----
-
-## À compléter par le projet dérivé
-
-Quand tu utilises ce boilerplate pour un nouveau projet, remplace ou complète les sections ci-dessus avec :
-- L'objectif réel du projet
-- Les dépendances supplémentaires installées
-- Les contraintes métier spécifiques
-- L'URL de production et les environnements
+- `npm run web` / `npm start` — développement
+- `npm run verify` — typecheck + Biome + tests, avant chaque commit
+- `npm run build` — export web dans `dist/`
+- `docs/roadmap.md` — sprints et critères de sortie
+- `src/domain/types.ts`, `src/services/ai/types.ts` — contrats centraux
+- `src/services/ai/prompts/system.ts` — system prompt (`PROMPT_VERSION`)

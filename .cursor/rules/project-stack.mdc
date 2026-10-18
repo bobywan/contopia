@@ -1,19 +1,32 @@
 ---
-description: Stack et conventions globales du projet
+description: Stack, versions and tooling of the project
 alwaysApply: true
 ---
 
-# Stack du projet
+# Project stack
 
-- **Framework** : Next.js (App Router) — lire `node_modules/next/dist/docs/` avant d'écrire du code
-- **Langage** : TypeScript strict, pas de `any` explicite
-- **Style** : Tailwind CSS v4 — pas de config file, classes utilitaires directement en JSX
-- **Lint/Format** : BiomeJS v2 — ne jamais ajouter ESLint ou Prettier
-- **Node** : >= 24 LTS
+- **Framework**: Expo SDK 57 + React Native, Expo Router (`src/app/`), web output `single` (SPA/PWA).
+  Stay on SDK 57 until NativeWind stable supports SDK 58.
+- **Language**: TypeScript strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), no explicit `any`.
+- **Style**: NativeWind 4 + Tailwind CSS 3 with `tailwind.config.js` (`darkMode: 'class'` is required on web).
+  The Tailwind v4 conventions of the boilerplate do not apply here.
+- **State / validation**: Zustand + Immer, Zod.
+- **Tests**: Jest with `jest-expo`.
+- **Lint/Format**: BiomeJS v2 only (`biome.json`). It also enforces the layer boundaries; never add ESLint or Prettier.
+- **Node**: 24 LTS (`.nvmrc`, `engines`).
 
-## Règles absolues
+## Absolute rules
 
-- Toujours utiliser des **Server Components** par défaut ; n'ajouter `"use client"` que si vraiment nécessaire
-- Imports : utiliser l'alias `@/` pour les chemins internes
-- Ne jamais utiliser `var` ; préférer `const`, sinon `let`
-- Les types s'importent avec `import type`
+- Read the docs of the installed Expo major (`https://docs.expo.dev/versions/v57.0.0/`) instead of relying on memory.
+- Add packages with `npx expo install <pkg>` so versions match the SDK; plain `npm install` only for packages
+  Expo does not know, then run `npx expo install --check` and `npx expo-doctor`.
+- Never hardcode a package version or model id from memory; model ids live in `services/ai/providers/config.ts`.
+- Internal imports use the `@/` alias; types are imported with `import type`.
+- Expo Router route files keep a named `export default function`; everything else uses named exports.
+
+## Commands
+
+- `npm run web | ios | android` – dev server
+- `npm run verify` – typecheck + `biome ci` + tests (what CI runs, plus `npm run build`)
+- `npm run check` – Biome lint + format + imports with autofix
+- `npm run build` – web export to `dist/`

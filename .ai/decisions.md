@@ -20,19 +20,6 @@
 
 ---
 
-## [2026-06-27] Tailwind CSS v4 sans fichier de configuration
-
-**Contexte :** Tailwind v4 introduit une approche radicalement différente — la configuration se fait via CSS (directives `@theme` dans `globals.css`) et non via `tailwind.config.js`.
-
-**Décision :** Pas de `tailwind.config.js` ni `tailwind.config.ts`. Thème et customisations directement dans `app/globals.css`.
-
-**Alternatives écartées :**
-- Garder Tailwind v3 avec config file : moins moderne, pas aligné avec l'écosystème actuel
-
-**Conséquences :** Moins de fichiers de config. Nécessite de connaître la syntaxe `@theme` de Tailwind v4.
-
----
-
 ## [2026-06-27] Intégration Context Mode + Headroom (double MCP)
 
 **Contexte :** Deux serveurs MCP de gestion de contexte sont configurés : `headroom` (compression) et `context-mode` (sandbox, session persistante, FTS5).
@@ -72,5 +59,82 @@
 - Contexte `claude-code` : trop de doublons avec les outils Cursor natifs
 
 **Conséquences :** Prérequis supplémentaire (`uv` + `serena-agent`). En contrepartie, l'agent peut renommer un symbole dans tout le projet en un appel MCP au lieu de plusieurs grep + replace successifs. Le projet TypeScript est supporté nativement via `typescript-language-server`.
+
+---
+
+## [2026-10-18] Expo SDK 57 plutôt que 58
+
+**Contexte :** Le SDK 58 vient de sortir, mais NativeWind stable (4.2) ne le supporte pas et Expo Go 58 n'est pas publié.
+
+**Décision :** Expo SDK 57 (RN 0.86, React 19.2). Versions alignées par `npx expo install`, `expo-doctor` vert.
+
+**Alternatives écartées :**
+- SDK 58 : NativeWind 5 encore en préversion, pas de test possible dans Expo Go
+
+**Conséquences :** Montée en 58 à planifier quand NativeWind la supporte ; il faudra alors un build de développement si Expo Go ne propose plus le 57.
+
+---
+
+## [2026-10-18] NativeWind 4 + Tailwind 3 (remplace Tailwind v4 du boilerplate)
+
+**Contexte :** NativeWind 4 exige Tailwind 3 et un `tailwind.config.js`.
+
+**Décision :** `tailwind.config.js` avec preset NativeWind, `darkMode: 'class'` (obligatoire sur le web), palette du produit.
+
+**Alternatives écartées :**
+- Tailwind v4 : non supporté par NativeWind stable
+- StyleSheet seul : plus verbeux, pas de partage avec le web
+
+**Conséquences :** Directives `@tailwind` dans `global.css` ; Biome a besoin d'un override `noUnknownAtRules` pour ce fichier.
+
+---
+
+## [2026-10-18] Biome seul, frontières de couches dans `biome.json`
+
+**Contexte :** L'architecture impose des dépendances à sens unique et aucune feature ne doit importer une autre. ESLint aurait permis `eslint-config-expo` et des règles de frontières, mais le boilerplate est standardisé sur Biome.
+
+**Décision :** Biome partout. Les frontières sont des `noRestrictedImports` (patterns) dans des `overrides` par dossier, une par feature.
+
+**Alternatives écartées :**
+- ESLint + Prettier : deux outils, contraire au boilerplate
+
+**Conséquences :** Perte des règles spécifiques Expo/React Hooks d'ESLint. Toute nouvelle feature doit recevoir son override dans `biome.json`.
+
+---
+
+## [2026-10-18] Fournisseurs LLM gratuits, clé fournie par le parent
+
+**Contexte :** Le produit doit être gratuit au départ et ne jamais embarquer de secret.
+
+**Décision :** Abstraction maison `LlmProvider` sur `fetch` (pas de SDK). Gemini natif par défaut (`gemini-3.8-flash`), adaptateur compatible OpenAI pour Groq, OpenRouter et Ollama (dev uniquement). Clé collée par le parent : expo-secure-store sur mobile, WebCrypto + IndexedDB (ou session seule) sur le web. Streaming SSE puis JSON Lines.
+
+**Alternatives écartées :**
+- Proxy backend : coût et exploitation, reporté hors du premier incrément
+- SDK officiels : poids du bundle, compatibilité React Native incertaine
+
+**Conséquences :** Les appels partent directement de l'appareil ; le palier gratuit Gemini peut utiliser les données pour l'entraînement, d'où le `StoryContext` en liste blanche.
+
+---
+
+## [2026-10-18] Web en SPA + PWA, CSP injectée à l'export
+
+**Contexte :** Le web doit fonctionner hors ligne.
+
+**Décision :** Expo Router en sortie `single`, page HTML dans `public/index.html`. Service worker et CSP ajoutés au sprint 5 ; la CSP est injectée dans `dist/index.html` au build, jamais en dev (elle casserait le rechargement de Metro).
+
+**Alternatives écartées :**
+- Sortie `static` : rendu serveur inutile, complique le service worker
+
+**Conséquences :** L'hébergeur et le service worker doivent réécrire les routes profondes vers `index.html` (`navigateFallback`).
+
+---
+
+## [2026-10-18] Script de synchronisation du boilerplate retiré
+
+**Contexte :** Le script de sync écrase des fichiers d'infrastructure pensés pour Next.js (règles, CI, Biome) que Contopia a adaptés.
+
+**Décision :** Pas de `scripts/sync-boilerplate.sh` ni de `npm run sync` pour l'instant. Les éléments génériques (règles 00-06, MCP, mémoire `.ai/`, Ponytail) sont conservés.
+
+**Conséquences :** Les mises à jour du boilerplate se reportent à la main, après comparaison.
 
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->

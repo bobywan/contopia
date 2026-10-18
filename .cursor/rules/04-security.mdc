@@ -9,23 +9,25 @@ globs: "**/*.{ts,tsx}"
 ## Secrets et variables d'environnement
 
 - Aucun secret (clé API, token, mot de passe) en dur dans le code source.
-- Tout secret passe par `.env.local` (gitignored) et est documenté dans `.env.example` avec une valeur fictive.
-- `NEXT_PUBLIC_*` uniquement pour les valeurs non sensibles destinées au client.
+- L'app n'a pas de serveur : toute variable `EXPO_PUBLIC_*` finit dans le bundle, donc jamais de secret dedans.
+- La clé API du parent vit uniquement dans le coffre de l'appareil via `services/secrets` (voir `privacy-ai.mdc`).
+- `.env.example` documente les variables non sensibles avec une valeur fictive ; `.env*` reste gitignored.
 
 ## Validation des entrées
 
-- Toute entrée externe (formulaires, query params, body de requête, données tierces) est validée avant usage.
-- Utilise un schema de validation (Zod, Valibot, ou validation manuelle explicite) pour les Route Handlers.
-- Ne fais jamais confiance aux données venant du client — valide côté serveur.
+- Toute donnée externe est validée avec Zod avant usage : réponses du modèle, fichiers JSON importés,
+  documents relus depuis la persistance, paramètres de route.
+- Une donnée invalide n'est jamais supprimée silencieusement : elle est mise de côté et signalée.
 
-## Headers HTTP
+## Headers HTTP (Web)
 
-Le `next.config.ts` ajoute déjà :
+L'hébergeur de la PWA doit servir :
 - `X-Frame-Options: DENY`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 
-Ne pas les supprimer. Ajoute `Content-Security-Policy` si tu introduis du contenu dynamique tiers.
+La `Content-Security-Policy` est injectée dans `dist/index.html` au build Web. Tout nouvel hôte appelé
+doit être ajouté explicitement à `connect-src`.
 
 ## Dépendances
 
@@ -35,5 +37,5 @@ Ne pas les supprimer. Ajoute `Content-Security-Policy` si tu introduis du conten
 
 ## Accès base de données et APIs
 
-- Paramètre toutes les requêtes SQL — jamais de concaténation de chaînes.
+- Paramètre toutes les requêtes SQL (expo-sqlite) — jamais de concaténation de chaînes.
 - Limite les permissions des tokens/clés au strict nécessaire (principe de moindre privilège).
