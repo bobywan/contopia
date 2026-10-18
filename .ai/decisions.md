@@ -190,4 +190,17 @@
 
 **Conséquences :** Une session illisible est ignorée (le parent recommence) ; la chasse elle-même n'est pas touchée.
 
+---
+
+## [2026-10-18] Service worker écrit à la main, généré par le script de build
+
+**Contexte :** La PWA doit fonctionner hors ligne ; l'export Web compte une trentaine de fichiers (environ 4 Mo).
+
+**Décision :** `scripts/build-web.mjs` génère `dist/sw.js` depuis `scripts/sw.template.js` : précache de tous les fichiers exportés, version = empreinte de leur contenu, navigation servie par `index.html` en cache. Une nouvelle version attend que le parent touche « Mettre à jour ».
+
+**Alternatives écartées :**
+- Workbox : une dépendance de build pour une quarantaine de lignes
+
+**Conséquences :** Chaque déploiement retélécharge tout le précache (quelques Mo). Si l'export dépasse largement cette taille, passer à un cache à la demande pour les gros fichiers.
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->

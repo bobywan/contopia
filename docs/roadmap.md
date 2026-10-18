@@ -148,7 +148,12 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 - 5a fait : mode maître du jeu (énigme, indices dévoilés sans délai, réponse et cachette masquées
   derrière « Voir la réponse », reprise de session, écran maintenu allumé, « Quitter » par appui long
   de 3 s). Vérifié : 118 tests ; parcours complet dans Chrome (dev) avec reprise après rechargement.
-- 5b à faire : service worker, bannière de mise à jour, aide à l'installation iOS, test hors ligne.
+- 5b fait : service worker généré au build (tous les fichiers exportés précachés, navigation servie
+  par `index.html` en cache, appels IA jamais interceptés), bandeau « Mettre à jour » sans rechargement
+  automatique, aide à l'installation (carte iOS, bouton quand le navigateur propose l'installation).
+  Vérifié dans Chrome sur le build de production, serveur arrêté : lien direct, accueil et partie
+  hors ligne ; nouvelle version → bandeau → mise à jour ; carte iOS et masquage mémorisé.
+- Reste : choisir l'hébergeur et ajouter sa réécriture SPA ; essai sur iPhone et Android réels.
 
 ## Sprint 6 – Kit imprimable et finition
 
