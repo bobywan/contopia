@@ -1,16 +1,20 @@
 import { randomUUID } from "expo-crypto";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
+import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
+import * as map from "@/domain/houseMapRules";
 import { createHunt } from "@/domain/hunt";
 import { selectSetupOption as applySetupOption } from "@/domain/setupRules";
 import { moveStep as applyMoveStep, markStoryStale, refreshHuntStatus } from "@/domain/storyRules";
 import type {
   AgeBand,
   CatalogCategory,
-  CatalogOption,
   Hunt,
   Id,
   SetupChoice,
+  SpotLocation,
+  StaleReason,
+  Terrain,
   Tone,
 } from "@/domain/types";
 import { huntRepository } from "@/services/persistence/huntRepository";
@@ -31,13 +35,25 @@ type HuntDraftCommands = {
   createDraft: () => Promise<Id>;
   openHunt: (id: Id) => Promise<void>;
   closeHunt: () => void;
-  selectSetupOption: (
-    category: CatalogCategory,
-    choice: SetupChoice,
-    catalog: readonly CatalogOption[],
-  ) => void;
+  selectSetupOption: (category: CatalogCategory, choice: SetupChoice) => void;
   setTone: (tone: Tone) => void;
   setAgeBand: (ageBand: AgeBand) => void;
+  setChildFirstName: (firstName: string) => void;
+  setTerrain: (terrain: Terrain) => void;
+  addZone: (label: string, location: SpotLocation, presetId: Id | null) => void;
+  renameZone: (zoneId: Id, label: string) => void;
+  removeZone: (zoneId: Id) => void;
+  addHidingSpot: (
+    zoneId: Id,
+    label: string,
+    presetId: Id | null,
+    pictogramId: string | null,
+  ) => void;
+  renameHidingSpot: (spotId: Id, label: string) => void;
+  removeHidingSpot: (spotId: Id) => void;
+  setTreasure: (spotId: Id) => void;
+  addRouteStop: (spotId: Id) => void;
+  removeRouteStop: (spotId: Id) => void;
   moveStep: (from: number, to: number) => void;
   setSaveState: (saveState: SaveState) => void;
 };
@@ -46,15 +62,16 @@ const now = () => new Date().toISOString();
 
 export const useHuntDraft = create<HuntDraftState & HuntDraftCommands>()(
   immer((set, get) => {
-    /** Applies a domain command to the open hunt; setup edits make existing story text stale. */
-    const edit = (update: (hunt: Hunt, at: string) => Hunt, setupChanged = false) => {
+    /** Applies a domain command to the open hunt; edits that change the model input make story text stale. */
+    const edit = (update: (hunt: Hunt, at: string) => Hunt, staleReason: StaleReason | null) => {
       const current = get().hunt;
       if (!current) return;
       const at = now();
       let next = update(current, at);
       if (next === current) return;
-      if (setupChanged && next.story) {
-        next = { ...next, story: markStoryStale(next.story, "setupChanged", at) };
+      // TODO: steps are not re-synced with the route yet — sprint 4 (generation) owns that.
+      if (staleReason && next.story) {
+        next = { ...next, story: markStoryStale(next.story, staleReason, at) };
       }
       next = refreshHuntStatus({ ...next, updatedAt: at });
       set((state) => {
@@ -114,17 +131,20 @@ export const useHuntDraft = create<HuntDraftState & HuntDraftCommands>()(
         });
       },
 
-      selectSetupOption(category, choice, catalog) {
+      selectSetupOption(category, choice) {
         edit(
-          (hunt) => ({ ...hunt, setup: applySetupOption(hunt.setup, category, choice, catalog) }),
-          true,
+          (hunt) => ({
+            ...hunt,
+            setup: applySetupOption(hunt.setup, category, choice, SETUP_CATALOG),
+          }),
+          "setupChanged",
         );
       },
 
       setTone(tone) {
         edit(
           (hunt) => (hunt.setup.tone === tone ? hunt : { ...hunt, setup: { ...hunt.setup, tone } }),
-          true,
+          "setupChanged",
         );
       },
 
@@ -132,12 +152,72 @@ export const useHuntDraft = create<HuntDraftState & HuntDraftCommands>()(
         edit(
           (hunt) =>
             hunt.setup.ageBand === ageBand ? hunt : { ...hunt, setup: { ...hunt.setup, ageBand } },
-          true,
+          "setupChanged",
         );
       },
 
+      setChildFirstName(firstName) {
+        const value = firstName.trim() || null;
+        edit(
+          (hunt) =>
+            hunt.child.firstName === value ? hunt : { ...hunt, child: { firstName: value } },
+          null,
+        );
+      },
+
+      setTerrain(terrain) {
+        edit((hunt) => map.setTerrain(hunt, terrain), "setupChanged");
+      },
+
+      addZone(label, location, presetId) {
+        edit((hunt) => map.addZone(hunt, { id: randomUUID(), label, location, presetId }), null);
+      },
+
+      renameZone(zoneId, label) {
+        edit((hunt) => map.renameZone(hunt, zoneId, label), "routeChanged");
+      },
+
+      removeZone(zoneId) {
+        edit((hunt) => map.removeZone(hunt, zoneId), "routeChanged");
+      },
+
+      addHidingSpot(zoneId, label, presetId, pictogramId) {
+        edit(
+          (hunt) =>
+            map.addHidingSpot(hunt, {
+              id: randomUUID(),
+              zoneId,
+              label,
+              presetId,
+              pictogramId,
+              parentNote: null,
+            }),
+          null,
+        );
+      },
+
+      renameHidingSpot(spotId, label) {
+        edit((hunt) => map.renameHidingSpot(hunt, spotId, label), "routeChanged");
+      },
+
+      removeHidingSpot(spotId) {
+        edit((hunt) => map.removeHidingSpot(hunt, spotId), "routeChanged");
+      },
+
+      setTreasure(spotId) {
+        edit((hunt) => map.setTreasure(hunt, spotId), "routeChanged");
+      },
+
+      addRouteStop(spotId) {
+        edit((hunt) => map.addRouteStop(hunt, spotId), "routeChanged");
+      },
+
+      removeRouteStop(spotId) {
+        edit((hunt) => map.removeRouteStop(hunt, spotId), "routeChanged");
+      },
+
       moveStep(from, to) {
-        edit((hunt, at) => applyMoveStep(hunt, from, to, at));
+        edit((hunt, at) => applyMoveStep(hunt, from, to, at), null);
       },
 
       setSaveState(saveState) {
