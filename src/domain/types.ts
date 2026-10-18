@@ -254,3 +254,35 @@ export interface StoryContext {
 
 /** Placeholder the model writes instead of the child's name; replaced on device. */
 export const HERO_TOKEN = "[[HERO]]";
+
+// ---------- Validation ----------
+
+export type IssueCode =
+  | "setup.missing"
+  | "setup.unknownOption"
+  | "route.empty"
+  | "route.tooShort"
+  | "route.tooLong"
+  | "route.unknownSpot"
+  | "route.duplicateSpot"
+  | "route.noTreasure"
+  | "route.treasureNotLast"
+  | "privacy.email"
+  | "privacy.phone"
+  | "privacy.postalAddress"
+  | "privacy.postalCode"
+  | "privacy.firstName"
+  | "content.empty"
+  | "content.tooLong"
+  | "content.kindNotAllowed"
+  | "content.hintOrder"
+  | "content.answerInRiddle"
+  | "content.markup"
+  | "content.unknownPlaceholder";
+
+/** Validators return issues and never throw; the UI maps `code` to French copy. */
+export interface Issue {
+  code: IssueCode;
+  path: (string | number)[];
+  params: Record<string, string | number>;
+}

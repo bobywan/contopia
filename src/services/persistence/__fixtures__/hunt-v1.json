@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-v1",
+  "createdAt": "2026-10-18T10:00:00.000Z",
+  "updatedAt": "2026-10-18T10:30:00.000Z",
+  "status": "draft",
+  "child": { "firstName": "Léa" },
+  "setup": {
+    "theme": { "kind": "catalog", "optionId": "pirates" },
+    "character": { "kind": "catalog", "optionId": "cabin-boy" },
+    "companion": { "kind": "custom", "label": "Un crabe bavard" },
+    "quest": { "kind": "catalog", "optionId": "chest" },
+    "tone": "humor",
+    "ageBand": "age4to6"
+  },
+  "houseMap": {
+    "terrain": "mixed",
+    "zones": [
+      { "id": "living", "label": "Salon", "location": "indoor", "presetId": "living-room" },
+      { "id": "garden", "label": "Jardin", "location": "outdoor", "presetId": null }
+    ],
+    "hidingSpots": [
+      {
+        "id": "spot-1",
+        "zoneId": "living",
+        "label": "Sous le coussin",
+        "presetId": null,
+        "pictogramId": "cushion",
+        "parentNote": null
+      },
+      {
+        "id": "spot-2",
+        "zoneId": "living",
+        "label": "Bibliothèque",
+        "presetId": null,
+        "pictogramId": null,
+        "parentNote": "2e étagère"
+      },
+      {
+        "id": "spot-3",
+        "zoneId": "garden",
+        "label": "Cabane",
+        "presetId": null,
+        "pictogramId": null,
+        "parentNote": null
+      }
+    ],
+    "treasureSpotId": "spot-3"
+  },
+  "route": ["spot-1", "spot-2", "spot-3"],
+  "story": {
+    "title": {
+      "text": "Le crabe et le coffre",
+      "status": "validated",
+      "origin": "model",
+      "staleReason": null,
+      "failureReason": null,
+      "previousVersions": [],
+      "updatedAt": "2026-10-18T10:20:00.000Z"
+    },
+    "pitch": {
+      "text": "Un crabe a perdu son coffre, [[HERO]] !",
+      "status": "edited",
+      "origin": "parent",
+      "staleReason": null,
+      "failureReason": null,
+      "previousVersions": [
+        {
+          "value": "Un crabe a perdu son coffre.",
+          "origin": "model",
+          "createdAt": "2026-10-18T10:15:00.000Z"
+        }
+      ],
+      "updatedAt": "2026-10-18T10:20:00.000Z"
+    },
+    "steps": [
+      {
+        "id": "s1",
+        "targetSpotId": "spot-1",
+        "kind": "description",
+        "riddle": "Là où l'on pose la tête.",
+        "hints": [
+          { "level": 1, "text": "C'est doux." },
+          { "level": 2, "text": "Au salon." },
+          { "level": 3, "text": "Sur le canapé." }
+        ],
+        "answer": "Sous le coussin",
+        "status": "generated",
+        "origin": "model",
+        "staleReason": null,
+        "failureReason": null,
+        "previousVersions": [],
+        "updatedAt": "2026-10-18T10:20:00.000Z"
+      },
+      {
+        "id": "s2",
+        "targetSpotId": "spot-2",
+        "kind": "rhyme",
+        "riddle": "Des pages par milliers, viens fouiller.",
+        "hints": [
+          { "level": 1, "text": "On y lit." },
+          { "level": 2, "text": "Au salon." },
+          { "level": 3, "text": "Les livres." }
+        ],
+        "answer": "Bibliothèque",
+        "status": "stale",
+        "origin": "model",
+        "staleReason": "reordered",
+        "failureReason": null,
+        "previousVersions": [],
+        "updatedAt": "2026-10-18T10:20:00.000Z"
+      },
+      {
+        "id": "s3",
+        "targetSpotId": "spot-3",
+        "kind": "description",
+        "riddle": "",
+        "hints": [
+          { "level": 1, "text": "" },
+          { "level": 2, "text": "" },
+          { "level": 3, "text": "" }
+        ],
+        "answer": "",
+        "status": "failed",
+        "origin": "model",
+        "staleReason": null,
+        "failureReason": "timeout",
+        "previousVersions": [],
+        "updatedAt": "2026-10-18T10:20:00.000Z"
+      }
+    ],
+    "conclusion": {
+      "text": "",
+      "status": "pending",
+      "origin": "model",
+      "staleReason": null,
+      "failureReason": null,
+      "previousVersions": [],
+      "updatedAt": "2026-10-18T10:20:00.000Z"
+    },
+    "generation": {
+      "providerId": "gemini",
+      "modelId": "gemini-3.8-flash",
+      "promptVersion": "story-v1",
+      "generatedAt": "2026-10-18T10:15:00.000Z"
+    }
+  }
+}

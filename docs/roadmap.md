@@ -45,6 +45,17 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 
 **Sortie :** tests unitaires du domaine verts ; une chasse créée, fermée, rouverte est identique ; export puis import sur une autre plateforme fonctionne.
 
+**État (18/10/2026) :**
+
+- Fait : schémas Zod vérifiés contre `types.ts` à la compilation ; règles pures avec tests ;
+  `buildStoryContext` refuse tout libellé contenant le prénom, un e-mail, un téléphone ou une adresse ;
+  dépôts IndexedDB et SQLite, migrations (fixture v1), export/import JSON (l'import reçoit un nouvel id) ;
+  `huntDraftStore` + autosave (500 ms, flush en arrière-plan et à la fermeture) ; accueil listant les chasses.
+- Vérifié : 57 tests verts dont création → modification → fermeture → réouverture identique ;
+  dans Chrome, chasse créée, présente après rechargement complet et lisible dans IndexedDB.
+- Reste : tester SQLite, l'export (feuille de partage) et l'import sur iOS et Android ;
+  l'import Web via le sélecteur de fichiers n'a pas été cliqué en automatique.
+
 ## Sprint 2 – Phases 1 et 2 (paramétrage et carte)
 
 **But :** le parent compose une chasse complète sans IA.

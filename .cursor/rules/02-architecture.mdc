@@ -19,12 +19,14 @@ Use Metro platform extensions behind a shared interface, never `Platform.OS` bra
 The extension-less file is the web implementation (TypeScript resolves it); `.native.ts` overrides it on iOS/Android:
 
 ```text
-services/secrets/SecretStore.ts          // interface
+services/secrets/types.ts                // SecretStore interface
 services/secrets/secretStore.ts          // web: WebCrypto + IndexedDB
 services/secrets/secretStore.native.ts   // iOS/Android: expo-secure-store
 ```
 
 Both implementations must export the same names and types.
+Never name two files with names that differ only by case (`SecretStore.ts` / `secretStore.ts`):
+case-insensitive file systems (default macOS, Windows) treat them as one file.
 
 ## Data flow
 - One hunt document is loaded into `huntDraftStore`; `state/autosave.ts` persists it (debounced).
