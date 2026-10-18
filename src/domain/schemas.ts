@@ -4,6 +4,7 @@ import type {
   HidingSpot,
   Hint,
   Hunt,
+  HuntSummary,
   PlaySession,
   SetupChoice,
   Step,
@@ -139,6 +140,15 @@ export const huntSchema = z.object({
   story: storySchema.nullable(),
 });
 
+export const huntSummarySchema = z.object({
+  id,
+  title: z.string(),
+  status: z.enum(["draft", "ready"]),
+  ageBand: ageBandSchema.nullable(),
+  stepCount: z.int().nonnegative(),
+  updatedAt: isoDateTime,
+});
+
 export const playSessionSchema = z.object({
   huntId: id,
   startedAt: isoDateTime,
@@ -164,4 +174,5 @@ export type _SchemaChecks = [
   Assert<Equals<z.infer<typeof zoneSchema>, Zone>>,
   Assert<Equals<z.infer<typeof hidingSpotSchema>, HidingSpot>>,
   Assert<Equals<z.infer<typeof playSessionSchema>, PlaySession>>,
+  Assert<Equals<z.infer<typeof huntSummarySchema>, HuntSummary>>,
 ];
