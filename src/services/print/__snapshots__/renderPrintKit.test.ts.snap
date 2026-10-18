@@ -1,0 +1,36 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renderPrintKit renders a self-contained A4 document 1`] = `
+"<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Kit – Le trésor du salon</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #1F2933;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { width: 210mm; height: 297mm; overflow: hidden; position: relative; break-after: page; page-break-after: always; }
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+.cards .card { position: absolute; width: 105mm; height: 148.5mm; padding: 9mm; border: 0.3mm dashed #9AA5B1; }
+.cards .card:nth-child(2) { left: 105mm; }
+.cards .card:nth-child(3) { top: 148.5mm; }
+.cards .card:nth-child(4) { left: 105mm; top: 148.5mm; }
+.band { background: #1F3A5F; color: #FFF8EC; border-radius: 3mm; padding: 2.5mm 4mm; font-weight: 700; font-size: 11pt; }
+.riddle { margin: 8mm 0 0; line-height: 1.45; }
+.riddle.lg { font-size: 17pt; } .riddle.md { font-size: 14pt; } .riddle.sm { font-size: 12pt; }
+.signature { margin-top: 5mm; font-style: italic; font-size: 11pt; color: #1F3A5F; }
+.number { position: absolute; right: 9mm; bottom: 7mm; font-size: 7pt; color: #9AA5B1; }
+.doc { padding: 15mm; }
+h1 { font-size: 20pt; color: #1F3A5F; margin: 0 0 4mm; }
+h2 { font-size: 12pt; color: #1F3A5F; margin: 0 0 2mm; }
+.note { font-size: 10pt; margin: 0 0 6mm; }
+.box { border: 0.3mm solid #E7ECF2; border-radius: 3mm; padding: 4mm; margin-bottom: 5mm; font-size: 11pt; line-height: 1.4; break-inside: avoid; }
+.box p { margin: 1mm 0; }
+.box .strong { font-weight: 700; }
+.diploma { display: block; text-align: center; padding: 40mm 20mm; }
+.diploma .frame { border: 2mm double #E0A526; border-radius: 6mm; padding: 25mm 12mm; height: 210mm; }
+.diploma .bravo { font-size: 30pt; font-weight: 700; color: #1F3A5F; margin: 18mm 0 10mm; }
+.diploma .quest { font-size: 15pt; margin: 0 0 30mm; }
+.square { width: 100mm; height: 100mm; border: 0.4mm solid #1F2933; margin: 12mm auto; }
+.ruler { width: 100mm; height: 8mm; margin: 0 auto; border: 0.4mm solid #1F2933; border-top: none;
+  background: repeating-linear-gradient(to right, #1F2933 0, #1F2933 0.3mm, transparent 0.3mm, transparent 10mm); }
+</style></head><body><section class="sheet cards"><div class="card"><div class="band">Le trésor du salon</div><p class="riddle lg">Là où dorment les livres, cherche bien.</p><p class="signature">— Perroquet</p><span class="number">1</span></div><div class="card"><div class="band">Le trésor du salon</div><p class="riddle lg">Là où dorment les livres, cherche bien.</p><p class="signature">— Perroquet</p><span class="number">2</span></div><div class="card"><div class="band">Le trésor du salon</div><p class="riddle lg">Là où dorment les livres, cherche bien.</p><p class="signature">— Perroquet</p><span class="number">3</span></div><div class="card"><div class="band">Le trésor du salon</div><p class="riddle lg">Là où dorment les livres, cherche bien.</p><p class="signature">— Perroquet</p><span class="number">4</span></div></section><section class="sheet cards"><div class="card"><div class="band">Le trésor du salon</div><p class="riddle lg">Là où dorment les livres, cherche bien.</p><p class="signature">— Perroquet</p><span class="number">5</span></div></section><section class="sheet doc"><h1>Feuille de route · Le trésor du salon</h1><p class="note">Cache chaque carte à l’endroit indiqué avant de lancer la partie. Ne montre jamais cette feuille à l’enfant.</p><div class="box"><h2>À lire au début</h2><p>Un perroquet a perdu son coffre.</p></div><div class="box"><h2>À lire à la fin</h2><p>Bravo Léa !</p></div></section><section class="sheet doc"><div class="box"><h2>Carte 1</h2><p class="strong">À remettre à l’enfant au début de la partie</p><p>Elle mène à : Salon · Cachette 1</p><p>Réponse : Bibliothèque du salon</p><p>Indice 1 : Il y a des pages.</p><p>Indice 2 : Dans le salon.</p><p>Indice 3 : Sur l&#39;étagère.</p></div><div class="box"><h2>Carte 2</h2><p class="strong">À cacher : Salon · Cachette 1</p><p>Elle mène à : Salon · Cachette 2</p><p>Réponse : Bibliothèque du salon</p><p>Indice 1 : Il y a des pages.</p><p>Indice 2 : Dans le salon.</p><p>Indice 3 : Sur l&#39;étagère.</p></div><div class="box"><h2>Carte 3</h2><p class="strong">À cacher : Salon · Cachette 2</p><p>Elle mène à : Salon · Cachette 3</p><p>Réponse : Bibliothèque du salon</p><p>Indice 1 : Il y a des pages.</p><p>Indice 2 : Dans le salon.</p><p>Indice 3 : Sur l&#39;étagère.</p></div></section><section class="sheet doc"><div class="box"><h2>Carte 4</h2><p class="strong">À cacher : Salon · Cachette 3</p><p>Elle mène à : Salon · Cachette 4</p><p>Réponse : Bibliothèque du salon</p><p>Indice 1 : Il y a des pages.</p><p>Indice 2 : Dans le salon.</p><p>Indice 3 : Sur l&#39;étagère.</p></div><div class="box"><h2>Carte 5</h2><p class="strong">À cacher : Salon · Cachette 4</p><p>Elle mène à : Salon · Cachette 5</p><p>Réponse : Bibliothèque du salon</p><p>Indice 1 : Il y a des pages.</p><p>Indice 2 : Dans le salon.</p><p>Indice 3 : Sur l&#39;étagère.</p></div></section><section class="sheet diploma"><div class="frame"><h1>Diplôme de chasseur de trésor</h1><p class="bravo">Bravo Léa !</p><p class="quest">Mission accomplie : Retrouver la carte</p><p>Le ………………………………</p></div></section><section class="sheet doc"><h1>Test d’impression</h1><p class="note">Mesure le carré : chaque côté doit faire exactement 10 cm. Sinon, règle l’échelle sur 100 % et désactive « Ajuster à la page ».</p><div class="square"></div><div class="ruler"></div></section></body></html>"
+`;

@@ -6,12 +6,12 @@ alwaysApply: false
 
 # Print kit
 
-- `renderPrintKit(hunt, options): string` is pure and returns a full HTML document; snapshot-tested.
-- Printing: `printer.native.ts` (expo-print + expo-sharing), `printer.web.ts` (hidden iframe + `print()`).
+- `renderPrintKit(hunt, catalog, parts): string` is pure and returns a full HTML document; snapshot-tested.
+- Printing: `printer.native.ts` (expo-print + expo-sharing, explicit A4 size), `printer.ts` (web: hidden iframe + `print()`).
 - CSS subset that renders the same in WKWebView, Android WebView and browsers:
-  `@page { size: A4; margin: 10mm }`, mm units, `break-inside: avoid` per card, fixed-size grid,
-  no flex wrapping across pages, no viewport units, no external URL.
-- Fonts embedded as base64 from `fonts.ts`; illustrations as inline SVG. Works offline.
+  `@page { size: A4; margin: 0 }` with fixed 210 × 297 mm sheets (4 A6 cards each), mm units,
+  absolute positioning inside a sheet, no flex wrapping across pages, no viewport units, no external URL.
+- System fonts, like the app; any illustration is inline SVG. Works offline.
 - Child-facing cards never show `answer` or hints; the parent roadmap does.
-- `[[HERO]]` is substituted before rendering.
-- Each card shows a small step number on the back side so the parent knows where to hide it.
+- `[[HERO]]` is substituted and every text escaped before rendering.
+- Each card shows a small step number in a corner (single-sided print) so the parent knows where to hide it.
