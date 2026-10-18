@@ -1,4 +1,12 @@
-import { HERO_TOKEN } from "./types";
+import { type CatalogOption, HERO_TOKEN, type Hunt } from "./types";
+
+/** How the story addresses the child without a first name: the role they play, if known. */
+export function heroAddress(hunt: Hunt, catalog: readonly CatalogOption[]): string | null {
+  const character = hunt.setup.character;
+  if (!character) return null;
+  if (character.kind === "custom") return character.label;
+  return catalog.find((o) => o.id === character.optionId)?.defaultAddress ?? null;
+}
 
 const HERO_PATTERN = /\[\[\s*hero\s*\]\]/gi;
 
