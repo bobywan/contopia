@@ -160,4 +160,24 @@
 
 **Conséquences :** Ajouter un fournisseur met la CSP à jour automatiquement ; Ollama n'y figure jamais.
 
+---
+
+## [2026-10-18] Le prénom est ré-encodé à l'enregistrement d'une modification
+
+**Contexte :** Le parent relit l'histoire avec le vrai prénom ; le texte stocké est renvoyé au modèle lors des régénérations.
+
+**Décision :** L'édition affiche le prénom ; `editBlock` le remplace par `[[HERO]]` (`retokenizeHero`, mot entier, casse et accents tolérés). Tout texte envoyé au modèle passe en plus par `privacyLint`.
+
+**Conséquences :** Un prénom mal orthographié par le parent n'est pas reconnu ; `privacyLint` ne le détecte pas non plus.
+
+---
+
+## [2026-10-18] Une génération complète ne remplit que les blocs vides
+
+**Contexte :** Une coupure laisse une histoire partielle ; relancer ne doit pas écraser ce qui a été reçu ou relu.
+
+**Décision :** « Écrire les textes manquants » relance la génération complète et n'applique que les lignes des blocs vides. Un bloc rempli se change par « Régénérer » (remplacement forcé, ancienne version conservée). Un échec ne marque `failed` que les blocs vides.
+
+**Conséquences :** Une requête complète pour combler quelques blocs ; le texte reste cohérent avec le reste de l'histoire.
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->
