@@ -1,5 +1,6 @@
 import type { Hunt, PlaySession } from "@/domain/types";
 import type { HuntRepository } from "@/services/persistence/types";
+import { buildHunt, buildStepContent } from "@/test/factories";
 import { startAutosave } from "./autosave";
 import { useHuntDraft } from "./huntDraftStore";
 
@@ -57,6 +58,38 @@ describe("hunt draft lifecycle", () => {
       kind: "catalog",
       optionId: "pirates",
     });
+  });
+
+  it("keeps steps in sync with the route and becomes ready once everything is validated", async () => {
+    const hunt = { ...buildHunt(3, true), child: { firstName: "Léa" } };
+    stored.set(hunt.id, JSON.stringify(hunt));
+    await useHuntDraft.getState().openHunt(hunt.id);
+    const store = useHuntDraft.getState();
+
+    store.removeRouteStop("spot-1");
+    let story = useHuntDraft.getState().hunt?.story;
+    expect(story?.steps.map((s) => [s.targetSpotId, s.status])).toEqual([
+      ["spot-2", "stale"],
+      ["spot-3", "stale"],
+    ]);
+    expect(story?.title.status).toBe("generated");
+
+    store.addRouteStop("spot-1");
+    story = useHuntDraft.getState().hunt?.story;
+    expect(story?.steps.map((s) => [s.targetSpotId, s.status])).toEqual([
+      ["spot-2", "stale"],
+      ["spot-1", "pending"],
+      ["spot-3", "stale"],
+    ]);
+
+    store.editBlock({ kind: "title", text: "Le trésor de Léa" });
+    expect(useHuntDraft.getState().hunt?.story?.title.text).toBe("Le trésor de [[HERO]]");
+
+    store.applyGenerated({ kind: "step", index: 1, content: buildStepContent() });
+    store.validateBlock({ kind: "step", index: 0 });
+    store.validateBlock({ kind: "step", index: 2 });
+    store.validateAll();
+    expect(useHuntDraft.getState().hunt?.status).toBe("ready");
   });
 
   it("reports a missing hunt", async () => {

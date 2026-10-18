@@ -1,0 +1,183 @@
+import { buildHunt, buildStepContent, LATER, NOW } from "@/test/factories";
+import {
+  applyGenerated,
+  editBlock,
+  markFailed,
+  restorePrevious,
+  startStory,
+  syncStepsWithRoute,
+  validateAll,
+  validateBlock,
+} from "./storyEdits";
+import type { Hunt, Story } from "./types";
+
+const GENERATION = {
+  providerId: "gemini",
+  modelId: "m",
+  promptVersion: "story-v1",
+  generatedAt: NOW,
+};
+
+const story = (hunt: Hunt): Story => {
+  if (!hunt.story) throw new Error("story expected");
+  return hunt.story;
+};
+
+describe("startStory", () => {
+  it("creates pending blocks matching the route", () => {
+    const started = startStory(buildHunt(3), GENERATION, NOW);
+    expect(story(started).title.status).toBe("pending");
+    expect(story(started).steps.map((s) => [s.targetSpotId, s.status, s.kind])).toEqual([
+      ["spot-1", "pending", "description"],
+      ["spot-2", "pending", "description"],
+      ["spot-3", "pending", "description"],
+    ]);
+    expect(story(started).generation).toEqual(GENERATION);
+  });
+
+  it("keeps an existing story and only updates the generation", () => {
+    const hunt = buildHunt(3, true);
+    const started = startStory(hunt, GENERATION, LATER);
+    expect(story(started).title).toBe(story(hunt).title);
+    expect(story(started).generation).toEqual(GENERATION);
+  });
+});
+
+describe("applyGenerated", () => {
+  it("fills a pending block without keeping an empty version", () => {
+    const hunt = startStory(buildHunt(3), GENERATION, NOW);
+    const next = applyGenerated(hunt, { kind: "title", text: "Le coffre" }, LATER);
+    expect(story(next).title).toMatchObject({
+      text: "Le coffre",
+      status: "generated",
+      origin: "model",
+      previousVersions: [],
+    });
+  });
+
+  it("keeps the replaced text as a version, at most three", () => {
+    let hunt = buildHunt(3, true);
+    for (const text of ["A", "B", "C", "D"]) {
+      hunt = applyGenerated(hunt, { kind: "pitch", text }, LATER, { force: true });
+    }
+    expect(story(hunt).pitch.text).toBe("D");
+    expect(story(hunt).pitch.previousVersions.map((v) => v.value)).toEqual(["C", "B", "A"]);
+  });
+
+  it("never overwrites a parent or validated text unless forced", () => {
+    const hunt = editBlock(buildHunt(3, true), { kind: "title", text: "Mon titre" }, null, NOW);
+    expect(applyGenerated(hunt, { kind: "title", text: "IA" }, LATER)).toBe(hunt);
+    const forced = applyGenerated(hunt, { kind: "title", text: "IA" }, LATER, { force: true });
+    expect(story(forced).title.text).toBe("IA");
+  });
+
+  it("writes a step by index", () => {
+    const content = buildStepContent({ riddle: "Nouvelle énigme" });
+    const next = applyGenerated(
+      startStory(buildHunt(3), GENERATION, NOW),
+      { kind: "step", index: 1, content },
+      LATER,
+    );
+    expect(story(next).steps[1]).toMatchObject({ riddle: "Nouvelle énigme", status: "generated" });
+  });
+});
+
+describe("editBlock", () => {
+  it("turns the first name back into the hero token", () => {
+    const hunt = buildHunt(3, true);
+    const next = editBlock(
+      hunt,
+      { kind: "conclusion", text: "Bravo Léa, tu as gagné !" },
+      "Léa",
+      LATER,
+    );
+    expect(story(next).conclusion).toMatchObject({
+      text: "Bravo [[HERO]], tu as gagné !",
+      status: "edited",
+      origin: "parent",
+    });
+    expect(story(next).conclusion.previousVersions[0]?.value).toBe("Bravo [[HERO]] !");
+  });
+
+  it("retokenizes every field of a step", () => {
+    const content = buildStepContent({ riddle: "Léa, regarde ici." });
+    const next = editBlock(buildHunt(3, true), { kind: "step", index: 0, content }, "Léa", LATER);
+    expect(story(next).steps[0]?.riddle).toBe("[[HERO]], regarde ici.");
+  });
+});
+
+describe("validation", () => {
+  it("validates one block, then everything generated or edited but not stale ones", () => {
+    const hunt = buildHunt(3, true);
+    const staleHunt: Hunt = {
+      ...hunt,
+      story: {
+        ...story(hunt),
+        pitch: { ...story(hunt).pitch, status: "stale", staleReason: "setupChanged" },
+      },
+    };
+    const one = validateBlock(staleHunt, { kind: "pitch" }, LATER);
+    expect(story(one).pitch).toMatchObject({ status: "validated", staleReason: null });
+
+    const all = validateAll(staleHunt, LATER);
+    expect(story(all).pitch.status).toBe("stale");
+    expect(
+      [story(all).title, story(all).conclusion, ...story(all).steps].every(
+        (b) => b.status === "validated",
+      ),
+    ).toBe(true);
+  });
+
+  it("refuses to validate an empty block", () => {
+    const hunt = startStory(buildHunt(3), GENERATION, NOW);
+    expect(validateBlock(hunt, { kind: "title" }, LATER)).toBe(hunt);
+  });
+});
+
+describe("restorePrevious and markFailed", () => {
+  it("brings back the last version with its origin", () => {
+    const edited = editBlock(buildHunt(3, true), { kind: "title", text: "Mien" }, null, NOW);
+    const restored = restorePrevious(edited, { kind: "title" }, LATER);
+    expect(story(restored).title).toMatchObject({
+      text: "Le trésor du salon",
+      status: "generated",
+      origin: "model",
+      previousVersions: [],
+    });
+  });
+
+  it("records a failure on an empty block only", () => {
+    const pending = startStory(buildHunt(3), GENERATION, NOW);
+    const failed = markFailed(pending, { kind: "step", index: 2 }, "offline", LATER);
+    expect(story(failed).steps[2]).toMatchObject({ status: "failed", failureReason: "offline" });
+    const written = buildHunt(3, true);
+    expect(markFailed(written, { kind: "step", index: 2 }, "offline", LATER)).toBe(written);
+  });
+});
+
+describe("syncStepsWithRoute", () => {
+  it("drops removed stops, adds pending steps and marks moved steps stale", () => {
+    const hunt = buildHunt(4, true);
+    const next = syncStepsWithRoute(
+      { ...hunt, route: ["spot-1", "spot-new", "spot-3", "spot-4"] },
+      LATER,
+    );
+    expect(story(next).steps.map((s) => [s.targetSpotId, s.status])).toEqual([
+      ["spot-1", "generated"],
+      ["spot-new", "pending"],
+      ["spot-3", "generated"],
+      ["spot-4", "generated"],
+    ]);
+    const shifted = syncStepsWithRoute({ ...hunt, route: ["spot-2", "spot-3", "spot-4"] }, LATER);
+    expect(story(shifted).steps.map((s) => s.staleReason)).toEqual([
+      "routeChanged",
+      "routeChanged",
+      "routeChanged",
+    ]);
+  });
+
+  it("returns the same hunt when steps already match", () => {
+    const hunt = buildHunt(3, true);
+    expect(syncStepsWithRoute(hunt, LATER)).toBe(hunt);
+  });
+});

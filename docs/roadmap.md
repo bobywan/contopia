@@ -119,6 +119,18 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 
 **Sortie :** parcours complet création → histoire validée sur les trois cibles ; coupure réseau pendant un streaming gérée sans perte.
 
+**État (18/10/2026) :**
+
+- Fait : domaine `storyEdits` (squelette, application des lignes, édition, validation par bloc et
+  « Tout valider », version précédente, échec) et `retokenizeHero` ; le store resynchronise les étapes
+  avec le parcours (seules les étapes déplacées passent « À revoir ») ; écran Histoire avec génération
+  en streaming, Modifier, Régénérer, Reformuler (textes envoyés passés par `privacyLint`),
+  Monter/Descendre, bandeaux hors ligne, sans clé et contexte incomplet.
+- Vérifié : 111 tests ; dans Chrome (dev, faux serveur Ollama) : génération, prénom affiché et
+  ré-encodé en `[[HERO]]` à l'enregistrement, « Tout valider » → `ready` conservé après rechargement,
+  coupure en plein flux sans perte des lignes reçues puis « Écrire les textes manquants ».
+- Reste : essai réel avec Gemini et Groq ; essai sur iOS et Android.
+
 ## Sprint 5 – Mode parent et PWA hors ligne
 
 **But :** jouer la partie sans réseau, y compris sur le Web.

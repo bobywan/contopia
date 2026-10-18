@@ -1,4 +1,35 @@
+import { HERO_TOKEN } from "./types";
+
 const HERO_PATTERN = /\[\[\s*hero\s*\]\]/gi;
+
+const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const isLetter = (char: string | undefined) => char !== undefined && /\p{L}/u.test(char);
+
+/**
+ * Inverse of substituteHero for parent edits: every whole-word occurrence of the first name
+ * (case and accents ignored) becomes the hero token, so the name never reaches the model.
+ */
+export function retokenizeHero(text: string, firstName: string | null): string {
+  const name = [...fold(firstName?.trim().normalize("NFC") ?? "")];
+  if (name.length < 2) return text;
+  const chars = [...text.normalize("NFC")];
+  let out = "";
+  for (let i = 0; i < chars.length; i += 1) {
+    const candidate = chars.slice(i, i + name.length);
+    const matches =
+      candidate.length === name.length &&
+      candidate.every((char, k) => fold(char) === name[k]) &&
+      !isLetter(chars[i - 1]) &&
+      !isLetter(chars[i + name.length]);
+    if (matches) {
+      out += HERO_TOKEN;
+      i += name.length - 1;
+    } else {
+      out += chars[i];
+    }
+  }
+  return out;
+}
 
 export function containsHeroToken(text: string): boolean {
   return new RegExp(HERO_PATTERN.source, "i").test(text);

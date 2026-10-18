@@ -1,6 +1,5 @@
-import { fr } from "@/i18n/fr";
-import { PlaceholderScreen } from "@/ui/PlaceholderScreen";
+import { StoryScreen } from "@/features/story/StoryScreen";
 
 export default function StoryRoute() {
-  return <PlaceholderScreen title={fr.hunt.story} />;
+  return <StoryScreen />;
 }
