@@ -166,3 +166,13 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 - Relecture des conditions d'utilisation des fournisseurs (usage grand public des clés gratuites).
 
 **Sortie :** kit imprimé en A4 sur les trois cibles avec cartes alignées aux traits de coupe ; build bêta TestFlight / test interne Play et PWA déployée.
+
+**État (18/10/2026) :** découpé en deux PR.
+
+- 6a fait : kit imprimable (cartes A6 recto, 4 par page A4, feuille de route parent, diplôme,
+  page de test d’échelle). Impression Web par iframe + `print()`, mobile via `expo-print` (A4
+  explicite) et partage PDF. Les cartes enfant n’ont jamais la réponse, les indices ni les notes
+  du parent. Vérifié : 123 tests + instantané HTML ; Chrome (build de production) : écran d’impression,
+  génération du kit, CSP respectée, aperçu des cartes / route / diplôme.
+- 6b à faire : passe accessibilité, fiches store, relecture des conditions d’usage des clés
+  gratuites, déploiement PWA et builds bêta. Impression réelle et rendu iOS/Android à essayer.

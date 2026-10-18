@@ -7,7 +7,7 @@ type ChipProps = {
   onPress: () => void;
   selected?: boolean;
   pictogram?: string;
-  accessibilityRole?: "radio" | "button";
+  accessibilityRole?: "radio" | "checkbox" | "button";
 };
 
 export function Chip({
@@ -21,7 +21,7 @@ export function Chip({
     <Pressable
       accessibilityRole={accessibilityRole}
       accessibilityLabel={label}
-      aria-checked={accessibilityRole === "radio" ? selected : undefined}
+      aria-checked={accessibilityRole === "button" ? undefined : selected}
       onPress={onPress}
       className={`min-h-11 flex-row items-center gap-2 rounded-full border px-4 py-2 active:opacity-80 ${
         selected ? "border-night bg-night" : "border-night/30 bg-white"

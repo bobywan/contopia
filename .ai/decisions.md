@@ -203,4 +203,27 @@
 
 **Conséquences :** Chaque déploiement retélécharge tout le précache (quelques Mo). Si l'export dépasse largement cette taille, passer à un cache à la demande pour les gros fichiers.
 
+---
+
+## [2026-10-18] Cartes A6 recto, 4 par page A4
+
+**Contexte :** Le parent imprime un kit à découper ; un décalage recto-verso ruine les cartes.
+
+**Décision :** Cartes au format A6 (105 × 148,5 mm), 4 par feuille A4, recto seul. Un numéro d’étape
+discret dans un coin suffit au parent. Traits de coupe en pointillés. Polices système, comme l’app.
+
+**Conséquences :** Plus de papier qu’un format 6 cartes/page. Le réglage recto-verso de l’imprimante
+n’intervient pas.
+
+---
+
+## [2026-10-18] expo-print reçoit un format A4 explicite
+
+**Contexte :** `printToFileAsync` / `printAsync` sont en US Letter (612 × 792 pt) par défaut.
+
+**Décision :** Passer `width: 595, height: 842` (A4 à 72 pt/pouce) et des marges à 0 : le HTML du kit
+dessine déjà ses pages.
+
+**Conséquences :** Sans ce réglage, les cartes A6 seraient écrasées sur du Letter.
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->
