@@ -12,7 +12,7 @@ export function Button({ label, onPress, variant = "primary", disabled = false }
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       className={`min-h-11 items-center justify-center rounded-card px-5 py-3 active:opacity-80 disabled:opacity-40 ${
