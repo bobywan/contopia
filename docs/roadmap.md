@@ -143,6 +143,13 @@ Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/dom
 
 **Sortie :** une chasse `ready` se joue de bout en bout en mode avion sur iOS, Android et la PWA installée.
 
+**État (18/10/2026) :** découpé en deux PR.
+
+- 5a fait : mode maître du jeu (énigme, indices dévoilés sans délai, réponse et cachette masquées
+  derrière « Voir la réponse », reprise de session, écran maintenu allumé, « Quitter » par appui long
+  de 3 s). Vérifié : 118 tests ; parcours complet dans Chrome (dev) avec reprise après rechargement.
+- 5b à faire : service worker, bannière de mise à jour, aide à l'installation iOS, test hors ligne.
+
 ## Sprint 6 – Kit imprimable et finition
 
 **But :** un kit prêt à découper, et une app prête pour une bêta.

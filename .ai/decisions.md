@@ -180,4 +180,14 @@
 
 **Conséquences :** Une requête complète pour combler quelques blocs ; le texte reste cohérent avec le reste de l'histoire.
 
+---
+
+## [2026-10-18] La partie est enregistrée à chaque action
+
+**Contexte :** Une partie doit reprendre après la fermeture de l'application, sans perdre d'indice ni d'étape.
+
+**Décision :** `playSessionStore` enregistre la session dès chaque commande (pas de debounce : quelques événements par partie). Les écritures sont chaînées pour qu'une ancienne n'arrive jamais après une récente. Un échec est affiché, la progression reste en mémoire.
+
+**Conséquences :** Une session illisible est ignorée (le parent recommence) ; la chasse elle-même n'est pas touchée.
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->
