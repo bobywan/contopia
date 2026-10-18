@@ -5,10 +5,13 @@ import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import * as map from "@/domain/houseMapRules";
 import { createHunt } from "@/domain/hunt";
 import { selectSetupOption as applySetupOption } from "@/domain/setupRules";
+import type { BlockRef, BlockUpdate } from "@/domain/storyEdits";
+import * as storyEdits from "@/domain/storyEdits";
 import { moveStep as applyMoveStep, markStoryStale, refreshHuntStatus } from "@/domain/storyRules";
 import type {
   AgeBand,
   CatalogCategory,
+  GenerationMeta,
   Hunt,
   Id,
   SetupChoice,
@@ -55,6 +58,14 @@ type HuntDraftCommands = {
   addRouteStop: (spotId: Id) => void;
   removeRouteStop: (spotId: Id) => void;
   moveStep: (from: number, to: number) => void;
+  startStory: (generation: GenerationMeta) => void;
+  /** One call per validated model line. `force` is an explicit regenerate of that block. */
+  applyGenerated: (update: BlockUpdate, force?: boolean) => void;
+  editBlock: (update: BlockUpdate) => void;
+  validateBlock: (ref: BlockRef) => void;
+  validateAll: () => void;
+  restorePrevious: (ref: BlockRef) => void;
+  markFailed: (ref: BlockRef, reason: string) => void;
   setSaveState: (saveState: SaveState) => void;
 };
 
@@ -69,7 +80,7 @@ export const useHuntDraft = create<HuntDraftState & HuntDraftCommands>()(
       const at = now();
       let next = update(current, at);
       if (next === current) return;
-      // TODO: steps are not re-synced with the route yet — sprint 4 (generation) owns that.
+      next = storyEdits.syncStepsWithRoute(next, at);
       if (staleReason && next.story) {
         next = { ...next, story: markStoryStale(next.story, staleReason, at) };
       }
@@ -208,16 +219,45 @@ export const useHuntDraft = create<HuntDraftState & HuntDraftCommands>()(
         edit((hunt) => map.setTreasure(hunt, spotId), "routeChanged");
       },
 
+      // Route resync marks only the steps whose position changed; other texts stay valid.
       addRouteStop(spotId) {
-        edit((hunt) => map.addRouteStop(hunt, spotId), "routeChanged");
+        edit((hunt) => map.addRouteStop(hunt, spotId), null);
       },
 
       removeRouteStop(spotId) {
-        edit((hunt) => map.removeRouteStop(hunt, spotId), "routeChanged");
+        edit((hunt) => map.removeRouteStop(hunt, spotId), null);
       },
 
       moveStep(from, to) {
         edit((hunt, at) => applyMoveStep(hunt, from, to, at), null);
+      },
+
+      startStory(generation) {
+        edit((hunt, at) => storyEdits.startStory(hunt, generation, at), null);
+      },
+
+      applyGenerated(update, force = false) {
+        edit((hunt, at) => storyEdits.applyGenerated(hunt, update, at, { force }), null);
+      },
+
+      editBlock(update) {
+        edit((hunt, at) => storyEdits.editBlock(hunt, update, hunt.child.firstName, at), null);
+      },
+
+      validateBlock(ref) {
+        edit((hunt, at) => storyEdits.validateBlock(hunt, ref, at), null);
+      },
+
+      validateAll() {
+        edit((hunt, at) => storyEdits.validateAll(hunt, at), null);
+      },
+
+      restorePrevious(ref) {
+        edit((hunt, at) => storyEdits.restorePrevious(hunt, ref, at), null);
+      },
+
+      markFailed(ref, reason) {
+        edit((hunt, at) => storyEdits.markFailed(hunt, ref, reason, at), null);
       },
 
       setSaveState(saveState) {
