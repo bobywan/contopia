@@ -96,6 +96,74 @@ export const fr = {
     title: "Réglages",
     aiProvider: "Fournisseur d’IA",
   },
+  ai: {
+    intro:
+      "Contopia écrit l’histoire avec une IA. Choisis un service et colle ta clé personnelle : elle reste sur cet appareil.",
+    loading: "Lecture des réglages…",
+    current: (name: string) => `Une clé est enregistrée pour ${name}.`,
+    none: "Aucune clé enregistrée : l’écriture de l’histoire par l’IA est désactivée.",
+    provider: "Service d’IA",
+    getKey: "Obtenir une clé gratuite",
+    openKeyPage: (name: string) => `Ouvrir le site ${name}`,
+    keySteps: {
+      gemini: [
+        "Ouvre Google AI Studio et connecte-toi avec un compte Google.",
+        "Crée une clé API.",
+        "Copie la clé et colle-la ci-dessous.",
+      ],
+      groq: [
+        "Ouvre la console Groq et crée un compte gratuit.",
+        "Crée une nouvelle clé API.",
+        "Copie la clé et colle-la ci-dessous.",
+      ],
+      openrouter: [
+        "Ouvre OpenRouter et crée un compte gratuit.",
+        "Crée une nouvelle clé API.",
+        "Copie la clé et colle-la ci-dessous.",
+      ],
+      ollama: [
+        "Lance Ollama sur l’ordinateur de développement.",
+        "Télécharge le modèle gemma4:12b.",
+        "Indique l’adresse du serveur : localhost sur le Web, l’adresse IP de l’ordinateur sur un téléphone.",
+      ],
+    },
+    keyLabel: "Clé API",
+    keyPlaceholder: "Colle ta clé ici",
+    baseUrlLabel: "Adresse du serveur Ollama",
+    remember: "Se souvenir de la clé sur cet appareil",
+    rememberHelp: "Sinon, elle est oubliée à la fermeture de l’application.",
+    dataTitle: "Ce qui est envoyé à l’IA",
+    dataSent:
+      "Seulement l’univers, les personnages, la quête, le ton, la tranche d’âge et les noms des pièces et cachettes du parcours. Jamais le prénom de l’enfant, tes notes ni le reste de la maison.",
+    notices: {
+      gemini:
+        "Offre gratuite de Google : selon les conditions de Google, les textes envoyés et reçus peuvent servir à améliorer ses produits.",
+      groq: "Groq traite les textes envoyés pour produire la réponse, selon ses propres conditions d’utilisation.",
+      openrouter:
+        "OpenRouter transmet la demande à un hébergeur du modèle. Avec les modèles gratuits, cet hébergeur peut conserver les textes selon ses conditions.",
+      ollama: "Le modèle tourne sur ton ordinateur : rien ne quitte ton réseau.",
+    },
+    save: "Tester et enregistrer",
+    checking: "Vérification de la clé…",
+    saved: "Clé vérifiée et enregistrée.",
+    forget: "Supprimer la clé",
+    forgotten: "Clé supprimée de cet appareil.",
+    errors: {
+      offline: "Pas de connexion internet. Réessaie une fois connecté.",
+      missingApiKey: "Aucune clé n’est enregistrée pour ce service.",
+      invalidApiKey: "Cette clé est refusée par le service. Vérifie-la ou crées-en une nouvelle.",
+      rateLimited: "Le service reçoit trop de demandes. Patiente une minute puis réessaie.",
+      quotaExhausted:
+        "Le quota gratuit est épuisé pour aujourd’hui. Réessaie demain ou change de service.",
+      contentBlocked: "Le service a refusé d’écrire ce texte. Modifie la demande et réessaie.",
+      outputTruncated: "La réponse a été coupée avant la fin. Réessaie.",
+      invalidOutput: "La réponse de l’IA est inutilisable. Réessaie.",
+      timeout: "Le service met trop de temps à répondre. Réessaie.",
+      aborted: "Demande annulée.",
+      providerUnavailable: "Le service est indisponible pour le moment. Réessaie plus tard.",
+      unknown: "Une erreur inattendue est survenue. Réessaie.",
+    },
+  },
   placeholder: {
     comingSoon: "Écran en construction.",
   },
@@ -104,16 +172,15 @@ export const fr = {
     backHome: "Revenir à l'accueil",
   },
   dev: {
-    streamingTitle: "Test du streaming",
-    apiKeyLabel: "Clé API Gemini (non enregistrée)",
-    modelLabel: "Modèle",
-    promptLabel: "Consigne",
-    defaultPrompt:
-      "Écris en trois phrases le début d’une chasse au trésor sur le thème des pirates.",
-    start: "Lancer",
+    streamingTitle: "Test de génération",
+    help: "Génère une histoire d’exemple avec le service configuré dans les réglages.",
+    start: "Générer",
     stop: "Arrêter",
-    chunks: (count: number) =>
-      `${count} morceau${count > 1 ? "x" : ""} reçu${count > 1 ? "s" : ""}`,
-    error: (message: string) => `Erreur : ${message}`,
+    lines: (count: number) =>
+      `${count} ligne${count > 1 ? "s" : ""} validée${count > 1 ? "s" : ""}`,
+    rejected: (issues: string) => `Ligne refusée : ${issues}`,
+    missing: (positions: string) => `Étapes manquantes : ${positions}`,
+    timing: (firstMs: number | null, totalMs: number | null) =>
+      `Première ligne : ${firstMs ?? "–"} ms · total : ${totalMs ?? "–"} ms`,
   },
 } as const;
