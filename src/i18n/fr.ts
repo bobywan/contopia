@@ -220,10 +220,45 @@ export const fr = {
   settings: {
     title: "Réglages",
     aiProvider: "Fournisseur d’IA",
+    privacy: "Vie privée",
+  },
+  privacy: {
+    title: "Vie privée",
+    updated: "Dernière mise à jour : 18 octobre 2026",
+    sections: [
+      {
+        title: "Qui lit cette page",
+        body: "Contopia s’adresse au parent. L’enfant joue avec les textes que tu as validés, sans compte et sans connexion à une IA.",
+      },
+      {
+        title: "Ce qui reste sur cet appareil",
+        body: "Les chasses, le prénom de l’enfant, tes notes, les parties en cours, les PDF et ta clé d’IA (si tu as choisi de la mémoriser) restent sur cet appareil. Rien n’est envoyé à un serveur Contopia : il n’y en a pas.",
+      },
+      {
+        title: "Ce qui part vers une IA",
+        body: "Seulement si tu lances une écriture : l’univers, le rôle, le compagnon, la quête, le ton, la tranche d’âge, le terrain, et les noms des pièces et cachettes du parcours. Jamais le prénom, tes notes, une adresse, une photo ou une position GPS. Le prénom est remplacé par [[HERO]] avant l’envoi.",
+      },
+      {
+        title: "Ta clé d’IA",
+        body: "Tu colles ta propre clé (Google, Groq ou OpenRouter). Elle n’est ni dans l’application téléchargée ni dans un fichier d’export. Sur un téléphone elle est dans le coffre du système ; sur le Web elle est chiffrée dans le navigateur, ou oubliée à la fermeture si tu ne demandes pas de s’en souvenir.",
+      },
+      {
+        title: "Mesure d’audience",
+        body: "Pas de compteur, pas de publicité, pas de script tiers. Les seuls appels réseau, hors installation de l’app, vont au service d’IA que tu as choisi, et seulement quand tu écris une histoire.",
+      },
+      {
+        title: "Application installée (PWA)",
+        body: "Une fois ouverte, l’app peut fonctionner hors ligne : une copie des fichiers de l’interface est gardée par le navigateur. Une nouvelle version attend que tu touches « Mettre à jour ».",
+      },
+      {
+        title: "Tes droits",
+        body: "Tu peux exporter une chasse (fichier JSON, sans clé), la supprimer, ou effacer les données du site dans les réglages du navigateur. Sur un téléphone, désinstaller l’app efface les chasses et la clé de cet appareil.",
+      },
+    ],
   },
   ai: {
     intro:
-      "Contopia écrit l’histoire avec une IA. Choisis un service et colle ta clé personnelle : elle reste sur cet appareil.",
+      "Contopia écrit l’histoire avec une IA. Choisis un service et colle ta clé personnelle : elle reste sur cet appareil. Ces services demandent 18 ans ; c’est toi qui appelles l’IA, jamais l’enfant.",
     loading: "Lecture des réglages…",
     current: (name: string) => `Une clé est enregistrée pour ${name}.`,
     none: "Aucune clé enregistrée : l’écriture de l’histoire par l’IA est désactivée.",
@@ -262,10 +297,10 @@ export const fr = {
       "Seulement l’univers, les personnages, la quête, le ton, la tranche d’âge et les noms des pièces et cachettes du parcours. Jamais le prénom de l’enfant, tes notes ni le reste de la maison.",
     notices: {
       gemini:
-        "Offre gratuite de Google : selon les conditions de Google, les textes envoyés et reçus peuvent servir à améliorer ses produits.",
-      groq: "Groq traite les textes envoyés pour produire la réponse, selon ses propres conditions d’utilisation.",
+        "Compte Google, 18 ans ou plus. En France et dans l’EEE, Google demande un projet avec facturation activée pour une appli : tes textes ne servent alors pas à entraîner leurs modèles (conservation limitée pour la sécurité). Hors EEE, l’offre gratuite sans facturation peut servir à améliorer les produits Google.",
+      groq: "Groq s’adresse aux développeurs (18 ans ou plus), pas à un usage grand public. Groq indique ne pas utiliser tes textes pour entraîner des modèles ; il les traite pour produire la réponse.",
       openrouter:
-        "OpenRouter transmet la demande à un hébergeur du modèle. Avec les modèles gratuits, cet hébergeur peut conserver les textes selon ses conditions.",
+        "OpenRouter transmet la demande à un hébergeur du modèle. Avec les modèles gratuits, cet hébergeur peut conserver les textes, voire les utiliser pour entraîner, selon ses conditions.",
       ollama: "Le modèle tourne sur ton ordinateur : rien ne quitte ton réseau.",
     },
     save: "Tester et enregistrer",

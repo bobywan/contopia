@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { Animated, Easing, Pressable, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { AccessibilityInfo, Animated, Easing, Pressable, Text, View } from "react-native";
 import { palette } from "./palette";
 
 type HoldButtonProps = {
@@ -13,8 +13,21 @@ type HoldButtonProps = {
 /** Parental gate: the action runs only after a continuous press; releasing early cancels it. */
 export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldButtonProps) {
   const progress = useRef(new Animated.Value(0)).current;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const sync = (enabled: boolean) => setReduceMotion(enabled);
+    void AccessibilityInfo.isReduceMotionEnabled().then(sync);
+    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", sync);
+    return () => sub.remove();
+  }, []);
 
   const start = () => {
+    if (reduceMotion) {
+      timer.current = setTimeout(onComplete, durationMs);
+      return;
+    }
     Animated.timing(progress, {
       toValue: 1,
       duration: durationMs,
@@ -28,6 +41,10 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
     });
   };
   const cancel = () => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
     progress.stopAnimation();
     progress.setValue(0);
   };
@@ -41,16 +58,18 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
       onPressOut={cancel}
       className="min-h-11 justify-center overflow-hidden rounded-card border border-night"
     >
-      <Animated.View
-        style={{
-          position: "absolute",
-          top: 0,
-          bottom: 0,
-          left: 0,
-          backgroundColor: palette.mist,
-          width: progress.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }),
-        }}
-      />
+      {reduceMotion ? null : (
+        <Animated.View
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: 0,
+            backgroundColor: palette.mist,
+            width: progress.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }),
+          }}
+        />
+      )}
       <View className="items-center px-5 py-3">
         <Text className="font-semibold text-base text-night">{label}</Text>
       </View>

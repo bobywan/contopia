@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!_expo/|assets/|sw\\.js$|manifest\\.json$|privacy\\.html$|favicon\\.ico$|icon-512\\.png$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
