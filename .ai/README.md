@@ -1,6 +1,6 @@
 # Mémoire projet IA
 
-Ce dossier contient la mémoire persistante du projet pour les agents IA (Cursor, Claude, etc.).
+Ce dossier contient la mémoire persistante du projet pour les agents IA (Claude Code).
 
 ## Fichiers
 

@@ -18,7 +18,7 @@ et mode maître du jeu.
 - Le prénom de l'enfant est optionnel et n'est jamais envoyé par défaut (jeton `[[HERO]]` substitué localement).
 - Le parent valide chaque texte avant que l'enfant le voie.
 
-Détails : [`.cursor/rules/privacy-ai.mdc`](.cursor/rules/privacy-ai.mdc) et [`docs/roadmap.md`](docs/roadmap.md).
+Détails : [`docs/project-rules.md`](docs/project-rules.md) et [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Stack
 
@@ -84,22 +84,10 @@ iOS et Android, le fichier sans suffixe celle du web.
 
 ## Environnement de développement IA
 
-Hérité de [boby-boilerplate](https://github.com/bobywan/boby-boilerplate). Le script de synchronisation
-du boilerplate n'est pas repris pour l'instant.
+Le dépôt est travaillé avec Claude Code.
 
-| Outil | Rôle | Installation |
-| --- | --- | --- |
-| [Context Mode](https://github.com/mksglu/context-mode) | MCP : protection de la fenêtre de contexte, session persistante | `npm install -g context-mode` |
-| [Headroom](https://github.com/chopratejas/headroom) | MCP : compression de contexte | `pip install "headroom-ai[mcp]"` |
-| [Serena](https://github.com/oraios/serena) | MCP : navigation symbolique (références, renommage) | `uv tool install -p 3.13 serena-agent` |
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Règle Cursor : code minimal | Intégré |
-
-Vérification : `context-mode doctor`, `headroom mcp status`, `serena --version`, puis
-**Cursor → Settings → MCP**.
-
-- Règles : `.cursor/rules/` (générales, produit, architecture, vie privée, et règles par dossier).
+- Règles du projet : [`AGENTS.md`](AGENTS.md) (importé par `CLAUDE.md`) et [`docs/project-rules.md`](docs/project-rules.md).
 - Mémoire projet : `.ai/project-context.md` et `.ai/decisions.md`, à tenir à jour.
-- Point d'entrée des agents : [`AGENTS.md`](AGENTS.md).
 
 ## Licence
 

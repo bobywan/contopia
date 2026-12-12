@@ -252,4 +252,14 @@ Les notices dans Réglages reprennent ces points, sans copier les contrats.
 
 **Conséquences :** Tant que les secrets ne sont pas posés, `main` est vert mais rien n’est en ligne.
 
+## [2026-12-12] Cursor abandonné, seul Claude Code
+
+**Contexte :** Cursor n'est plus utilisé ; Claude Code ne lit jamais `.cursor/`.
+
+**Décision :** Cursor abandonné, seul Claude Code. Les règles propres au projet sont rapatriées dans `AGENTS.md` et `docs/project-rules.md`, `.cursor/` est supprimé. Les règles génériques (00-06, ponytail, typescript-react, context-mode) sont abandonnées.
+
+**Conséquences :** Les entrées précédentes sur Context Mode, Headroom, Serena et Ponytail (règle Cursor) sont obsolètes.
+
+---
+
 <!-- Ajoute tes décisions ci-dessous en suivant le même format -->
