@@ -21,20 +21,16 @@ Before proposing structural changes, read:
 - Expo changes every SDK: read the docs of the installed major (`https://docs.expo.dev/versions/v57.0.0/`)
   instead of relying on memory. Add dependencies with `npx expo install`.
 
-## MCP servers
+## Project rules
 
-Configured in `.cursor/mcp.json`:
+Folder-by-folder rules (architecture layers, privacy, domain, state, persistence, AI services, prompts,
+print, UI, tests) are in [`docs/project-rules.md`](docs/project-rules.md). Read the section for the folder
+you touch. Example: when you touch `src/domain/`, keep it pure and bump `HUNT_SCHEMA_VERSION` on any
+`Hunt` change.
 
-- **context-mode** — protects the context window via sandbox tools (`ctx_*`). See `.cursor/rules/context-mode.mdc`.
-- **headroom** — compresses context payloads.
-- **serena** — IDE-level symbolic tools (`find_symbol`, `rename_symbol`, …) for structural refactors.
-
-## Active Cursor rules
-
-- Agent behaviour (boilerplate): `00-general`, `01-code-quality`, `03-git-workflow`, `04-security`,
-  `05-documentation`, `06-docker`, `context-mode`, `ponytail`, `typescript-react`
-- Project: `project-stack`, `product`, `02-architecture`, `privacy-ai`
-- Scoped by path: `domain`, `state`, `persistence`, `ai-services`, `prompts`, `ui-styling`, `print`, `testing`
+- UI strings, stories and PDF are French; code, identifiers and code comments are English.
+- Layers: `app` > `features` > `state` > `services` > `domain`; imports only go down.
+- Biome is the only lint and format tool (never add ESLint or Prettier); it also enforces the layer boundaries.
 
 ## Commands (Node 24 LTS)
 

@@ -1,10 +1,10 @@
 # Roadmap – premier incrément
 
-Hypothèse de cadence : un sprint ≈ une semaine pour un développeur assisté par Cursor.
+Hypothèse de cadence : un sprint ≈ une semaine pour un développeur assisté par un agent IA.
 Chaque sprint se termine par un critère de sortie vérifiable sur les trois cibles (Web, iOS, Android) sauf mention contraire.
 
 Les contrats déjà posés sont la référence : `src/domain/types.ts`, `src/domain/ageProfiles.ts`,
-`src/services/ai/types.ts`, `src/services/ai/prompts/system.ts`, `.cursor/rules/`.
+`src/services/ai/types.ts`, `src/services/ai/prompts/system.ts`, `docs/project-rules.md`.
 
 ---
 

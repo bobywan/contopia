@@ -65,15 +65,9 @@ src/i18n/       # Textes français
 
 ---
 
-## Outils IA configurés
+## Outils IA
 
-| Outil | Rôle |
-|-------|------|
-| Context Mode | MCP — protection de la fenêtre de contexte, session persistante |
-| Headroom | MCP — compression de contexte |
-| Serena | MCP — navigation symbolique (références, renommage) |
-| Ponytail | Règle Cursor — YAGNI ladder |
-| Règles `.cursor/rules/` | Générales (00-06), produit, stack, architecture, vie privée, et par dossier |
+Claude Code. Règles du projet : `AGENTS.md` et `docs/project-rules.md`.
 
 ---
 
