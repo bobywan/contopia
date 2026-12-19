@@ -20,8 +20,7 @@ import { useHuntDraft } from "@/state/huntDraftStore";
 
 export type Busy = "story" | BlockRef | null;
 export type GenerationError =
-  | { kind: "llm"; code: LlmErrorCode }
-  | { kind: "issues"; issues: Issue[] };
+  { kind: "llm"; code: LlmErrorCode } | { kind: "issues"; issues: Issue[] };
 
 type Task = (args: {
   hunt: Hunt;

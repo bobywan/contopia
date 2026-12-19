@@ -30,7 +30,7 @@ export default function HuntLayout() {
         : fr.hunt.loading;
   return (
     <Screen title={fr.app.name}>
-      <Text accessibilityLiveRegion="polite" className="text-base text-ink">
+      <Text accessibilityLiveRegion="polite" className="text-ink text-base">
         {message}
       </Text>
       {loadState === "notFound" || loadState === "error" ? (

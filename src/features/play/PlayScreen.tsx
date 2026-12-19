@@ -39,7 +39,7 @@ export function PlayScreen() {
   if (hunt.status !== "ready" || !story) {
     return (
       <Screen title={fr.hunt.play}>
-        <Text className="text-base text-ink">{fr.play.notReady}</Text>
+        <Text className="text-ink text-base">{fr.play.notReady}</Text>
         <LinkButton
           href={{ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } }}
           label={fr.play.goStory}
@@ -72,7 +72,7 @@ export function PlayScreen() {
   if (loadedHuntId !== hunt.id) {
     return (
       <Screen title={display(story.title.text)}>
-        <Text className="text-base text-ink">{fr.play.loading}</Text>
+        <Text className="text-ink text-base">{fr.play.loading}</Text>
       </Screen>
     );
   }
@@ -81,7 +81,7 @@ export function PlayScreen() {
     const canResume = session !== null && session.finishedAt === null;
     return (
       <Screen title={display(story.title.text)}>
-        <Text className="font-semibold text-ink text-sm">{fr.play.readAloud}</Text>
+        <Text className="text-ink text-sm font-semibold">{fr.play.readAloud}</Text>
         <Text className="text-ink text-xl leading-8">{display(story.pitch.text)}</Text>
         {canResume ? (
           <>
@@ -122,10 +122,10 @@ export function PlayScreen() {
 
   return (
     <Screen title={fr.play.step(index + 1, total)}>
-      <Text className="text-2xl text-ink leading-9">{display(step.riddle)}</Text>
+      <Text className="text-ink text-2xl leading-9">{display(step.riddle)}</Text>
 
       {step.hints.slice(0, level).map((hint) => (
-        <Text key={hint.level} className="text-base text-night">
+        <Text key={hint.level} className="text-night text-base">
           {fr.play.hint(hint.level, display(hint.text))}
         </Text>
       ))}
@@ -138,8 +138,8 @@ export function PlayScreen() {
       ) : null}
 
       {showAnswer ? (
-        <View className="gap-1 rounded-card bg-white p-4">
-          <Text className="font-semibold text-base text-night">
+        <View className="rounded-card gap-1 bg-white p-4">
+          <Text className="text-night text-base font-semibold">
             {fr.play.answer} : {display(step.answer)}
           </Text>
           <Text className="text-ink text-sm">

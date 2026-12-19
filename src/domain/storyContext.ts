@@ -11,8 +11,7 @@ import type {
 } from "./types";
 
 export type StoryContextResult =
-  | { ok: true; context: StoryContext }
-  | { ok: false; issues: Issue[] };
+  { ok: true; context: StoryContext } | { ok: false; issues: Issue[] };
 
 /**
  * The only way to build what leaves the device. Fails on incomplete setup, invalid route or any

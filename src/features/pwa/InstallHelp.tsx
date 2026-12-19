@@ -24,8 +24,8 @@ export function InstallHelp() {
   };
 
   return (
-    <View className="gap-3 rounded-card bg-white p-4">
-      <Text className="font-semibold text-base text-night">{fr.pwa.installTitle}</Text>
+    <View className="rounded-card gap-3 bg-white p-4">
+      <Text className="text-night text-base font-semibold">{fr.pwa.installTitle}</Text>
       <Text className="text-ink text-sm">{ios ? fr.pwa.installIos : fr.pwa.installHelp}</Text>
       <View className="flex-row flex-wrap gap-2">
         {ios ? null : <Button label={fr.pwa.install} onPress={() => void promptInstall()} />}

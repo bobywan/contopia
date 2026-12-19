@@ -56,7 +56,7 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
       accessibilityHint={hint}
       onPressIn={start}
       onPressOut={cancel}
-      className="min-h-11 justify-center overflow-hidden rounded-card border border-night"
+      className="rounded-card border-night min-h-11 justify-center overflow-hidden border"
     >
       {reduceMotion ? null : (
         <Animated.View
@@ -71,7 +71,7 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
         />
       )}
       <View className="items-center px-5 py-3">
-        <Text className="font-semibold text-base text-night">{label}</Text>
+        <Text className="text-night text-base font-semibold">{label}</Text>
       </View>
     </Pressable>
   );

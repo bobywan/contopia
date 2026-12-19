@@ -78,7 +78,7 @@ export function SetupScreen() {
           />
         </>
       ) : (
-        <Text className="text-base text-ink">{fr.setup.chooseThemeFirst}</Text>
+        <Text className="text-ink text-base">{fr.setup.chooseThemeFirst}</Text>
       )}
 
       <Section title={fr.setup.tone}>
@@ -104,12 +104,12 @@ export function SetupScreen() {
             setChildFirstName(text);
           }}
           autoComplete="off"
-          className="min-h-11 rounded-card border border-mist bg-white px-4 py-2 text-base text-ink"
+          className="rounded-card border-mist text-ink min-h-11 border bg-white px-4 py-2 text-base"
         />
         <Text className="text-ink text-sm">{fr.setup.firstNameHelp}</Text>
       </Section>
 
-      <Text accessibilityLiveRegion="polite" className="text-base text-ink">
+      <Text accessibilityLiveRegion="polite" className="text-ink text-base">
         {missing > 0 ? fr.setup.missing(missing) : fr.setup.complete}
       </Text>
       <Button

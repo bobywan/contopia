@@ -16,6 +16,7 @@ CSS en ligne, SVG en ligne, `@page { size: A4; margin: 0 }`, unités mm, `break-
 aucune URL externe. `[[HERO]]` est remplacé avant le rendu ; tout texte est échappé.
 
 Parties (cochées par le parent) :
+
 - `cards` : une carte par étape (bandeau titre, énigme, numéro).
 - `roadmap` : introduction, puis pour chaque carte où la poser (carte 1 remise à l'enfant,
   carte i cachée à `route[i-1]`), vers quoi elle mène (réponse), ses 3 indices ; conclusion.

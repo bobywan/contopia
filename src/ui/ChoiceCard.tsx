@@ -27,7 +27,7 @@ export function ChoiceCard({ label, pictogram, selected, onPress }: ChoiceCardPr
           aria-checked={selected}
           accessibilityLabel={label}
           onPress={onPress}
-          className={`min-h-24 items-center justify-center gap-2 rounded-card border-2 p-3 active:opacity-80 ${
+          className={`rounded-card min-h-24 items-center justify-center gap-2 border-2 p-3 active:opacity-80 ${
             selected ? "border-treasure bg-white" : "border-transparent bg-white/70"
           }`}
         >
@@ -36,7 +36,7 @@ export function ChoiceCard({ label, pictogram, selected, onPress }: ChoiceCardPr
             size={34}
             color={selected ? palette.treasure : palette.night}
           />
-          <Text className="text-center font-semibold text-night text-sm">{label}</Text>
+          <Text className="text-night text-center text-sm font-semibold">{label}</Text>
         </Pressable>
       </Animated.View>
     </View>

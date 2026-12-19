@@ -11,13 +11,13 @@ export function UpdateBanner() {
   return (
     <SafeAreaView edges={["top"]} className="bg-night">
       <View accessibilityLiveRegion="polite" className="flex-row items-center gap-3 px-4 py-2">
-        <Text className="flex-1 text-parchment text-sm">{fr.pwa.updateReady}</Text>
+        <Text className="text-parchment flex-1 text-sm">{fr.pwa.updateReady}</Text>
         <Pressable
           accessibilityRole="button"
           onPress={applyUpdate}
-          className="min-h-11 justify-center rounded-card bg-parchment px-4 active:opacity-80"
+          className="rounded-card bg-parchment min-h-11 justify-center px-4 active:opacity-80"
         >
-          <Text className="font-semibold text-night">{fr.pwa.update}</Text>
+          <Text className="text-night font-semibold">{fr.pwa.update}</Text>
         </Pressable>
       </View>
     </SafeAreaView>

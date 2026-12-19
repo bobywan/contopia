@@ -28,7 +28,7 @@ export function IconButton({
       disabled={disabled}
       onPress={onPress}
       hitSlop={4}
-      className="h-11 w-11 items-center justify-center rounded-full active:bg-mist disabled:opacity-30"
+      className="active:bg-mist h-11 w-11 items-center justify-center rounded-full disabled:opacity-30"
     >
       <Pictogram name={icon} size={24} color={active ? activeColor : palette.night} />
     </Pressable>

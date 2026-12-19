@@ -32,8 +32,7 @@ export interface ChatMessage {
 export type JsonSchema = Readonly<Record<string, unknown>>;
 
 export type ResponseFormat =
-  | { kind: "text" }
-  | { kind: "jsonSchema"; name: string; schema: JsonSchema };
+  { kind: "text" } | { kind: "jsonSchema"; name: string; schema: JsonSchema };
 
 export interface CompletionRequest {
   modelId: string;

@@ -16,11 +16,11 @@ export function Button({ label, onPress, variant = "primary", disabled = false }
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      className={`min-h-11 items-center justify-center rounded-card px-5 py-3 active:opacity-80 disabled:opacity-40 ${
-        primary ? "bg-night" : "border border-night bg-transparent"
+      className={`rounded-card min-h-11 items-center justify-center px-5 py-3 active:opacity-80 disabled:opacity-40 ${
+        primary ? "bg-night" : "border-night border bg-transparent"
       }`}
     >
-      <Text className={`font-semibold text-base ${primary ? "text-parchment" : "text-night"}`}>
+      <Text className={`text-base font-semibold ${primary ? "text-parchment" : "text-night"}`}>
         {label}
       </Text>
     </Pressable>

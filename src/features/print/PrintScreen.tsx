@@ -26,7 +26,7 @@ export function PrintScreen() {
   if (hunt.status !== "ready" || !hunt.story) {
     return (
       <Screen title={fr.print.title}>
-        <Text className="text-base text-ink">{fr.print.notReady}</Text>
+        <Text className="text-ink text-base">{fr.print.notReady}</Text>
         <LinkButton
           href={{ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } }}
           label={fr.print.goStory}
@@ -59,9 +59,9 @@ export function PrintScreen() {
         ))}
       </View>
       {parts.cards ? (
-        <Text className="text-base text-ink">{fr.print.summary(cards, cardPageCount(cards))}</Text>
+        <Text className="text-ink text-base">{fr.print.summary(cards, cardPageCount(cards))}</Text>
       ) : null}
-      {nothing ? <Text className="text-base text-coral">{fr.print.nothing}</Text> : null}
+      {nothing ? <Text className="text-coral text-base">{fr.print.nothing}</Text> : null}
 
       <Button label={fr.print.print} onPress={() => run(printHtml)} disabled={nothing} />
       {canSharePdf ? (
@@ -73,7 +73,7 @@ export function PrintScreen() {
         />
       ) : null}
       {failed ? (
-        <Text accessibilityLiveRegion="polite" className="text-base text-coral">
+        <Text accessibilityLiveRegion="polite" className="text-coral text-base">
           {fr.print.failed}
         </Text>
       ) : null}

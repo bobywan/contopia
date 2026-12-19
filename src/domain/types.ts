@@ -9,13 +9,7 @@ export type Terrain = "indoor" | "garden" | "mixed";
 export type SpotLocation = "indoor" | "outdoor";
 
 export type RiddleKind =
-  | "description"
-  | "rhyme"
-  | "question"
-  | "charade"
-  | "wordplay"
-  | "simpleCipher"
-  | "deduction";
+  "description" | "rhyme" | "question" | "charade" | "wordplay" | "simpleCipher" | "deduction";
 
 export type EmotionalIntensity = "gentle" | "moderate" | "thrilling";
 export type ReadingMode = "readAloud" | "childReads";
@@ -113,13 +107,7 @@ export type Route = Id[];
 // ---------- Phase 3: story ----------
 
 export type ContentStatus =
-  | "pending"
-  | "streaming"
-  | "generated"
-  | "edited"
-  | "validated"
-  | "stale"
-  | "failed";
+  "pending" | "streaming" | "generated" | "edited" | "validated" | "stale" | "failed";
 
 export type ContentOrigin = "model" | "parent";
 

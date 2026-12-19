@@ -34,7 +34,7 @@ export function Chip({
           color={selected ? palette.parchment : palette.night}
         />
       ) : null}
-      <Text className={`text-sm ${selected ? "font-semibold text-parchment" : "text-night"}`}>
+      <Text className={`text-sm ${selected ? "text-parchment font-semibold" : "text-night"}`}>
         {label}
       </Text>
     </Pressable>
