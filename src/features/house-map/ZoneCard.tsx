@@ -29,7 +29,7 @@ function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
     <View className="gap-1">
       <View className="flex-row items-center gap-2">
         <Pictogram name={spot.pictogramId} size={22} />
-        <Text className="flex-1 text-base text-ink">{spot.label}</Text>
+        <Text className="text-ink flex-1 text-base">{spot.label}</Text>
         <IconButton
           icon={isTreasure ? "treasure-chest" : "treasure-chest-outline"}
           label={isTreasure ? fr.map.treasure : fr.map.setTreasure}
@@ -65,9 +65,9 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
     [];
 
   return (
-    <View className="gap-3 rounded-card bg-white p-4">
+    <View className="rounded-card gap-3 bg-white p-4">
       <View className="flex-row items-center gap-2">
-        <Text accessibilityRole="header" className="flex-1 font-semibold text-lg text-night">
+        <Text accessibilityRole="header" className="text-night flex-1 text-lg font-semibold">
           {zone.label}
         </Text>
         <IconButton

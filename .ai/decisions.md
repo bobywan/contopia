@@ -13,6 +13,7 @@
 **Décision :** BiomeJS v2 remplace à la fois ESLint et Prettier — un seul outil, une seule config (`biome.json`), une seule commande (`npm run check`).
 
 **Alternatives écartées :**
+
 - ESLint + Prettier : deux outils à maintenir, conflits de règles, plus lent
 - oxlint : performant mais moins mature, pas de formatter intégré
 
@@ -27,6 +28,7 @@
 **Décision :** Les deux coexistent — ils couvrent des besoins complémentaires. Headroom compresse les payloads entrants, Context Mode gère la persistance de session et les outils sandbox.
 
 **Alternatives écartées :**
+
 - Context Mode seul : perd la compression Headroom déjà en place
 - Headroom seul : pas de session persistante, pas de sandbox tools
 
@@ -41,6 +43,7 @@
 **Décision :** Copie directe de `.cursor/rules/ponytail.mdc` depuis le repo officiel. Aucune dépendance, aucun hook.
 
 **Alternatives écartées :**
+
 - Attendre un plugin Cursor natif : pas de date prévue
 - Ne pas intégrer Ponytail : perdre le bénéfice du YAGNI ladder
 
@@ -55,6 +58,7 @@
 **Décision :** Ajout de Serena comme serveur MCP avec `--context=ide --project-from-cwd`. Le contexte `ide` est recommandé pour Cursor/Windsurf — il désactive les outils Serena qui doublonnent les capacités natives (Shell, Read, search) pour éviter la surcharge de contexte.
 
 **Alternatives écartées :**
+
 - Ne pas ajouter Serena : perd le rename cross-file symbolique, les find-references et le refactoring sûr
 - Contexte `claude-code` : trop de doublons avec les outils Cursor natifs
 
@@ -69,6 +73,7 @@
 **Décision :** Expo SDK 57 (RN 0.86, React 19.2). Versions alignées par `npx expo install`, `expo-doctor` vert.
 
 **Alternatives écartées :**
+
 - SDK 58 : NativeWind 5 encore en préversion, pas de test possible dans Expo Go
 
 **Conséquences :** Montée en 58 à planifier quand NativeWind la supporte ; il faudra alors un build de développement si Expo Go ne propose plus le 57.
@@ -82,6 +87,7 @@
 **Décision :** `tailwind.config.js` avec preset NativeWind, `darkMode: 'class'` (obligatoire sur le web), palette du produit.
 
 **Alternatives écartées :**
+
 - Tailwind v4 : non supporté par NativeWind stable
 - StyleSheet seul : plus verbeux, pas de partage avec le web
 
@@ -96,6 +102,7 @@
 **Décision :** Biome partout. Les frontières sont des `noRestrictedImports` (patterns) dans des `overrides` par dossier, une par feature.
 
 **Alternatives écartées :**
+
 - ESLint + Prettier : deux outils, contraire au boilerplate
 
 **Conséquences :** Perte des règles spécifiques Expo/React Hooks d'ESLint. Toute nouvelle feature doit recevoir son override dans `biome.json`.
@@ -109,6 +116,7 @@
 **Décision :** Abstraction maison `LlmProvider` sur `fetch` (pas de SDK). Gemini natif par défaut (`gemini-3.8-flash`), adaptateur compatible OpenAI pour Groq, OpenRouter et Ollama (dev uniquement). Clé collée par le parent : expo-secure-store sur mobile, WebCrypto + IndexedDB (ou session seule) sur le web. Streaming SSE puis JSON Lines.
 
 **Alternatives écartées :**
+
 - Proxy backend : coût et exploitation, reporté hors du premier incrément
 - SDK officiels : poids du bundle, compatibilité React Native incertaine
 
@@ -123,6 +131,7 @@
 **Décision :** Expo Router en sortie `single`, page HTML dans `public/index.html`. Service worker et CSP ajoutés au sprint 5 ; la CSP est injectée dans `dist/index.html` au build, jamais en dev (elle casserait le rechargement de Metro).
 
 **Alternatives écartées :**
+
 - Sortie `static` : rendu serveur inutile, complique le service worker
 
 **Conséquences :** L'hébergeur et le service worker doivent réécrire les routes profondes vers `index.html` (`navigateFallback`).
@@ -146,6 +155,7 @@
 **Décision :** Le `SecretStore` garde un seul identifiant `{ providerId, apiKey }`. Le service actif est celui de cette clé, avec le modèle par défaut de `providers/config.ts`. La clé n'est enregistrée qu'après un appel de vérification réussi.
 
 **Alternatives écartées :**
+
 - Une clé par service et un réglage « service actif » : un second stockage pour un cas rare
 
 **Conséquences :** Changer de service remplace la clé précédente. Le choix du modèle par le parent n'existe pas.
@@ -199,6 +209,7 @@
 **Décision :** `scripts/build-web.mjs` génère `dist/sw.js` depuis `scripts/sw.template.js` : précache de tous les fichiers exportés, version = empreinte de leur contenu, navigation servie par `index.html` en cache. Une nouvelle version attend que le parent touche « Mettre à jour ».
 
 **Alternatives écartées :**
+
 - Workbox : une dépendance de build pour une quarantaine de lignes
 
 **Conséquences :** Chaque déploiement retélécharge tout le précache (quelques Mo). Si l'export dépasse largement cette taille, passer à un cache à la demande pour les gros fichiers.
@@ -233,6 +244,7 @@ dessine déjà ses pages.
 **Contexte :** Une appli proposée à des parents en France (EEE), clé collée par le parent.
 
 **Décision :**
+
 - Gemini : en EEE Google demande un projet facturé pour un client API ; les textes ne servent alors
   pas à l’entraînement. Hors EEE, l’offre gratuite sans facturation peut améliorer les produits.
   Titulaire de la clé : 18 ans. L’enfant n’appelle pas le modèle.

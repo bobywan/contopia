@@ -74,22 +74,22 @@ export function StoryScreen() {
 
   return (
     <Screen title={fr.story.title}>
-      <Text className="text-base text-ink">{fr.story.intro}</Text>
+      <Text className="text-ink text-base">{fr.story.intro}</Text>
 
       {provider === null ? (
-        <View className="gap-2 rounded-card bg-white p-4">
-          <Text className="text-base text-ink">{fr.story.noProvider}</Text>
+        <View className="rounded-card gap-2 bg-white p-4">
+          <Text className="text-ink text-base">{fr.story.noProvider}</Text>
           <LinkButton href="/settings/ai-provider" label={fr.story.configureProvider} />
         </View>
       ) : null}
       {offline ? (
-        <Text accessibilityLiveRegion="polite" className="text-base text-coral">
+        <Text accessibilityLiveRegion="polite" className="text-coral text-base">
           {fr.story.offline}
         </Text>
       ) : null}
       {built.ok ? null : (
-        <View className="gap-2 rounded-card bg-white p-4">
-          <Text className="text-base text-ink">{fr.story.contextIncomplete}</Text>
+        <View className="rounded-card gap-2 bg-white p-4">
+          <Text className="text-ink text-base">{fr.story.contextIncomplete}</Text>
           <IssueList messages={built.issues.map(describeIssue)} />
           <View className="flex-row flex-wrap gap-2">
             <LinkButton
@@ -106,7 +106,7 @@ export function StoryScreen() {
 
       {busy === "story" ? (
         <View className="gap-2">
-          <Text accessibilityLiveRegion="polite" className="font-semibold text-base text-night">
+          <Text accessibilityLiveRegion="polite" className="text-night text-base font-semibold">
             {fr.story.writing(total - missing, total)}
           </Text>
           <Button label={fr.story.stop} variant="secondary" onPress={stop} />
@@ -120,7 +120,7 @@ export function StoryScreen() {
       ) : null}
 
       {error?.kind === "llm" ? (
-        <Text accessibilityLiveRegion="polite" className="text-base text-coral">
+        <Text accessibilityLiveRegion="polite" className="text-coral text-base">
           {fr.ai.errors[error.code]}
         </Text>
       ) : error ? (
@@ -146,7 +146,7 @@ export function StoryScreen() {
           <Button label={fr.story.validateAll} onPress={validateAll} disabled={!hasToReview} />
           {hunt.status === "ready" ? (
             <View className="gap-2">
-              <Text accessibilityLiveRegion="polite" className="text-base text-leaf">
+              <Text accessibilityLiveRegion="polite" className="text-leaf text-base">
                 {fr.story.ready}
               </Text>
               <LinkButton

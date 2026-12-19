@@ -25,12 +25,12 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
     <Section title={fr.map.route}>
       <Text className="text-ink text-sm">{fr.map.routeHelp}</Text>
       {profile && setup.ageBand ? (
-        <Text className="font-semibold text-night text-sm">
+        <Text className="text-night text-sm font-semibold">
           {fr.map.routeBounds(profile.minSteps, profile.maxSteps, fr.ageBand[setup.ageBand])}
         </Text>
       ) : null}
 
-      {route.length === 0 ? <Text className="text-base text-ink">{fr.map.routeEmpty}</Text> : null}
+      {route.length === 0 ? <Text className="text-ink text-base">{fr.map.routeEmpty}</Text> : null}
       {route.map((spotId, index) => {
         const spot = spots.get(spotId);
         const zone = spot ? zones.get(spot.zoneId) : undefined;
@@ -41,13 +41,13 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
             key={spotId}
             accessible
             accessibilityLabel={fr.map.stepLabel(index + 1, label)}
-            className="flex-row items-center gap-2 rounded-card bg-white px-3 py-1"
+            className="rounded-card flex-row items-center gap-2 bg-white px-3 py-1"
           >
-            <Text className="w-6 text-center font-bold text-base text-night">{index + 1}</Text>
+            <Text className="text-night w-6 text-center text-base font-bold">{index + 1}</Text>
             {isTreasure ? (
               <Pictogram name="treasure-chest" size={22} color={palette.treasure} />
             ) : null}
-            <Text className="flex-1 text-base text-ink">{label}</Text>
+            <Text className="text-ink flex-1 text-base">{label}</Text>
             {isTreasure ? null : (
               <>
                 <IconButton
@@ -74,7 +74,7 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
       })}
 
       {route.length > 0 && issues.length === 0 ? (
-        <Text accessibilityLiveRegion="polite" className="text-base text-leaf">
+        <Text accessibilityLiveRegion="polite" className="text-leaf text-base">
           {fr.map.routeValid}
         </Text>
       ) : (

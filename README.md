@@ -22,16 +22,16 @@ Détails : [`docs/project-rules.md`](docs/project-rules.md) et [`docs/roadmap.md
 
 ## Stack
 
-| Outil | Usage |
-| --- | --- |
-| Expo SDK 57 / React Native 0.86 / React 19 | Application multiplateforme |
-| Expo Router (sortie web `single`) | Navigation par fichiers, SPA sur le web |
-| NativeWind 4 + Tailwind 3 | Styles |
-| Zustand + Immer, Zod | État et validation |
-| TypeScript 6 (strict) | Typage |
-| Biome 2 | Lint, format et frontières entre couches |
-| Jest (`jest-expo`) | Tests |
-| Node.js 24 LTS | Outillage |
+| Outil                                      | Usage                                    |
+| ------------------------------------------ | ---------------------------------------- |
+| Expo SDK 57 / React Native 0.86 / React 19 | Application multiplateforme              |
+| Expo Router (sortie web `single`)          | Navigation par fichiers, SPA sur le web  |
+| NativeWind 4 + Tailwind 3                  | Styles                                   |
+| Zustand + Immer, Zod                       | État et validation                       |
+| TypeScript 6 (strict)                      | Typage                                   |
+| Biome 2                                    | Lint, format et frontières entre couches |
+| Jest (`jest-expo`)                         | Tests                                    |
+| Node.js 24 LTS                             | Outillage                                |
 
 Fournisseurs de modèle (gratuits en premier) : Gemini par défaut, Groq et OpenRouter via l'adaptateur
 compatible OpenAI. Ollama sert uniquement en développement, jamais embarqué.
@@ -53,16 +53,16 @@ En développement, l'écran `/dev/streaming` permet de tester le streaming Gemin
 
 ## Scripts
 
-| Commande | Description |
-| --- | --- |
-| `npm run web` / `ios` / `android` | Lance Metro sur la plateforme |
-| `npm run build` | Export web statique dans `dist/` |
-| `npm run typecheck` | Vérifie les types |
-| `npm run lint` | Analyse Biome |
-| `npm run check` | Lint + format + tri des imports, avec correction |
-| `npm run ci` | Vérification Biome en lecture seule |
-| `npm test` | Tests Jest |
-| `npm run verify` | Typecheck + Biome + tests, à lancer avant chaque commit |
+| Commande                          | Description                                             |
+| --------------------------------- | ------------------------------------------------------- |
+| `npm run web` / `ios` / `android` | Lance Metro sur la plateforme                           |
+| `npm run build`                   | Export web statique dans `dist/`                        |
+| `npm run typecheck`               | Vérifie les types                                       |
+| `npm run lint`                    | Analyse Biome                                           |
+| `npm run check`                   | Lint + format + tri des imports, avec correction        |
+| `npm run ci`                      | Vérification Biome en lecture seule                     |
+| `npm test`                        | Tests Jest                                              |
+| `npm run verify`                  | Typecheck + Biome + tests, à lancer avant chaque commit |
 
 ## Structure
 

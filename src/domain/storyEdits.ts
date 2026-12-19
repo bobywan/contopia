@@ -18,8 +18,7 @@ import {
 export type TextBlockKey = "title" | "pitch" | "conclusion";
 export type BlockRef = { kind: TextBlockKey } | { kind: "step"; index: number };
 export type BlockUpdate =
-  | { kind: TextBlockKey; text: string }
-  | { kind: "step"; index: number; content: StepContent };
+  { kind: TextBlockKey; text: string } | { kind: "step"; index: number; content: StepContent };
 
 const PROTECTED = new Set(["edited", "validated"]);
 

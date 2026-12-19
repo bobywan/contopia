@@ -41,8 +41,8 @@ export function AiProviderScreen() {
 
   return (
     <Screen title={fr.settings.aiProvider}>
-      <Text className="text-base text-ink">{fr.ai.intro}</Text>
-      <Text accessibilityLiveRegion="polite" className="font-semibold text-base text-night">
+      <Text className="text-ink text-base">{fr.ai.intro}</Text>
+      <Text accessibilityLiveRegion="polite" className="text-night text-base font-semibold">
         {active === undefined
           ? fr.ai.loading
           : active
@@ -69,7 +69,7 @@ export function AiProviderScreen() {
 
       <Section title={fr.ai.getKey}>
         {fr.ai.keySteps[providerId].map((step, index) => (
-          <Text key={step} className="text-base text-ink">
+          <Text key={step} className="text-ink text-base">
             {`${index + 1}. ${step}`}
           </Text>
         ))}
@@ -112,13 +112,13 @@ export function AiProviderScreen() {
             value={remember}
             onValueChange={setRemember}
           />
-          <Text className="flex-1 text-base text-ink">{fr.ai.remember}</Text>
+          <Text className="text-ink flex-1 text-base">{fr.ai.remember}</Text>
         </View>
         <Text className="text-ink text-sm">{fr.ai.rememberHelp}</Text>
       </Section>
 
       <Section title={fr.ai.dataTitle}>
-        <Text className="text-base text-ink">{fr.ai.dataSent}</Text>
+        <Text className="text-ink text-base">{fr.ai.dataSent}</Text>
       </Section>
 
       <Button

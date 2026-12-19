@@ -99,12 +99,12 @@ export function StoryBlockCard({
   };
 
   return (
-    <View className="gap-3 rounded-card bg-white p-4">
+    <View className="rounded-card gap-3 bg-white p-4">
       <View className="flex-row items-center gap-2">
-        <Text accessibilityRole="header" className="flex-1 font-bold text-lg text-night">
+        <Text accessibilityRole="header" className="text-night flex-1 text-lg font-bold">
           {title}
         </Text>
-        <Text className={`font-semibold text-sm ${STATUS_COLOR[block.status]}`}>
+        <Text className={`text-sm font-semibold ${STATUS_COLOR[block.status]}`}>
           {fr.story.status[block.status]}
         </Text>
         {onMoveUp || onMoveDown ? (
@@ -139,7 +139,7 @@ export function StoryBlockCard({
                 multiline
                 value={value}
                 onChangeText={(text) => setDraft((d) => d.map((v, j) => (j === i ? text : v)))}
-                className="min-h-11 rounded-card border border-mist bg-parchment px-3 py-2 text-base text-ink"
+                className="rounded-card border-mist bg-parchment text-ink min-h-11 border px-3 py-2 text-base"
               />
             </View>
           ))}
@@ -149,7 +149,7 @@ export function StoryBlockCard({
           </View>
         </View>
       ) : empty ? (
-        <Text className="text-base text-ink italic">
+        <Text className="text-ink text-base italic">
           {working ? fr.story.working : fr.story.empty}
         </Text>
       ) : (
@@ -157,7 +157,7 @@ export function StoryBlockCard({
           {values.map((value, i) => (
             <Text
               key={labels[i] ?? i}
-              className={i === 0 ? "text-base text-ink" : "text-ink text-sm"}
+              className={i === 0 ? "text-ink text-base" : "text-ink text-sm"}
             >
               {labels[i] && i > 0 ? `${labels[i]} : ` : ""}
               {display(value)}

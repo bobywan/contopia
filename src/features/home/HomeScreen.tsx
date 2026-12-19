@@ -37,11 +37,11 @@ export function HomeScreen({ banner }: { banner?: ReactNode }) {
         </Text>
       ) : null}
 
-      {hunts?.length === 0 ? <Text className="text-base text-ink">{fr.home.empty}</Text> : null}
+      {hunts?.length === 0 ? <Text className="text-ink text-base">{fr.home.empty}</Text> : null}
 
       {hunts?.map((hunt) => (
-        <View key={hunt.id} className="gap-3 rounded-card bg-white p-4">
-          <Text className="font-semibold text-lg text-night">{hunt.title || fr.home.untitled}</Text>
+        <View key={hunt.id} className="rounded-card gap-3 bg-white p-4">
+          <Text className="text-night text-lg font-semibold">{hunt.title || fr.home.untitled}</Text>
           <Text className="text-ink text-sm">{huntMeta(hunt)}</Text>
           <View className="flex-row gap-3">
             <View className="flex-1">

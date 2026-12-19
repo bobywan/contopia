@@ -21,7 +21,7 @@ export function StoryGenerationTestScreen() {
 
   return (
     <Screen title={fr.dev.streamingTitle}>
-      <Text className="text-base text-ink">{fr.dev.help}</Text>
+      <Text className="text-ink text-base">{fr.dev.help}</Text>
       <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
         {AGE_BANDS.map((band) => (
           <Chip
@@ -56,7 +56,7 @@ export function StoryGenerationTestScreen() {
         <Text
           key={line.type === "step" ? `step-${line.position}` : line.type}
           selectable
-          className="rounded-card bg-white p-3 text-base text-ink leading-6"
+          className="rounded-card text-ink bg-white p-3 text-base leading-6"
         >
           {lineText(line)}
         </Text>

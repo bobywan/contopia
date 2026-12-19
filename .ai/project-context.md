@@ -16,17 +16,17 @@ Cible : Web (PWA hors ligne), iOS et Android. Catégorie store : Famille.
 
 ## Stack technique
 
-| Outil | Version | Rôle |
-|-------|---------|------|
-| Expo SDK | 57 | Plateforme (SDK 58 écarté : NativeWind stable non compatible) |
-| React Native / React | 0.86 / 19.2 | UI |
-| Expo Router | 57 | Routes dans `src/app`, `typedRoutes`, web en `single` (SPA) |
-| NativeWind / Tailwind | 4.2 / 3.4 | Styles, `darkMode: 'class'` |
-| Zustand + Immer, Zod | — | État, validation |
-| TypeScript | 6 (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | Typage |
-| Biome | 2.5 | Lint, format, frontières entre couches |
-| Jest (`jest-expo`) | — | Tests |
-| Node.js | 24 LTS | Outillage |
+| Outil                 | Version                                                              | Rôle                                                          |
+| --------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Expo SDK              | 57                                                                   | Plateforme (SDK 58 écarté : NativeWind stable non compatible) |
+| React Native / React  | 0.86 / 19.2                                                          | UI                                                            |
+| Expo Router           | 57                                                                   | Routes dans `src/app`, `typedRoutes`, web en `single` (SPA)   |
+| NativeWind / Tailwind | 4.2 / 3.4                                                            | Styles, `darkMode: 'class'`                                   |
+| Zustand + Immer, Zod  | —                                                                    | État, validation                                              |
+| TypeScript            | 6 (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | Typage                                                        |
+| Biome                 | 2.5                                                                  | Lint, format, frontières entre couches                        |
+| Jest (`jest-expo`)    | —                                                                    | Tests                                                         |
+| Node.js               | 24 LTS                                                               | Outillage                                                     |
 
 ---
 
@@ -43,6 +43,7 @@ src/i18n/       # Textes français
 ```
 
 **Principes :**
+
 - Dépendances `app → features → state → services → domain`, appliquées par Biome (`overrides`).
 - Pas d'import entre features. Le domaine n'importe ni React ni Expo.
 - Fichier sans suffixe = web, `.native.ts` = iOS/Android.
