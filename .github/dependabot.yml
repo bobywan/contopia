@@ -5,12 +5,26 @@ updates:
     schedule:
       interval: weekly
     # Expo SDK pins these versions: bump them with `npx expo install` on SDK upgrades.
+    # tailwindcss stays on 3.x for nativewind 4; typescript stays on the 6.0.x Expo pins.
     ignore:
       - dependency-name: "expo"
       - dependency-name: "expo-*"
+      - dependency-name: "@expo/*"
+      - dependency-name: "babel-preset-expo"
+      - dependency-name: "jest-expo"
+      - dependency-name: "jest"
+      - dependency-name: "@types/jest"
       - dependency-name: "react"
       - dependency-name: "react-dom"
+      - dependency-name: "@types/react"
       - dependency-name: "react-native"
+      - dependency-name: "react-native-*"
+      - dependency-name: "typescript"
+        versions: [">= 6.1"]
+      - dependency-name: "tailwindcss"
+        versions: [">= 4"]
+      - dependency-name: "nativewind"
+        versions: [">= 5"]
     groups:
       npm:
         patterns:
