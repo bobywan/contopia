@@ -20,6 +20,9 @@ const tokens = [
   "on-warning",
   "warning-container",
   "on-warning-container",
+  "surface-tint",
+  "header-bg",
+  "on-header",
 ];
 const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 
