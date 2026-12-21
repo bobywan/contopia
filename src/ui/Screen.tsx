@@ -10,7 +10,7 @@ export function Screen({ title, children }: PropsWithChildren<ScreenProps>) {
   return (
     <SafeAreaView className="bg-parchment flex-1">
       <ScrollView contentContainerClassName="gap-4 p-6">
-        <Text accessibilityRole="header" className="text-night text-3xl font-bold">
+        <Text accessibilityRole="header" className="font-display text-night text-3xl">
           {title}
         </Text>
         <View className="gap-4">{children}</View>
