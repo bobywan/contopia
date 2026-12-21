@@ -42,19 +42,6 @@ export function SetupScreen() {
         />
       }
     >
-      <Section title={fr.setup.ageBand}>
-        <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
-          {AGE_BANDS.map((band) => (
-            <Chip
-              key={band}
-              label={fr.ageBand[band]}
-              selected={setup.ageBand === band}
-              onPress={() => setAgeBand(band)}
-            />
-          ))}
-        </View>
-      </Section>
-
       <ChoiceSection
         category="theme"
         title={fr.setup.theme}
@@ -88,13 +75,28 @@ export function SetupScreen() {
           />
         </>
       ) : (
-        <Text className="text-ink text-base">{fr.setup.chooseThemeFirst}</Text>
+        <Text className="text-on-surface text-body-md">{fr.setup.chooseThemeFirst}</Text>
       )}
 
+      <Section title={fr.setup.ageBand}>
+        <View className="flex-row flex-wrap gap-2">
+          {AGE_BANDS.map((band) => (
+            <Chip
+              accessibilityRole="button"
+              key={band}
+              label={fr.ageBand[band]}
+              selected={setup.ageBand === band}
+              onPress={() => setAgeBand(band)}
+            />
+          ))}
+        </View>
+      </Section>
+
       <Section title={fr.setup.tone}>
-        <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
+        <View className="flex-row flex-wrap gap-2">
           {TONES.map((tone) => (
             <Chip
+              accessibilityRole="button"
               key={tone}
               label={fr.setup.tones[tone]}
               selected={setup.tone === tone}
@@ -114,12 +116,12 @@ export function SetupScreen() {
             setChildFirstName(text);
           }}
           autoComplete="off"
-          className="rounded-card border-outline text-ink min-h-12 border-2 bg-white px-4 py-2 text-base"
+          className="rounded-field border-outline bg-surface-container font-body text-body-md text-on-surface min-h-12 border-2 px-4 py-2"
         />
-        <Text className="text-ink text-sm">{fr.setup.firstNameHelp}</Text>
+        <Text className="text-on-surface-variant text-label-md">{fr.setup.firstNameHelp}</Text>
       </Section>
 
-      <Text accessibilityLiveRegion="polite" className="text-ink text-base">
+      <Text accessibilityLiveRegion="polite" className="text-on-surface text-body-md">
         {missing > 0 ? fr.setup.missing(missing) : fr.setup.complete}
       </Text>
     </Screen>
