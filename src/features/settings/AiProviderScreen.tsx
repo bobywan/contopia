@@ -1,3 +1,4 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Linking, Switch, Text, TextInput, View } from "react-native";
 import { fr } from "@/i18n/fr";
@@ -6,12 +7,14 @@ import { availableProviders } from "@/services/ai/providers/registry";
 import type { ProviderId } from "@/services/ai/types";
 import { Button } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
+import { Pictogram } from "@/ui/Pictogram";
 import { Screen } from "@/ui/Screen";
 import { Section } from "@/ui/Section";
+import { usePalette } from "@/ui/theme";
 import { type AiProviderStatus, useAiProvider } from "./useAiProvider";
 
 const inputClass =
-  "min-h-12 rounded-card border-2 border-outline bg-white px-4 py-2 text-base text-ink";
+  "min-h-12 rounded-field border-2 border-outline bg-surface px-4 py-2 font-body text-body-md text-on-surface";
 
 function statusMessage(status: AiProviderStatus): string | null {
   if (status.kind === "checking") return fr.ai.checking;
@@ -23,6 +26,18 @@ function statusMessage(status: AiProviderStatus): string | null {
 
 export function AiProviderScreen() {
   const { active, status, save, forget } = useAiProvider();
+  const router = useRouter();
+  const palette = usePalette();
+  // Set when the parent came from the story step: saving or going back leads there.
+  // A repeated query parameter arrives as an array: ignore it rather than build "a,b".
+  const param = useLocalSearchParams<{ huntId?: string | string[] }>().huntId;
+  const huntId = typeof param === "string" ? param : undefined;
+  // Pop back to the story screen below (it reloads the key on focus); navigate only on a deep link.
+  const backToStory = () => {
+    if (!huntId) return;
+    if (router.canGoBack()) router.back();
+    else router.navigate({ pathname: "/hunt/[huntId]/story", params: { huntId } });
+  };
   const [providerId, setProviderId] = useState<ProviderId>("gemini");
   const [apiKey, setApiKey] = useState("");
   const [baseUrl, setBaseUrl] = useState(PROVIDER_CONFIG.ollama.baseUrl);
@@ -37,13 +52,22 @@ export function AiProviderScreen() {
       baseUrl: config.devOnly ? baseUrl.trim() : null,
       remember,
     });
-    if (saved) setApiKey("");
+    if (!saved) return;
+    setApiKey("");
+    backToStory();
   };
 
   return (
-    <Screen title={fr.settings.aiProvider}>
-      <Text className="text-ink text-base">{fr.ai.intro}</Text>
-      <Text accessibilityLiveRegion="polite" className="text-night text-base font-semibold">
+    <Screen
+      title={fr.settings.aiProvider}
+      headerAction={
+        huntId ? (
+          <Button label={fr.ai.backToStory} variant="secondary" onPress={backToStory} />
+        ) : undefined
+      }
+    >
+      <Text className="font-body text-body-md text-on-surface">{fr.ai.intro}</Text>
+      <Text accessibilityLiveRegion="polite" className="font-title text-title-md text-on-surface">
         {active === undefined
           ? fr.ai.loading
           : active
@@ -65,14 +89,19 @@ export function AiProviderScreen() {
             />
           ))}
         </View>
-        <Text className="text-ink text-sm">{fr.ai.notices[providerId]}</Text>
+        <Text className="font-body text-label-md text-on-surface-variant">
+          {fr.ai.notices[providerId]}
+        </Text>
       </Section>
 
       <Section title={fr.ai.getKey}>
         {fr.ai.keySteps[providerId].map((step, index) => (
-          <Text key={step} className="text-ink text-base">
-            {`${index + 1}. ${step}`}
-          </Text>
+          <View key={step} className="flex-row items-center gap-3">
+            <View className="bg-accent h-7 w-7 items-center justify-center rounded-full">
+              <Text className="font-label text-label-md text-on-accent">{index + 1}</Text>
+            </View>
+            <Text className="font-body text-body-md text-on-surface flex-1">{step}</Text>
+          </View>
         ))}
         {config.keyUrl ? (
           <Button
@@ -113,13 +142,15 @@ export function AiProviderScreen() {
             value={remember}
             onValueChange={setRemember}
           />
-          <Text className="text-ink flex-1 text-base">{fr.ai.remember}</Text>
+          <Text className="font-body text-body-md text-on-surface flex-1">{fr.ai.remember}</Text>
         </View>
-        <Text className="text-ink text-sm">{fr.ai.rememberHelp}</Text>
+        <Text className="font-body text-label-md text-on-surface-variant">
+          {fr.ai.rememberHelp}
+        </Text>
       </Section>
 
       <Section title={fr.ai.dataTitle}>
-        <Text className="text-ink text-base">{fr.ai.dataSent}</Text>
+        <Text className="font-body text-body-md text-on-surface">{fr.ai.dataSent}</Text>
       </Section>
 
       <Button
@@ -128,12 +159,18 @@ export function AiProviderScreen() {
         onPress={() => void onSave()}
       />
       {message ? (
-        <Text
-          accessibilityLiveRegion="polite"
-          className={`text-base ${status.kind === "error" ? "text-coral" : "text-leaf"}`}
-        >
-          {message}
-        </Text>
+        <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
+          <Pictogram
+            name={status.kind === "error" ? "alert-circle-outline" : "check-circle"}
+            size={20}
+            color={status.kind === "error" ? palette.error : palette.success}
+          />
+          <Text
+            className={`font-body text-body-md flex-1 ${status.kind === "error" ? "text-error" : "text-success"}`}
+          >
+            {message}
+          </Text>
+        </View>
       ) : null}
     </Screen>
   );

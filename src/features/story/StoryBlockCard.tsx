@@ -8,6 +8,8 @@ import { useHuntDraft } from "@/state/huntDraftStore";
 import { Button } from "@/ui/Button";
 import { IconButton } from "@/ui/IconButton";
 import { InlineForm } from "@/ui/InlineForm";
+import { Pictogram } from "@/ui/Pictogram";
+import { usePalette } from "@/ui/theme";
 
 type StoryBlockCardProps = {
   title: string;
@@ -25,14 +27,43 @@ type StoryBlockCardProps = {
   onMoveDown?: (() => void) | undefined;
 };
 
-const STATUS_COLOR: Record<TextBlock["status"], string> = {
-  pending: "text-ink",
-  streaming: "text-ink",
-  generated: "text-night",
-  edited: "text-night",
-  validated: "text-leaf",
-  stale: "text-coral",
-  failed: "text-coral",
+const NEUTRAL = {
+  ink: "onPrimaryContainer",
+  badge: "bg-primary-container",
+  text: "text-on-primary-container",
+  border: "border-outline",
+} as const;
+const WARNING = {
+  ink: "onWarning",
+  badge: "bg-warning",
+  text: "text-on-warning",
+  border: "border-warning",
+} as const;
+
+/** Each status shows an icon and its label, never a color alone. */
+const STATUS_LOOK: Record<
+  TextBlock["status"],
+  {
+    icon: string;
+    ink: "onPrimaryContainer" | "onSuccess" | "onWarning";
+    badge: string;
+    text: string;
+    border: string;
+  }
+> = {
+  pending: { icon: "circle-outline", ...NEUTRAL },
+  streaming: { icon: "creation", ...NEUTRAL, border: "border-primary" },
+  generated: { icon: "eye-outline", ...NEUTRAL },
+  edited: { icon: "pencil-outline", ...NEUTRAL },
+  validated: {
+    icon: "check-circle",
+    ink: "onSuccess",
+    badge: "bg-success",
+    text: "text-on-success",
+    border: "border-success",
+  },
+  stale: { icon: "alert", ...WARNING },
+  failed: { icon: "alert-circle-outline", ...WARNING },
 };
 
 function fieldsOf(block: TextBlock | Step): string[] {
@@ -79,6 +110,7 @@ export function StoryBlockCard({
   onMoveUp,
   onMoveDown,
 }: StoryBlockCardProps) {
+  const palette = usePalette();
   const validateBlock = useHuntDraft((s) => s.validateBlock);
   const editBlock = useHuntDraft((s) => s.editBlock);
   const restorePrevious = useHuntDraft((s) => s.restorePrevious);
@@ -87,6 +119,7 @@ export function StoryBlockCard({
   const empty = isBlockEmpty(block);
   const labels = fieldLabels(block);
   const values = fieldsOf(block);
+  const look = STATUS_LOOK[block.status];
   const canValidate = !empty && ["generated", "edited", "stale"].includes(block.status);
 
   const startEdit = () => {
@@ -99,16 +132,21 @@ export function StoryBlockCard({
   };
 
   return (
-    <View className="rounded-card gap-3 bg-white p-4">
+    <View
+      className={`rounded-card bg-surface-container gap-3 border-2 border-b-4 p-4 ${look.border}`}
+    >
+      <Text accessibilityRole="header" className="font-title text-title-lg text-on-surface">
+        {title}
+      </Text>
       <View className="flex-row items-center gap-2">
-        <Text accessibilityRole="header" className="text-night flex-1 text-lg font-bold">
-          {title}
-        </Text>
-        <Text className={`text-sm font-semibold ${STATUS_COLOR[block.status]}`}>
-          {fr.story.status[block.status]}
-        </Text>
+        <View className={`flex-row items-center gap-1 rounded-full px-3 py-1 ${look.badge}`}>
+          <Pictogram name={look.icon} size={16} color={palette[look.ink]} />
+          <Text className={`font-label text-label-md ${look.text}`}>
+            {fr.story.status[block.status]}
+          </Text>
+        </View>
         {onMoveUp || onMoveDown ? (
-          <>
+          <View className="ml-auto flex-row gap-2">
             <IconButton
               icon="chevron-up"
               label={fr.common.moveUp}
@@ -121,25 +159,34 @@ export function StoryBlockCard({
               disabled={!onMoveDown || working}
               onPress={() => onMoveDown?.()}
             />
-          </>
+          </View>
         ) : null}
       </View>
 
       {block.staleReason ? (
-        <Text className="text-coral text-sm">{fr.story.staleReasons[block.staleReason]}</Text>
+        <View className="rounded-field bg-warning-container flex-row items-center gap-2 p-3">
+          <Pictogram name="information-outline" size={20} color={palette.onWarningContainer} />
+          <Text className="font-label text-label-md text-on-warning-container flex-1">
+            {fr.story.staleReasons[block.staleReason]}
+          </Text>
+        </View>
       ) : null}
 
       {mode === "edit" ? (
         <View className="gap-2">
           {draft.map((value, i) => (
             <View key={labels[i] ?? i} className="gap-1">
-              {labels[i] ? <Text className="text-ink text-sm">{labels[i]}</Text> : null}
+              {labels[i] ? (
+                <Text className="font-label text-label-md text-on-surface-variant">
+                  {labels[i]}
+                </Text>
+              ) : null}
               <TextInput
                 accessibilityLabel={labels[i] || title}
                 multiline
                 value={value}
                 onChangeText={(text) => setDraft((d) => d.map((v, j) => (j === i ? text : v)))}
-                className="rounded-card border-outline bg-parchment text-ink min-h-12 border-2 px-3 py-2 text-base"
+                className="rounded-field border-outline bg-surface text-on-surface font-body text-body-md min-h-12 border-2 px-3 py-2"
               />
             </View>
           ))}
@@ -149,7 +196,7 @@ export function StoryBlockCard({
           </View>
         </View>
       ) : empty ? (
-        <Text className="text-ink text-base italic">
+        <Text className="font-body text-body-md text-on-surface-variant italic">
           {working ? fr.story.working : fr.story.empty}
         </Text>
       ) : (
@@ -157,13 +204,21 @@ export function StoryBlockCard({
           {values.map((value, i) => (
             <Text
               key={labels[i] ?? i}
-              className={i === 0 ? "text-ink text-base" : "text-ink text-sm"}
+              className={
+                i === 0
+                  ? "font-body text-body-md text-on-surface"
+                  : "font-body text-label-md text-on-surface-variant"
+              }
             >
               {labels[i] && i > 0 ? `${labels[i]} : ` : ""}
               {display(value)}
             </Text>
           ))}
-          {working ? <Text className="text-ink text-sm italic">{fr.story.working}</Text> : null}
+          {working ? (
+            <Text className="font-body text-label-md text-on-surface-variant italic">
+              {fr.story.working}
+            </Text>
+          ) : null}
         </View>
       )}
 
