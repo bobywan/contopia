@@ -57,7 +57,7 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
       accessibilityHint={hint}
       onPressIn={start}
       onPressOut={cancel}
-      className="rounded-card border-night min-h-11 justify-center overflow-hidden border"
+      className="border-outline bg-surface-container min-h-12 justify-center overflow-hidden rounded-full border-2"
     >
       {reduceMotion ? null : (
         <Animated.View
@@ -66,13 +66,13 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
             top: 0,
             bottom: 0,
             left: 0,
-            backgroundColor: palette.mist,
+            backgroundColor: palette.primaryContainer,
             width: progress.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }),
           }}
         />
       )}
-      <View className="items-center px-5 py-3">
-        <Text className="text-night text-base font-semibold">{label}</Text>
+      <View className="items-center px-6 py-2">
+        <Text className="font-label text-label-lg text-on-surface text-center">{label}</Text>
       </View>
     </Pressable>
   );

@@ -1,14 +1,28 @@
 import { Pressable, Text } from "react-native";
 
+export type ButtonVariant = "primary" | "accent" | "secondary" | "destructive";
+
+/** Pill look shared by Button and LinkButton: container classes, then label classes. */
+export const buttonStyles: Record<ButtonVariant, { box: string; text: string }> = {
+  primary: { box: "bg-primary border-b-4 border-black/20", text: "text-on-primary" },
+  accent: { box: "bg-accent border-b-4 border-black/20", text: "text-on-accent" },
+  secondary: { box: "border-outline bg-surface-container border-2", text: "text-on-surface" },
+  destructive: { box: "bg-error border-b-4 border-black/20", text: "text-on-error" },
+};
+
+export const buttonBase =
+  "min-h-12 items-center justify-center rounded-full px-6 py-2 active:opacity-80 disabled:opacity-40";
+export const buttonLabel = "font-label text-label-lg text-center";
+
 type ButtonProps = {
   label: string;
   onPress: () => void;
-  variant?: "primary" | "secondary";
+  variant?: ButtonVariant;
   disabled?: boolean;
 };
 
 export function Button({ label, onPress, variant = "primary", disabled = false }: ButtonProps) {
-  const primary = variant === "primary";
+  const style = buttonStyles[variant];
   return (
     <Pressable
       accessibilityRole="button"
@@ -16,13 +30,9 @@ export function Button({ label, onPress, variant = "primary", disabled = false }
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      className={`rounded-card min-h-11 items-center justify-center px-5 py-3 active:opacity-80 disabled:opacity-40 ${
-        primary ? "bg-night" : "border-night border bg-transparent"
-      }`}
+      className={`${buttonBase} ${style.box}`}
     >
-      <Text className={`text-base font-semibold ${primary ? "text-parchment" : "text-night"}`}>
-        {label}
-      </Text>
+      <Text className={`${buttonLabel} ${style.text}`}>{label}</Text>
     </Pressable>
   );
 }
