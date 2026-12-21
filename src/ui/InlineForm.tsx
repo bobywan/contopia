@@ -41,7 +41,7 @@ export function InlineForm({
         }}
         onSubmitEditing={submit}
         returnKeyType="done"
-        className="border-outline bg-surface-container font-body text-body-md text-on-surface rounded-field min-h-12 flex-1 border-2 px-4 py-2"
+        className="border-outline bg-surface-container font-body text-body-md text-on-surface rounded-field min-h-12 min-w-0 flex-1 border-2 px-4 py-2"
       />
       <Button label={submitLabel} onPress={submit} disabled={value.trim() === ""} />
     </View>
