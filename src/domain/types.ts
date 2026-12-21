@@ -198,6 +198,8 @@ export interface HuntSummary {
   title: string;
   status: HuntStatus;
   ageBand: AgeBand | null;
+  /** Catalog theme id (tints the home card); null for a custom or missing theme. */
+  themeId: Id | null;
   stepCount: number;
   updatedAt: IsoDateTime;
 }

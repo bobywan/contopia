@@ -145,6 +145,8 @@ export const huntSummarySchema = z.object({
   title: z.string(),
   status: z.enum(["draft", "ready"]),
   ageBand: ageBandSchema.nullable(),
+  // catch: summaries saved before this field existed stay readable.
+  themeId: id.nullable().catch(null),
   stepCount: z.int().nonnegative(),
   updatedAt: isoDateTime,
 });
