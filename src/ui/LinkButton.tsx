@@ -1,14 +1,15 @@
 import { type Href, Link } from "expo-router";
 import { Pressable, Text } from "react-native";
-import { buttonBase, buttonLabel, buttonStyles } from "./Button";
+import { type ButtonVariant, buttonBase, buttonLabel, buttonStyles } from "./Button";
 
 type LinkButtonProps = {
   href: Href;
   label: string;
+  variant?: ButtonVariant;
 };
 
-export function LinkButton({ href, label }: LinkButtonProps) {
-  const style = buttonStyles.primary;
+export function LinkButton({ href, label, variant = "primary" }: LinkButtonProps) {
+  const style = buttonStyles[variant];
   return (
     <Link href={href} asChild>
       <Pressable

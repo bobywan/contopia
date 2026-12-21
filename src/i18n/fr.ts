@@ -4,7 +4,12 @@ export const fr = {
   },
   home: {
     title: "Mes chasses au trésor",
-    empty: "Aucune chasse pour l'instant. Crée la première !",
+    loading: "Chargement des chasses…",
+    emptyTitle: "Prêt pour la première chasse ?",
+    emptyBody:
+      "Crée un parcours sur mesure dans ta maison en quelques minutes, puis guide ton enfant pas à pas.",
+    createFirst: "Créer ma première chasse",
+    privacyLink: "Données stockées sur cet appareil",
     newHunt: "Nouvelle chasse",
     importHunt: "Importer une chasse",
     settings: "Réglages",
