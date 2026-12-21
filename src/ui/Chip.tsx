@@ -1,6 +1,6 @@
 import { Pressable, Text } from "react-native";
 import { Pictogram } from "./Pictogram";
-import { palette } from "./palette";
+import { usePalette } from "./theme";
 
 type ChipProps = {
   label: string;
@@ -17,6 +17,7 @@ export function Chip({
   pictogram,
   accessibilityRole = "radio",
 }: ChipProps) {
+  const palette = usePalette();
   return (
     <Pressable
       accessibilityRole={accessibilityRole}

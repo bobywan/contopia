@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, Pressable, Text, View } from "react-native";
-import { palette } from "./palette";
+import { usePalette } from "./theme";
 
 type HoldButtonProps = {
   label: string;
@@ -12,6 +12,7 @@ type HoldButtonProps = {
 
 /** Parental gate: the action runs only after a continuous press; releasing early cancels it. */
 export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldButtonProps) {
+  const palette = usePalette();
   const progress = useRef(new Animated.Value(0)).current;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);

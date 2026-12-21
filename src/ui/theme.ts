@@ -1,4 +1,5 @@
 import { vars } from "nativewind";
+import { useColorScheme } from "react-native";
 
 /** Light and dark values come from `docs/design/design-system.md`. Tailwind reads them via `tailwind.config.js`. */
 const light = {
@@ -61,5 +62,19 @@ function toVars(mode: typeof light) {
 
 export const lightTheme = toVars(light);
 export const darkTheme = toVars(dark);
+
+/** Raw colors for props that cannot take a className (icons, animated styles). Legacy names kept until PR 4. */
+export function usePalette() {
+  const t = useColorScheme() === "dark" ? dark : light;
+  return {
+    ink: t["on-surface"],
+    parchment: t.surface,
+    night: t.primary,
+    treasure: t.accent,
+    leaf: t.success,
+    coral: t.error,
+    mist: t["surface-container-low"],
+  };
+}
 
 export const themeVars = { light: vars(lightTheme), dark: vars(darkTheme) };

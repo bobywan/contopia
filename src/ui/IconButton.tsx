@@ -1,6 +1,6 @@
 import { Pressable } from "react-native";
 import { Pictogram } from "./Pictogram";
-import { palette } from "./palette";
+import { usePalette } from "./theme";
 
 type IconButtonProps = {
   icon: string;
@@ -17,8 +17,9 @@ export function IconButton({
   onPress,
   active = false,
   disabled = false,
-  activeColor = palette.treasure,
+  activeColor,
 }: IconButtonProps) {
+  const palette = usePalette();
   return (
     <Pressable
       accessibilityRole="button"
@@ -30,7 +31,11 @@ export function IconButton({
       hitSlop={4}
       className="active:bg-mist h-11 w-11 items-center justify-center rounded-full disabled:opacity-30"
     >
-      <Pictogram name={icon} size={24} color={active ? activeColor : palette.night} />
+      <Pictogram
+        name={icon}
+        size={24}
+        color={active ? (activeColor ?? palette.treasure) : palette.night}
+      />
     </Pressable>
   );
 }

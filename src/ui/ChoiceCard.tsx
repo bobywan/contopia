@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { Pictogram } from "./Pictogram";
-import { palette } from "./palette";
+import { usePalette } from "./theme";
 
 type ChoiceCardProps = {
   label: string;
@@ -13,6 +13,7 @@ type ChoiceCardProps = {
 
 /** Reanimated follows the system "reduce motion" setting by default, so the bounce is skipped there. */
 export function ChoiceCard({ label, pictogram, selected, onPress }: ChoiceCardProps) {
+  const palette = usePalette();
   const scale = useSharedValue(1);
   useEffect(() => {
     scale.value = selected ? withSpring(1.04, { damping: 12 }) : withSpring(1);
