@@ -1,6 +1,7 @@
 import { NetworkStateType, useNetworkState } from "expo-network";
 import { Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
+import { generateGate } from "@/domain/generateGate";
 import { heroAddress, substituteHero } from "@/domain/heroToken";
 import { spotLabel } from "@/domain/hunt";
 import { buildStoryContext } from "@/domain/storyContext";
@@ -12,7 +13,9 @@ import { useHuntDraft } from "@/state/huntDraftStore";
 import { Button } from "@/ui/Button";
 import { IssueList } from "@/ui/IssueList";
 import { LinkButton } from "@/ui/LinkButton";
+import { Pictogram } from "@/ui/Pictogram";
 import { Screen } from "@/ui/Screen";
+import { usePalette } from "@/ui/theme";
 import { StoryBlockCard } from "./StoryBlockCard";
 import { type Busy, blockAt, emptyBlocks, useStoryGeneration } from "./useStoryGeneration";
 
@@ -27,6 +30,7 @@ export function StoryScreen() {
   const moveStep = useHuntDraft((s) => s.moveStep);
   const validateAll = useHuntDraft((s) => s.validateAll);
   const network = useNetworkState();
+  const palette = usePalette();
   const { provider, busy, error, generateStory, regenerate, refine, stop } = useStoryGeneration();
   if (!hunt) return null;
 
@@ -34,6 +38,16 @@ export function StoryScreen() {
   const offline = network.type === NetworkStateType.NONE;
   const built = buildStoryContext(hunt, SETUP_CATALOG);
   const canUseAi = Boolean(provider) && !offline && built.ok && busy === null;
+  const gate = generateGate({
+    hasKey: provider === undefined ? undefined : provider !== null,
+    offline,
+    contextOk: built.ok,
+    busy: busy !== null,
+  });
+  const keyHref = {
+    pathname: "/settings/ai-provider",
+    params: { huntId: hunt.id },
+  } as const;
   const { story } = hunt;
   const firstName = hunt.child.firstName;
   const fallback = heroAddress(hunt, SETUP_CATALOG) ?? fr.story.heroFallback;
@@ -88,31 +102,46 @@ export function StoryScreen() {
         ) : undefined
       }
     >
-      <Text className="text-ink text-base">{fr.story.intro}</Text>
+      <Text className="font-body text-body-md text-on-surface">{fr.story.intro}</Text>
 
       {provider === null ? (
-        <View className="rounded-card gap-2 bg-white p-4">
-          <Text className="text-ink text-base">{fr.story.noProvider}</Text>
-          <LinkButton href="/settings/ai-provider" label={fr.story.configureProvider} />
+        <View className="rounded-card border-outline bg-surface-container gap-2 border-2 p-4">
+          <Text className="font-body text-body-md text-on-surface">{fr.story.noProvider}</Text>
+          <LinkButton href={keyHref} label={fr.story.configureProvider} variant="secondary" />
         </View>
       ) : null}
       {offline ? (
-        <Text accessibilityLiveRegion="polite" className="text-coral text-base">
-          {fr.story.offline}
-        </Text>
+        <View
+          accessibilityLiveRegion="polite"
+          className="rounded-card bg-warning-container border-outline flex-row items-start gap-2 border-2 p-4"
+        >
+          <Pictogram name="wifi-off" size={24} color={palette.onWarningContainer} />
+          <View className="flex-1 gap-1">
+            <Text className="font-title text-title-md text-on-warning-container">
+              {fr.story.offlineTitle}
+            </Text>
+            <Text className="font-body text-label-md text-on-warning-container">
+              {fr.story.offline}
+            </Text>
+          </View>
+        </View>
       ) : null}
       {built.ok ? null : (
-        <View className="rounded-card gap-2 bg-white p-4">
-          <Text className="text-ink text-base">{fr.story.contextIncomplete}</Text>
+        <View className="rounded-card border-outline bg-surface-container gap-2 border-2 p-4">
+          <Text className="font-body text-body-md text-on-surface">
+            {fr.story.contextIncomplete}
+          </Text>
           <IssueList messages={built.issues.map(describeIssue)} />
           <View className="flex-row flex-wrap gap-2">
             <LinkButton
               href={{ pathname: "/hunt/[huntId]/setup", params: { huntId: hunt.id } }}
               label={fr.story.goSetup}
+              variant="secondary"
             />
             <LinkButton
               href={{ pathname: "/hunt/[huntId]/map", params: { huntId: hunt.id } }}
               label={fr.story.goMap}
+              variant="secondary"
             />
           </View>
         </View>
@@ -120,23 +149,33 @@ export function StoryScreen() {
 
       {busy === "story" ? (
         <View className="gap-2">
-          <Text accessibilityLiveRegion="polite" className="text-night text-base font-semibold">
+          <Text
+            accessibilityLiveRegion="polite"
+            className="font-title text-title-md text-on-surface"
+          >
             {fr.story.writing(total - missing, total)}
           </Text>
           <Button label={fr.story.stop} variant="secondary" onPress={stop} />
         </View>
       ) : !story || missing > 0 ? (
-        <Button
-          label={story ? fr.story.generateMissing : fr.story.generate}
-          onPress={generateStory}
-          disabled={!canUseAi}
-        />
+        gate === "needKey" ? (
+          <LinkButton href={keyHref} label={story ? fr.story.generateMissing : fr.story.generate} />
+        ) : (
+          <Button
+            label={story ? fr.story.generateMissing : fr.story.generate}
+            onPress={generateStory}
+            disabled={gate === "disabled"}
+          />
+        )
       ) : null}
 
       {error?.kind === "llm" ? (
-        <Text accessibilityLiveRegion="polite" className="text-coral text-base">
-          {fr.ai.errors[error.code]}
-        </Text>
+        <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
+          <Pictogram name="alert-circle-outline" size={20} color={palette.error} />
+          <Text className="font-body text-body-md text-error flex-1">
+            {fr.ai.errors[error.code]}
+          </Text>
+        </View>
       ) : error ? (
         <IssueList messages={error.issues.map(describeIssue)} />
       ) : null}
@@ -156,12 +195,15 @@ export function StoryScreen() {
           })}
           {card({ kind: "conclusion" }, fr.story.blocks.conclusion)}
 
-          <Text className="text-ink text-sm">{fr.story.validateAllHelp}</Text>
+          <Text className="font-body text-label-md text-on-surface-variant">
+            {fr.story.validateAllHelp}
+          </Text>
           {hunt.status === "ready" ? (
             <View className="gap-2">
-              <Text accessibilityLiveRegion="polite" className="text-leaf text-base">
-                {fr.story.ready}
-              </Text>
+              <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
+                <Pictogram name="check-circle" size={20} color={palette.success} />
+                <Text className="font-body text-body-md text-success flex-1">{fr.story.ready}</Text>
+              </View>
               <LinkButton
                 href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
                 label={fr.story.play}

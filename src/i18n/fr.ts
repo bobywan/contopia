@@ -57,6 +57,7 @@ export const fr = {
         { done: "terminée", current: "en cours", revisit: "à compléter", todo: "à venir" }[state]
       }`,
     backHome: "Retour à l’accueil",
+    configureKey: "Configurer la clé IA",
     backTo: (name: string) => `Retour à l’étape ${name}`,
   },
   common: {
@@ -122,7 +123,8 @@ export const fr = {
     noProvider:
       "Aucun service d’IA n’est configuré. Tu peux quand même écrire les textes toi-même.",
     configureProvider: "Configurer l’IA",
-    offline: "Hors ligne : l’IA est indisponible, mais tu peux modifier et valider les textes.",
+    offlineTitle: "Mode hors ligne disponible",
+    offline: "Sans connexion, l’IA est désactivée, mais tu peux modifier et valider les textes.",
     contextIncomplete: "Avant d’écrire l’histoire, termine ces réglages :",
     goSetup: "Compléter l’univers",
     goMap: "Compléter la maison",
@@ -284,6 +286,8 @@ export const fr = {
     intro:
       "Contopia écrit l’histoire avec une IA. Choisis un service et colle ta clé personnelle : elle reste sur cet appareil. Ces services demandent 18 ans ; c’est toi qui appelles l’IA, jamais l’enfant.",
     loading: "Lecture des réglages…",
+    back: "Retour",
+    backToStory: "Retour à l’histoire",
     current: (name: string) => `Une clé est enregistrée pour ${name}.`,
     none: "Aucune clé enregistrée : l’écriture de l’histoire par l’IA est désactivée.",
     provider: "Service d’IA",

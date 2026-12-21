@@ -5,6 +5,7 @@ import { BUILDER_STEPS, completedStepCount, stepStates } from "@/domain/builderS
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
+import { IconButton } from "@/ui/IconButton";
 import { Pictogram } from "@/ui/Pictogram";
 import { Stepper } from "@/ui/Stepper";
 import { usePalette } from "@/ui/theme";
@@ -69,7 +70,20 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
                 {names[step]}
               </Text>
             </View>
-            <View className="w-12" />
+            {BUILDER_STEPS[step] === "story" ? (
+              <IconButton
+                icon="key-outline"
+                label={fr.builder.configureKey}
+                onPress={() =>
+                  router.navigate({
+                    pathname: "/settings/ai-provider",
+                    params: { huntId: hunt.id },
+                  })
+                }
+              />
+            ) : (
+              <View className="w-12" />
+            )}
           </View>
           <Stepper
             label={fr.builder.progress}
