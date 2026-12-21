@@ -20,7 +20,7 @@ export function Pictogram({ name, size = 28, color }: PictogramProps) {
     <MaterialCommunityIcons
       name={name && isPictogram(name) ? name : "map-marker-question-outline"}
       size={size}
-      color={color ?? palette.night}
+      color={color ?? palette.primary}
       aria-hidden
     />
   );

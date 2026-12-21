@@ -47,7 +47,8 @@ module.exports = {
         white: token("surface-container"),
       },
       borderRadius: {
-        card: "20px",
+        card: "24px",
+        field: "14px",
       },
       // One family per weight (see src/ui/fonts.ts); the system font is the fallback while loading or on error.
       fontFamily: {

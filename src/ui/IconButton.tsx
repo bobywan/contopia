@@ -28,13 +28,14 @@ export function IconButton({
       aria-selected={active}
       disabled={disabled}
       onPress={onPress}
-      hitSlop={4}
-      className="active:bg-mist h-11 w-11 items-center justify-center rounded-full disabled:opacity-30"
+      className={`border-outline h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80 disabled:opacity-30 ${
+        active ? "bg-primary-container" : "bg-surface-container"
+      }`}
     >
       <Pictogram
         name={icon}
         size={24}
-        color={active ? (activeColor ?? palette.treasure) : palette.night}
+        color={active ? (activeColor ?? palette.primary) : palette.onSurface}
       />
     </Pressable>
   );

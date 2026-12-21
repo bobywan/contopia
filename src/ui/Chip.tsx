@@ -18,26 +18,24 @@ export function Chip({
   accessibilityRole = "radio",
 }: ChipProps) {
   const palette = usePalette();
+  const color = selected ? palette.onPrimary : palette.onSurface;
   return (
     <Pressable
       accessibilityRole={accessibilityRole}
       accessibilityLabel={label}
       aria-checked={accessibilityRole === "button" ? undefined : selected}
       onPress={onPress}
-      className={`min-h-11 flex-row items-center gap-2 rounded-full border px-4 py-2 active:opacity-80 ${
-        selected ? "border-night bg-night" : "border-night/30 bg-white"
+      className={`min-h-12 flex-row items-center justify-center gap-2 rounded-full border-2 px-4 py-2 active:opacity-80 ${
+        selected ? "border-primary bg-primary" : "border-outline bg-surface-container"
       }`}
     >
-      {pictogram ? (
-        <Pictogram
-          name={pictogram}
-          size={18}
-          color={selected ? palette.parchment : palette.night}
-        />
-      ) : null}
-      <Text className={`text-sm ${selected ? "text-parchment font-semibold" : "text-night"}`}>
+      {pictogram ? <Pictogram name={pictogram} size={18} color={color} /> : null}
+      <Text
+        className={`font-label text-label-lg ${selected ? "text-on-primary" : "text-on-surface"}`}
+      >
         {label}
       </Text>
+      {selected ? <Pictogram name="check" size={18} color={color} /> : null}
     </Pressable>
   );
 }
