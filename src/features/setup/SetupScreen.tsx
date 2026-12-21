@@ -31,7 +31,17 @@ export function SetupScreen() {
   const missing = validateSetup(setup).length;
 
   return (
-    <Screen title={fr.setup.title}>
+    <Screen
+      title={fr.setup.title}
+      action={
+        <Button
+          label={fr.setup.next}
+          onPress={() =>
+            router.push({ pathname: "/hunt/[huntId]/map", params: { huntId: hunt.id } })
+          }
+        />
+      }
+    >
       <Section title={fr.setup.ageBand}>
         <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
           {AGE_BANDS.map((band) => (
@@ -112,10 +122,6 @@ export function SetupScreen() {
       <Text accessibilityLiveRegion="polite" className="text-ink text-base">
         {missing > 0 ? fr.setup.missing(missing) : fr.setup.complete}
       </Text>
-      <Button
-        label={fr.setup.next}
-        onPress={() => router.push({ pathname: "/hunt/[huntId]/map", params: { huntId: hunt.id } })}
-      />
     </Screen>
   );
 }

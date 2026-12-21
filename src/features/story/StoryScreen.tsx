@@ -73,7 +73,21 @@ export function StoryScreen() {
   };
 
   return (
-    <Screen title={fr.story.title}>
+    <Screen
+      title={fr.story.title}
+      action={
+        story ? (
+          hunt.status === "ready" ? (
+            <LinkButton
+              href={{ pathname: "/hunt/[huntId]/print", params: { huntId: hunt.id } }}
+              label={fr.hunt.print}
+            />
+          ) : (
+            <Button label={fr.story.validateAll} onPress={validateAll} disabled={!hasToReview} />
+          )
+        ) : undefined
+      }
+    >
       <Text className="text-ink text-base">{fr.story.intro}</Text>
 
       {provider === null ? (
@@ -143,7 +157,6 @@ export function StoryScreen() {
           {card({ kind: "conclusion" }, fr.story.blocks.conclusion)}
 
           <Text className="text-ink text-sm">{fr.story.validateAllHelp}</Text>
-          <Button label={fr.story.validateAll} onPress={validateAll} disabled={!hasToReview} />
           {hunt.status === "ready" ? (
             <View className="gap-2">
               <Text accessibilityLiveRegion="polite" className="text-leaf text-base">
@@ -152,10 +165,6 @@ export function StoryScreen() {
               <LinkButton
                 href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
                 label={fr.story.play}
-              />
-              <LinkButton
-                href={{ pathname: "/hunt/[huntId]/print", params: { huntId: hunt.id } }}
-                label={fr.hunt.print}
               />
             </View>
           ) : null}

@@ -1,24 +1,42 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, useSegments } from "expo-router";
 import { useEffect } from "react";
 import { Text } from "react-native";
+import { stepIndexOf } from "@/domain/builderSteps";
+import { BuilderHeader } from "@/features/builder/BuilderHeader";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { LinkButton } from "@/ui/LinkButton";
-import { Screen } from "@/ui/Screen";
+import { BuilderChromeContext, Screen } from "@/ui/Screen";
+import { UniverseTheme } from "@/ui/UniverseTheme";
 
 export default function HuntLayout() {
   const { huntId } = useLocalSearchParams<{ huntId: string }>();
   const openHunt = useHuntDraft((s) => s.openHunt);
   const loadState = useHuntDraft((s) => s.loadState);
   const loadError = useHuntDraft((s) => s.loadError);
-  const openId = useHuntDraft((s) => s.hunt?.id);
+  const hunt = useHuntDraft((s) => s.hunt);
+  const openId = hunt?.id;
+  const step = stepIndexOf(useSegments().at(-1));
 
   useEffect(() => {
     void openHunt(huntId);
   }, [huntId, openHunt]);
 
   if (loadState === "ready" && openId === huntId) {
-    return <Stack screenOptions={{ headerShown: false }} />;
+    // The universe theme starts at step 2; step 1 keeps the default theme.
+    const themed = step >= 1;
+    const theme = hunt?.setup.theme;
+    return (
+      <BuilderChromeContext.Provider value>
+        <UniverseTheme
+          className="flex-1"
+          universe={themed && theme?.kind === "catalog" ? theme.optionId : undefined}
+        >
+          {hunt ? <BuilderHeader hunt={hunt} step={Math.max(step, 0)} themed={themed} /> : null}
+          <Stack screenOptions={{ headerShown: false }} />
+        </UniverseTheme>
+      </BuilderChromeContext.Provider>
+    );
   }
   const message =
     loadState === "notFound"
