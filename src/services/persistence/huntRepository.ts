@@ -69,14 +69,16 @@ export const huntRepository: HuntRepository = {
   async save(hunt: Hunt) {
     requestPersistentStorage();
     const tx = (await db()).transaction("hunts", "readwrite");
-    void tx.store.put({
-      id: hunt.id,
-      schemaVersion: hunt.schemaVersion,
-      updatedAt: hunt.updatedAt,
-      summary: summarizeHunt(hunt),
-      document: hunt,
-    });
-    await commitNow(tx);
+    await Promise.all([
+      tx.store.put({
+        id: hunt.id,
+        schemaVersion: hunt.schemaVersion,
+        updatedAt: hunt.updatedAt,
+        summary: summarizeHunt(hunt),
+        document: hunt,
+      }),
+      commitNow(tx),
+    ]);
   },
 
   async remove(id) {
@@ -85,7 +87,7 @@ export const huntRepository: HuntRepository = {
     await Promise.all([
       tx.objectStore("hunts").delete(id),
       tx.objectStore("playSessions").delete(id),
-      tx.done,
+      commitNow(tx),
     ]);
   },
 
@@ -96,7 +98,6 @@ export const huntRepository: HuntRepository = {
 
   async savePlaySession(session: PlaySession) {
     const tx = (await db()).transaction("playSessions", "readwrite");
-    void tx.store.put({ huntId: session.huntId, document: session });
-    await commitNow(tx);
+    await Promise.all([tx.store.put({ huntId: session.huntId, document: session }), commitNow(tx)]);
   },
 };
