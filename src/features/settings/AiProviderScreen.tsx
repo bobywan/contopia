@@ -10,7 +10,8 @@ import { Screen } from "@/ui/Screen";
 import { Section } from "@/ui/Section";
 import { type AiProviderStatus, useAiProvider } from "./useAiProvider";
 
-const inputClass = "min-h-11 rounded-card border border-mist bg-white px-4 py-2 text-base text-ink";
+const inputClass =
+  "min-h-12 rounded-card border-2 border-outline bg-white px-4 py-2 text-base text-ink";
 
 function statusMessage(status: AiProviderStatus): string | null {
   if (status.kind === "checking") return fr.ai.checking;

@@ -104,7 +104,7 @@ export function SetupScreen() {
             setChildFirstName(text);
           }}
           autoComplete="off"
-          className="rounded-card border-mist text-ink min-h-11 border bg-white px-4 py-2 text-base"
+          className="rounded-card border-outline text-ink min-h-12 border-2 bg-white px-4 py-2 text-base"
         />
         <Text className="text-ink text-sm">{fr.setup.firstNameHelp}</Text>
       </Section>

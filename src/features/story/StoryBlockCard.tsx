@@ -139,7 +139,7 @@ export function StoryBlockCard({
                 multiline
                 value={value}
                 onChangeText={(text) => setDraft((d) => d.map((v, j) => (j === i ? text : v)))}
-                className="rounded-card border-mist bg-parchment text-ink min-h-11 border px-3 py-2 text-base"
+                className="rounded-card border-outline bg-parchment text-ink min-h-12 border-2 px-3 py-2 text-base"
               />
             </View>
           ))}
