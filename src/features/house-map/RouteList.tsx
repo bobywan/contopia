@@ -43,7 +43,7 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
           <View
             key={spotId}
             accessible={isTreasure}
-            accessibilityLabel={isTreasure ? fr.map.stepLabel(index + 1, label) : undefined}
+            accessibilityLabel={isTreasure ? `${fr.map.finalSpot} : ${label}` : undefined}
             className={`rounded-card border-outline gap-2 border-2 border-b-4 p-4 ${
               isTreasure ? "bg-warning-container" : "bg-surface-container"
             }`}

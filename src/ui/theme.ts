@@ -105,8 +105,6 @@ export function usePalette() {
     ink: t["on-surface"],
     parchment: t.surface,
     night: t.primary,
-    treasure: t.accent,
-    leaf: t.success,
     coral: t.error,
     mist: t["surface-container-low"],
     onHeader: t["on-header"],
