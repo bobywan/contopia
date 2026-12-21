@@ -19,14 +19,22 @@ type ButtonProps = {
   onPress: () => void;
   variant?: ButtonVariant;
   disabled?: boolean;
+  /** Spoken label when the visible one repeats on the page (e.g. "Exporter La Forêt"). */
+  a11yLabel?: string;
 };
 
-export function Button({ label, onPress, variant = "primary", disabled = false }: ButtonProps) {
+export function Button({
+  label,
+  onPress,
+  variant = "primary",
+  disabled = false,
+  a11yLabel,
+}: ButtonProps) {
   const style = buttonStyles[variant];
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={a11yLabel ?? label}
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}

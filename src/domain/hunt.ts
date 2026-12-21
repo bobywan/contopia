@@ -37,6 +37,7 @@ export function summarizeHunt(hunt: Hunt): HuntSummary {
     title: hunt.story?.title.text.trim() ?? "",
     status: hunt.status,
     ageBand: hunt.setup.ageBand,
+    themeId: hunt.setup.theme?.kind === "catalog" ? hunt.setup.theme.optionId : null,
     stepCount: hunt.route.length,
     updatedAt: hunt.updatedAt,
   };

@@ -7,6 +7,8 @@ type ScreenProps = {
   title: string;
   /** Primary action(s), pinned under the scroll area. */
   action?: ReactNode;
+  /** Small control at the right of the top bar (e.g. a settings link). */
+  headerAction?: ReactNode;
 };
 
 const ALL_EDGES: Edge[] = ["top", "left", "right", "bottom"];
@@ -16,18 +18,21 @@ const BUILDER_EDGES: Edge[] = ["left", "right", "bottom"];
 export const BuilderChromeContext = createContext(false);
 
 /** Neutral top bar (never universe-themed) above a centered, scrollable content column. */
-export function Screen({ title, action, children }: PropsWithChildren<ScreenProps>) {
+export function Screen({ title, action, headerAction, children }: PropsWithChildren<ScreenProps>) {
   const inBuilder = useContext(BuilderChromeContext);
   return (
     <SafeAreaView edges={inBuilder ? BUILDER_EDGES : ALL_EDGES} className="bg-surface flex-1">
       {inBuilder ? null : (
         <View className="border-outline bg-surface-container border-b-2 px-6 py-4">
-          <Text
-            accessibilityRole="header"
-            className="font-display text-display-lg-mobile md:text-display-lg text-on-surface mx-auto w-full max-w-3xl"
-          >
-            {title}
-          </Text>
+          <View className="mx-auto w-full max-w-3xl flex-row items-center justify-between gap-3">
+            <Text
+              accessibilityRole="header"
+              className="font-display text-display-lg-mobile md:text-display-lg text-on-surface flex-1"
+            >
+              {title}
+            </Text>
+            {headerAction}
+          </View>
         </View>
       )}
       <ScrollView contentContainerClassName="gap-4 p-6">

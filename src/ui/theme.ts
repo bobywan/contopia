@@ -94,6 +94,7 @@ export function usePalette() {
   return {
     primary: t.primary,
     onPrimary: t["on-primary"],
+    onAccent: t["on-accent"],
     primaryContainer: t["primary-container"],
     onSurface: t["on-surface"],
     onSurfaceVariant: t["on-surface-variant"],
