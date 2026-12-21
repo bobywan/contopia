@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
+import { Button } from "./Button";
+import { usePalette } from "./theme";
 
 type InlineFormProps = {
   placeholder: string;
@@ -17,6 +19,7 @@ export function InlineForm({
   onChange,
   initialValue = "",
 }: InlineFormProps) {
+  const palette = usePalette();
   const [value, setValue] = useState(initialValue);
   const submit = () => {
     if (value.trim() === "") return;
@@ -26,10 +29,11 @@ export function InlineForm({
   };
 
   return (
-    <View className="flex-row gap-2">
+    <View className="flex-row items-center gap-2">
       <TextInput
         accessibilityLabel={placeholder}
         placeholder={placeholder}
+        placeholderTextColor={palette.onSurfaceVariant}
         value={value}
         onChangeText={(text) => {
           setValue(text);
@@ -37,17 +41,9 @@ export function InlineForm({
         }}
         onSubmitEditing={submit}
         returnKeyType="done"
-        className="rounded-card border-mist text-ink min-h-11 flex-1 border bg-white px-4 py-2 text-base"
+        className="border-outline bg-surface-container font-body text-body-md text-on-surface rounded-field min-h-12 flex-1 border-2 px-4 py-2"
       />
-      <Pressable
-        accessibilityRole="button"
-        aria-disabled={value.trim() === ""}
-        disabled={value.trim() === ""}
-        onPress={submit}
-        className="rounded-card bg-night min-h-11 items-center justify-center px-4 active:opacity-80 disabled:opacity-40"
-      >
-        <Text className="text-parchment font-semibold">{submitLabel}</Text>
-      </Pressable>
+      <Button label={submitLabel} onPress={submit} disabled={value.trim() === ""} />
     </View>
   );
 }

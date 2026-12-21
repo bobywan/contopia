@@ -6,7 +6,7 @@ import { Screen } from "./Screen";
 export function PlaceholderScreen({ title }: { title: string }) {
   return (
     <Screen title={title}>
-      <Text className="text-ink text-base">{fr.placeholder.comingSoon}</Text>
+      <Text className="font-body text-body-md text-on-surface">{fr.placeholder.comingSoon}</Text>
     </Screen>
   );
 }
