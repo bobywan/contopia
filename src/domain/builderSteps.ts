@@ -11,13 +11,11 @@ export function stepIndexOf(segment: string | undefined): number {
   return BUILDER_STEPS.findIndex((step) => step === segment);
 }
 
-/** How many of the first three steps are finished (setup, house map, story), counted in order. */
+/** How many steps before "play" are finished, counted in order. */
 export function completedStepCount(hunt: Hunt): number {
-  const done = [
-    isSetupComplete(hunt.setup),
-    validateRoute(hunt).length === 0,
-    hunt.status === "ready",
-  ];
+  const ready = hunt.status === "ready";
+  // The kit has nothing to fill: it is done as soon as the story is.
+  const done = [isSetupComplete(hunt.setup), validateRoute(hunt).length === 0, ready, ready];
   const firstOpen = done.indexOf(false);
   return firstOpen === -1 ? done.length : firstOpen;
 }

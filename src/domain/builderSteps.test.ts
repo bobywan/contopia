@@ -14,7 +14,7 @@ describe("builder steps", () => {
   it("counts the finished steps in order: setup, house, story", () => {
     expect(completedStepCount(createHunt("h", "2026-10-18T10:00:00.000Z"))).toBe(0);
     expect(completedStepCount(buildHunt(3))).toBe(2);
-    expect(completedStepCount({ ...buildHunt(3), status: "ready" })).toBe(3);
+    expect(completedStepCount({ ...buildHunt(3), status: "ready" })).toBe(4);
   });
 
   it("stops at the first unfinished step", () => {
