@@ -207,5 +207,8 @@ export const universeThemes: Record<string, { light: UniverseColors; dark: Unive
 };
 
 export function universeColors(id: string | undefined, mode: "light" | "dark"): UniverseColors {
-  return (universeThemes[id ?? ""] ?? defaultUniverse)[mode];
+  // hasOwn: an id like "constructor" must not hit Object.prototype.
+  const theme =
+    id !== undefined && Object.hasOwn(universeThemes, id) ? universeThemes[id] : undefined;
+  return (theme ?? defaultUniverse)[mode];
 }
