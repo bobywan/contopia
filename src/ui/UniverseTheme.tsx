@@ -4,7 +4,7 @@ import { UniverseContext, universeVars } from "./theme";
 
 type Props = ViewProps & {
   /** Catalog theme id; unknown or missing ids use the default theme. */
-  universe?: string;
+  universe?: string | undefined;
   /** Forces a mode (side-by-side previews); defaults to the system mode. */
   mode?: "light" | "dark";
   children: ReactNode;

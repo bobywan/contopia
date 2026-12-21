@@ -40,6 +40,15 @@ describe("universeThemes", () => {
     }
   });
 
+  it.each(
+    Object.keys(universeThemes).flatMap((id) => [[id, "light"] as const, [id, "dark"] as const]),
+  )("keeps the progress segments visible (3:1) on the header in %s, %s", (id, mode) => {
+    const colors = universeColors(id, mode);
+    const header = colors["header-bg"];
+    // Every segment is outlined with on-header, so that is the pair to check.
+    expect(contrast(colors["on-header"], header)).toBeGreaterThanOrEqual(3);
+  });
+
   it("falls back to the default universe for an unknown id", () => {
     expect(universeColors("custom", "light")).toBe(defaultUniverse.light);
     expect(universeColors(undefined, "dark")).toBe(defaultUniverse.dark);

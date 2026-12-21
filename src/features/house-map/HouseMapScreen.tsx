@@ -31,7 +31,17 @@ export function HouseMapScreen() {
     terrain === "garden" ? "outdoor" : terrain === "indoor" ? "indoor" : customLocation;
 
   return (
-    <Screen title={fr.map.title}>
+    <Screen
+      title={fr.map.title}
+      action={
+        <Button
+          label={fr.map.next}
+          onPress={() =>
+            router.push({ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } })
+          }
+        />
+      }
+    >
       <Section title={fr.map.terrain}>
         <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
           {TERRAINS.map((t) => (
@@ -84,13 +94,6 @@ export function HouseMapScreen() {
       ) : null}
 
       <RouteList hunt={hunt} />
-
-      <Button
-        label={fr.map.next}
-        onPress={() =>
-          router.push({ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } })
-        }
-      />
     </Screen>
   );
 }

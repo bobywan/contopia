@@ -46,7 +46,15 @@ export function PrintScreen() {
   };
 
   return (
-    <Screen title={fr.print.title}>
+    <Screen
+      title={fr.print.title}
+      action={
+        <LinkButton
+          href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
+          label={fr.print.startGame}
+        />
+      }
+    >
       <View className="flex-row flex-wrap gap-2">
         {PART_KEYS.map((key) => (
           <Chip

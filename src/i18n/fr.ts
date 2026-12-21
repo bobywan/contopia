@@ -38,6 +38,22 @@ export const fr = {
     futureVersion:
       "Cette chasse vient d’une version plus récente de l’application. Mets-la à jour.",
   },
+  builder: {
+    stepOf: (position: number, total: number) => `Étape ${position} sur ${total}`,
+    progress: "Progression de la création",
+    // Read aloud by screen readers on each segment of the progress bar.
+    stepLabel: (
+      position: number,
+      total: number,
+      name: string,
+      state: "done" | "current" | "revisit" | "todo",
+    ) =>
+      `Étape ${position} sur ${total}, ${name}, ${
+        { done: "terminée", current: "en cours", revisit: "à compléter", todo: "à venir" }[state]
+      }`,
+    backHome: "Retour à l’accueil",
+    backTo: (name: string) => `Retour à l’étape ${name}`,
+  },
   common: {
     add: "Ajouter",
     remove: "Supprimer",
@@ -183,6 +199,7 @@ export const fr = {
       `${cards} carte${cards > 1 ? "s" : ""} sur ${pages} page${pages > 1 ? "s" : ""}`,
     nothing: "Coche au moins une partie du kit.",
     print: "Imprimer",
+    startGame: "Lancer la partie",
     share: "Partager le PDF",
     tips: "Dans la fenêtre d’impression : papier A4, échelle 100 % (pas « Ajuster »), sans en-têtes ni pieds de page. Imprime d’abord la page de test pour vérifier l’échelle.",
     failed: "L’impression n’a pas pu être lancée.",
