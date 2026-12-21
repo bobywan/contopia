@@ -135,13 +135,10 @@ export function StoryBlockCard({
     <View
       className={`rounded-card bg-surface-container gap-3 border-2 border-b-4 p-4 ${look.border}`}
     >
+      <Text accessibilityRole="header" className="font-title text-title-lg text-on-surface">
+        {title}
+      </Text>
       <View className="flex-row items-center gap-2">
-        <Text
-          accessibilityRole="header"
-          className="font-title text-title-lg text-on-surface flex-1"
-        >
-          {title}
-        </Text>
         <View className={`flex-row items-center gap-1 rounded-full px-3 py-1 ${look.badge}`}>
           <Pictogram name={look.icon} size={16} color={palette[look.ink]} />
           <Text className={`font-label text-label-md ${look.text}`}>
@@ -149,7 +146,7 @@ export function StoryBlockCard({
           </Text>
         </View>
         {onMoveUp || onMoveDown ? (
-          <>
+          <View className="ml-auto flex-row gap-2">
             <IconButton
               icon="chevron-up"
               label={fr.common.moveUp}
@@ -162,7 +159,7 @@ export function StoryBlockCard({
               disabled={!onMoveDown || working}
               onPress={() => onMoveDown?.()}
             />
-          </>
+          </View>
         ) : null}
       </View>
 

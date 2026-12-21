@@ -99,7 +99,6 @@ export function usePalette() {
     onWarningContainer: t["on-warning-container"],
     success: t.success,
     onSuccess: t["on-success"],
-    warning: t.warning,
     onWarning: t["on-warning"],
     onPrimaryContainer: t["on-primary-container"],
     primaryContainer: t["primary-container"],
