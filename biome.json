@@ -16,7 +16,9 @@
       "!ios",
       "!android",
       "!expo-env.d.ts",
-      "!docs/design/maquettes"
+      "!docs/design/maquettes",
+      "!scripts/release.js",
+      "!scripts/lib/release.js"
     ]
   },
   "formatter": {
