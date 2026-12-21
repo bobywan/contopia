@@ -111,6 +111,8 @@ export const fr = {
     routeEmpty: "Ajoute des cachettes au parcours depuis les pièces ci-dessus.",
     routeValid: "Le parcours est prêt.",
     stepLabel: (position: number, label: string) => `Étape ${position} : ${label}`,
+    stepNumber: (position: number) => `Étape ${position}`,
+    finalSpot: "Cachette finale du trésor",
     next: "Continuer : l’histoire",
   },
   story: {
