@@ -5,6 +5,7 @@ import type { CatalogCategory, CatalogOption, SetupChoice } from "@/domain/types
 import { fr } from "@/i18n/fr";
 import { describeIssue } from "@/i18n/issues";
 import { useHuntDraft } from "@/state/huntDraftStore";
+import { Chip } from "@/ui/Chip";
 import { ChoiceCard } from "@/ui/ChoiceCard";
 import { InlineForm } from "@/ui/InlineForm";
 import { IssueList } from "@/ui/IssueList";
@@ -24,30 +25,53 @@ export function ChoiceSection({ category, title, options, value, firstName }: Ch
   const [editingCustom, setEditingCustom] = useState(false);
   const [draft, setDraft] = useState("");
   const showForm = editingCustom || custom !== null;
+  const selectedId = value?.kind === "catalog" ? value.optionId : null;
+  const pick = (optionId: string) => {
+    setEditingCustom(false);
+    selectSetupOption(category, { kind: "catalog", optionId });
+  };
   const warnings = lintPrivacy(draft || custom || "", firstName).map(describeIssue);
 
   return (
     <Section title={title}>
-      <View accessibilityRole="radiogroup" className="flex-row flex-wrap justify-between gap-y-3">
-        {options.map((option) => (
+      {category === "theme" ? (
+        <View className="flex-row flex-wrap justify-between gap-y-3">
+          {options.map((option) => (
+            <ChoiceCard
+              key={option.id}
+              label={option.label}
+              pictogram={option.illustrationId}
+              universe={option.id}
+              selected={selectedId === option.id}
+              onPress={() => pick(option.id)}
+            />
+          ))}
           <ChoiceCard
-            key={option.id}
-            label={option.label}
-            pictogram={option.illustrationId}
-            selected={value?.kind === "catalog" && value.optionId === option.id}
-            onPress={() => {
-              setEditingCustom(false);
-              selectSetupOption(category, { kind: "catalog", optionId: option.id });
-            }}
+            label={custom ?? fr.common.other}
+            pictogram="pencil-outline"
+            selected={custom !== null}
+            onPress={() => setEditingCustom(true)}
           />
-        ))}
-        <ChoiceCard
-          label={custom ?? fr.common.other}
-          pictogram="pencil-outline"
-          selected={custom !== null}
-          onPress={() => setEditingCustom(true)}
-        />
-      </View>
+        </View>
+      ) : (
+        <View className="flex-row flex-wrap gap-2">
+          {options.map((option) => (
+            <Chip
+              accessibilityRole="button"
+              key={option.id}
+              label={option.label}
+              selected={selectedId === option.id}
+              onPress={() => pick(option.id)}
+            />
+          ))}
+          <Chip
+            accessibilityRole="button"
+            label={custom ?? fr.common.other}
+            selected={custom !== null}
+            onPress={() => setEditingCustom(true)}
+          />
+        </View>
+      )}
       {showForm ? (
         <InlineForm
           key={custom ?? ""}
