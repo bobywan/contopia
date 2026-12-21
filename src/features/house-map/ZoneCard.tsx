@@ -27,10 +27,12 @@ function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
   const inRoute = hunt.route.includes(spot.id);
 
   return (
-    <View className="gap-1">
+    <View className="gap-2">
       <View className="flex-row items-center gap-2">
-        <Pictogram name={spot.pictogramId} size={22} />
-        <Text className="text-ink flex-1 text-base">{spot.label}</Text>
+        <Pictogram name={spot.pictogramId} size={22} color={palette.onSurface} />
+        <Text className="font-body text-body-md text-on-surface flex-1">{spot.label}</Text>
+      </View>
+      <View className="flex-row gap-2 pl-8">
         <IconButton
           icon={isTreasure ? "treasure-chest" : "treasure-chest-outline"}
           label={isTreasure ? fr.map.treasure : fr.map.setTreasure}
@@ -41,7 +43,7 @@ function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
           icon={inRoute ? "map-marker-check" : "map-marker-plus-outline"}
           label={inRoute ? fr.map.removeFromRoute : fr.map.addToRoute}
           active={inRoute}
-          activeColor={palette.leaf}
+          activeColor={palette.success}
           disabled={isTreasure}
           onPress={() => (inRoute ? removeRouteStop(spot.id) : addRouteStop(spot.id))}
         />
@@ -66,9 +68,12 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
     [];
 
   return (
-    <View className="rounded-card gap-3 bg-white p-4">
+    <View className="rounded-card border-outline bg-surface-container-low gap-3 border-2 p-4">
       <View className="flex-row items-center gap-2">
-        <Text accessibilityRole="header" className="text-night flex-1 text-lg font-semibold">
+        <Text
+          accessibilityRole="header"
+          className="font-headline text-title-lg text-on-surface flex-1"
+        >
           {zone.label}
         </Text>
         <IconButton
@@ -79,7 +84,9 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
       </View>
       <IssueList messages={lintPrivacy(zone.label, hunt.child.firstName).map(describeIssue)} />
 
-      {spots.length === 0 ? <Text className="text-ink text-sm">{fr.map.noSpots}</Text> : null}
+      {spots.length === 0 ? (
+        <Text className="font-body text-body-md text-on-surface-variant">{fr.map.noSpots}</Text>
+      ) : null}
       {spots.map((spot) => (
         <SpotRow key={spot.id} spot={spot} hunt={hunt} />
       ))}

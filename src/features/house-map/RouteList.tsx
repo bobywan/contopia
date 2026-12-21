@@ -24,14 +24,16 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
 
   return (
     <Section title={fr.map.route}>
-      <Text className="text-ink text-sm">{fr.map.routeHelp}</Text>
+      <Text className="font-body text-body-md text-on-surface-variant">{fr.map.routeHelp}</Text>
       {profile && setup.ageBand ? (
-        <Text className="text-night text-sm font-semibold">
+        <Text className="font-label text-label-lg text-on-surface">
           {fr.map.routeBounds(profile.minSteps, profile.maxSteps, fr.ageBand[setup.ageBand])}
         </Text>
       ) : null}
 
-      {route.length === 0 ? <Text className="text-ink text-base">{fr.map.routeEmpty}</Text> : null}
+      {route.length === 0 ? (
+        <Text className="font-body text-body-md text-on-surface">{fr.map.routeEmpty}</Text>
+      ) : null}
       {route.map((spotId, index) => {
         const spot = spots.get(spotId);
         const zone = spot ? zones.get(spot.zoneId) : undefined;
@@ -40,42 +42,60 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
         return (
           <View
             key={spotId}
-            accessible
-            accessibilityLabel={fr.map.stepLabel(index + 1, label)}
-            className="rounded-card flex-row items-center gap-2 bg-white px-3 py-1"
+            accessible={isTreasure}
+            accessibilityLabel={isTreasure ? fr.map.stepLabel(index + 1, label) : undefined}
+            className={`rounded-card border-outline gap-2 border-2 border-b-4 p-4 ${
+              isTreasure ? "bg-warning-container" : "bg-surface-container"
+            }`}
           >
-            <Text className="text-night w-6 text-center text-base font-bold">{index + 1}</Text>
-            {isTreasure ? (
-              <Pictogram name="treasure-chest" size={22} color={palette.treasure} />
-            ) : null}
-            <Text className="text-ink flex-1 text-base">{label}</Text>
+            <View className="flex-row items-center gap-2">
+              {isTreasure ? (
+                <Pictogram name="treasure-chest" size={24} color={palette.onWarningContainer} />
+              ) : null}
+              <View className="flex-1">
+                <Text
+                  className={`font-label text-label-md ${
+                    isTreasure ? "text-on-warning-container" : "text-on-surface-variant"
+                  }`}
+                >
+                  {isTreasure ? fr.map.finalSpot : fr.map.stepNumber(index + 1)}
+                </Text>
+                <Text
+                  className={`font-headline text-title-lg ${
+                    isTreasure ? "text-on-warning-container" : "text-on-surface"
+                  }`}
+                >
+                  {label}
+                </Text>
+              </View>
+            </View>
             {isTreasure ? null : (
-              <>
+              <View className="flex-row gap-2">
                 <IconButton
                   icon="chevron-up"
-                  label={fr.common.moveUp}
+                  label={`${fr.common.moveUp} : ${label}`}
                   disabled={index === 0}
                   onPress={() => moveStep(index, index - 1)}
                 />
                 <IconButton
                   icon="chevron-down"
-                  label={fr.common.moveDown}
+                  label={`${fr.common.moveDown} : ${label}`}
                   disabled={index >= lastMovable}
                   onPress={() => moveStep(index, index + 1)}
                 />
                 <IconButton
                   icon="close"
-                  label={fr.map.removeFromRoute}
+                  label={`${fr.map.removeFromRoute} : ${label}`}
                   onPress={() => removeRouteStop(spotId)}
                 />
-              </>
+              </View>
             )}
           </View>
         );
       })}
 
       {route.length > 0 && issues.length === 0 ? (
-        <Text accessibilityLiveRegion="polite" className="text-leaf text-base">
+        <Text accessibilityLiveRegion="polite" className="font-label text-label-lg text-success">
           {fr.map.routeValid}
         </Text>
       ) : (

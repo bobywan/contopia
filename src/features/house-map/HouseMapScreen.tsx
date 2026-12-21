@@ -43,10 +43,11 @@ export function HouseMapScreen() {
       }
     >
       <Section title={fr.map.terrain}>
-        <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
+        <View className="flex-row flex-wrap gap-2">
           {TERRAINS.map((t) => (
             <Chip
               key={t}
+              accessibilityRole="button"
               label={fr.map.terrains[t]}
               selected={terrain === t}
               onPress={() => setTerrain(t)}
@@ -71,10 +72,11 @@ export function HouseMapScreen() {
             </View>
           ) : null}
           {terrain === "mixed" ? (
-            <View accessibilityRole="radiogroup" className="flex-row gap-2">
+            <View className="flex-row gap-2">
               {LOCATIONS.map((l) => (
                 <Chip
                   key={l}
+                  accessibilityRole="button"
                   label={fr.map.locations[l]}
                   selected={customLocation === l}
                   onPress={() => setCustomLocation(l)}
