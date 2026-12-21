@@ -46,6 +46,26 @@ module.exports = {
       borderRadius: {
         card: "20px",
       },
+      // One family per weight (see src/ui/fonts.ts); the system font is the fallback while loading or on error.
+      fontFamily: {
+        display: ["Fredoka_600SemiBold", "system-ui", "sans-serif"],
+        headline: ["Fredoka_600SemiBold", "system-ui", "sans-serif"],
+        title: ["Nunito_700Bold", "system-ui", "sans-serif"],
+        body: ["Nunito_500Medium", "system-ui", "sans-serif"],
+        label: ["Nunito_700Bold", "system-ui", "sans-serif"],
+      },
+      // The 9 styles of the design system; weight comes from the family.
+      fontSize: {
+        "display-lg": ["36px", { lineHeight: "42px", letterSpacing: "-0.2px" }],
+        "display-lg-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.1px" }],
+        "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "0px" }],
+        "title-lg": ["18px", { lineHeight: "24px", letterSpacing: "0px" }],
+        "title-md": ["16px", { lineHeight: "22px", letterSpacing: "0px" }],
+        "body-lg": ["18px", { lineHeight: "27px", letterSpacing: "0px" }],
+        "body-md": ["16px", { lineHeight: "24px", letterSpacing: "0px" }],
+        "label-lg": ["16px", { lineHeight: "20px", letterSpacing: "0.1px" }],
+        "label-md": ["14px", { lineHeight: "18px", letterSpacing: "0.1px" }],
+      },
     },
   },
   plugins: [],

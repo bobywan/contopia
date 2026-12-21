@@ -1,5 +1,14 @@
 @tailwind base;
 @tailwind components;
+
+/* Web only: react-native-web Text sets its own system font, so the body font is applied here
+   (utilities such as font-display come later and win). Native uses font-body per component. */
+@layer base {
+  [dir] {
+    @apply font-body;
+  }
+}
+
 @tailwind utilities;
 
 /* Web keyboard focus; NativeWind Pressables otherwise have no ring. */
