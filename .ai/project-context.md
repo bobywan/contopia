@@ -80,3 +80,4 @@ Claude Code. Règles du projet : `AGENTS.md` et `docs/project-rules.md`.
 - `docs/roadmap.md` — sprints et critères de sortie
 - `src/domain/types.ts`, `src/services/ai/types.ts` — contrats centraux
 - `src/services/ai/prompts/system.ts` — system prompt (`PROMPT_VERSION`)
+- `docs/design/design-system.md` et `docs/design/maquettes/` — refonte visuelle cible (Google Stitch, direction « Île au trésor vive », thèmes par univers), pas encore implémentée

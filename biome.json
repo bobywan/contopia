@@ -15,7 +15,8 @@
       "!.expo",
       "!ios",
       "!android",
-      "!expo-env.d.ts"
+      "!expo-env.d.ts",
+      "!docs/design/maquettes"
     ]
   },
   "formatter": {
