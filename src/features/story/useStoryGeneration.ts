@@ -1,3 +1,4 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { retokenizeHero } from "@/domain/heroToken";
@@ -74,10 +75,13 @@ export function useStoryGeneration() {
   const [error, setError] = useState<GenerationError | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
-    loadActiveProvider().then(setProvider, () => setProvider(null));
-    return () => controllerRef.current?.abort();
-  }, []);
+  // Reloaded on focus: the parent may come back from the AI key screen with a new key.
+  useFocusEffect(
+    useCallback(() => {
+      loadActiveProvider().then(setProvider, () => setProvider(null));
+    }, []),
+  );
+  useEffect(() => () => controllerRef.current?.abort(), []);
 
   const stop = useCallback(() => controllerRef.current?.abort(), []);
 

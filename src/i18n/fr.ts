@@ -286,7 +286,6 @@ export const fr = {
     intro:
       "Contopia écrit l’histoire avec une IA. Choisis un service et colle ta clé personnelle : elle reste sur cet appareil. Ces services demandent 18 ans ; c’est toi qui appelles l’IA, jamais l’enfant.",
     loading: "Lecture des réglages…",
-    back: "Retour",
     backToStory: "Retour à l’histoire",
     current: (name: string) => `Une clé est enregistrée pour ${name}.`,
     none: "Aucune clé enregistrée : l’écriture de l’histoire par l’IA est désactivée.",

@@ -29,11 +29,15 @@ export function AiProviderScreen() {
   const router = useRouter();
   const palette = usePalette();
   // Set when the parent came from the story step: saving or going back leads there.
-  const { huntId } = useLocalSearchParams<{ huntId?: string }>();
-  const leave = () =>
-    router.navigate(
-      huntId ? { pathname: "/hunt/[huntId]/story", params: { huntId } } : "/settings",
-    );
+  // A repeated query parameter arrives as an array: ignore it rather than build "a,b".
+  const param = useLocalSearchParams<{ huntId?: string | string[] }>().huntId;
+  const huntId = typeof param === "string" ? param : undefined;
+  // Pop back to the story screen below (it reloads the key on focus); navigate only on a deep link.
+  const backToStory = () => {
+    if (!huntId) return;
+    if (router.canGoBack()) router.back();
+    else router.navigate({ pathname: "/hunt/[huntId]/story", params: { huntId } });
+  };
   const [providerId, setProviderId] = useState<ProviderId>("gemini");
   const [apiKey, setApiKey] = useState("");
   const [baseUrl, setBaseUrl] = useState(PROVIDER_CONFIG.ollama.baseUrl);
@@ -50,18 +54,16 @@ export function AiProviderScreen() {
     });
     if (!saved) return;
     setApiKey("");
-    if (huntId) leave();
+    backToStory();
   };
 
   return (
     <Screen
       title={fr.settings.aiProvider}
       headerAction={
-        <Button
-          label={huntId ? fr.ai.backToStory : fr.ai.back}
-          variant="secondary"
-          onPress={leave}
-        />
+        huntId ? (
+          <Button label={fr.ai.backToStory} variant="secondary" onPress={backToStory} />
+        ) : undefined
       }
     >
       <Text className="font-body text-body-md text-on-surface">{fr.ai.intro}</Text>
