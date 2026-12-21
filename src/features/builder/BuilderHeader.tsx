@@ -49,7 +49,7 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
               step > 0 ? fr.builder.backTo(names[step - 1] ?? "") : fr.builder.backHome
             }
             onPress={() => (step > 0 ? go(step - 1) : router.navigate("/"))}
-            className="border-outline h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80"
+            className={`h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80 ${themed ? "border-on-header/60" : "border-outline"}`}
           >
             <Pictogram
               name="arrow-left"
@@ -58,7 +58,7 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
             />
           </Pressable>
           <View className="flex-1 items-center">
-            <Text className={`font-label text-label-md ${subtle}`}>
+            <Text className={`font-label text-label-md text-center ${subtle}`}>
               {[fr.builder.stepOf(step + 1, total), universe].filter(Boolean).join(" · ")}
             </Text>
             <Text
