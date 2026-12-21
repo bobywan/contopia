@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contopia — 11 Réglages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006E7F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2EFF5',
+        'light-on-primary-container': '#003640',
+        'light-accent': '#FFB800',
+        'light-on-accent': '#0E2A38',
+        'light-surface': '#F0FAFB',
+        'light-on-surface': '#0E2A38',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#DCF3F5',
+        'light-on-surface-variant': '#365563',
+        'light-outline': '#668A96',
+        'light-success': '#1B7A4A',
+        'light-on-success': '#FFFFFF',
+        'light-error': '#C4312B',
+        'light-on-error': '#FFFFFF',
+        'light-warning': '#995700',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFF0C2',
+        'light-on-warning-container': '#472900',
+        'dark-primary': '#4DD0E1',
+        'dark-on-primary': '#04262E',
+        'dark-primary-container': '#004E5C',
+        'dark-on-primary-container': '#C2EFF5',
+        'dark-accent': '#FFD54F',
+        'dark-on-accent': '#0E2A38',
+        'dark-surface': '#0B1F29',
+        'dark-on-surface': '#ECFAFC',
+        'dark-surface-container': '#132E3B',
+        'dark-surface-container-low': '#1B3D4D',
+        'dark-on-surface-variant': '#B4D4DE',
+        'dark-outline': '#6E95A3',
+        'dark-success': '#5CD695',
+        'dark-on-success': '#062916',
+        'dark-error': '#FF8A80',
+        'dark-on-error': '#3D0A08',
+        'dark-warning': '#FFD54F',
+        'dark-on-warning': '#332000',
+        'dark-warning-container': '#472900',
+        'dark-on-warning-container': '#FFF0C2',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'card': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md antialiased">
+  <div class="max-w-md mx-auto min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Neutral Top Bar -->
+    <header class="px-md pt-md pb-md flex items-center justify-between bg-light-surface-container dark:bg-dark-surface-container border-b-2 border-light-outline dark:border-dark-outline">
+      <a href="../final-01-accueil/Accueil.html" aria-label="Retour à l&#39;accueil" class="min-w-2xl min-h-2xl flex items-center justify-center rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-display text-headline-md">Réglages</h1>
+      <span class="w-12" aria-hidden="true"></span>
+    </header>
+
+    <main class="flex-1 px-md py-lg space-y-md">
+      <!-- Apparence -->
+      <div class="rounded-card bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-outline p-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">contrast</span>
+          <div>
+            <span class="font-display text-title-md block">Apparence sombre</span>
+            <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Confortable le soir</span>
+          </div>
+        </div>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" class="min-w-2xl min-h-2xl px-md rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-md">Basculer</button>
+      </div>
+
+      <!-- Clé IA -->
+      <a href="../final-06-cle-ia/CleIA.html" class="rounded-card bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-outline p-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">key</span>
+          <div>
+            <span class="font-display text-title-md block">Clé IA personnelle</span>
+            <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gemini configuré sur cet appareil</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <!-- Accessibilité -->
+      <div class="rounded-card bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-outline p-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">accessibility_new</span>
+          <div>
+            <span class="font-display text-title-md block">Réduire les animations</span>
+            <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Suit les réglages système</span>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success text-light-on-success text-label-md">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+          <span>Actif</span>
+        </span>
+      </div>
+
+      <!-- Vie privée -->
+      <a href="../final-12-vie-privee/ViePrivee.html" class="rounded-card bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-outline p-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">shield</span>
+          <div>
+            <span class="font-display text-title-md block">Vie privée &amp; données</span>
+            <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">100 % local, aucun compte</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </a>
+    </main>
+  </div>
+
+
+</body></html>
