@@ -4,7 +4,6 @@ import type { Hunt } from "./types";
 
 /** The five steps of the hunt builder, in order; each is a route segment under `hunt/[huntId]`. */
 export const BUILDER_STEPS = ["setup", "map", "story", "print", "play"] as const;
-export type BuilderStep = (typeof BUILDER_STEPS)[number];
 export type StepState = "done" | "current" | "todo";
 
 export function stepIndexOf(segment: string | undefined): number {

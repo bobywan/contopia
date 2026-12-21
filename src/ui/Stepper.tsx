@@ -1,7 +1,7 @@
 import { Pressable, View } from "react-native";
 import type { StepState } from "@/domain/builderSteps";
 
-export type StepperItem = {
+type StepperItem = {
   /** Full text read by screen readers, e.g. "Étape 2 sur 5, Maison, en cours". */
   label: string;
   state: StepState;
