@@ -8,10 +8,11 @@ import { useHuntDraft } from "@/state/huntDraftStore";
 import { IconButton } from "@/ui/IconButton";
 import { IssueList } from "@/ui/IssueList";
 import { Pictogram } from "@/ui/Pictogram";
-import { palette } from "@/ui/palette";
 import { Section } from "@/ui/Section";
+import { usePalette } from "@/ui/theme";
 
 export function RouteList({ hunt }: { hunt: Hunt }) {
+  const palette = usePalette();
   const moveStep = useHuntDraft((s) => s.moveStep);
   const removeRouteStop = useHuntDraft((s) => s.removeRouteStop);
   const { route, houseMap, setup } = hunt;

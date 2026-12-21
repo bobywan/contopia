@@ -10,7 +10,7 @@ import { IconButton } from "@/ui/IconButton";
 import { InlineForm } from "@/ui/InlineForm";
 import { IssueList } from "@/ui/IssueList";
 import { Pictogram } from "@/ui/Pictogram";
-import { palette } from "@/ui/palette";
+import { usePalette } from "@/ui/theme";
 
 type ZoneCardProps = {
   zone: Zone;
@@ -18,6 +18,7 @@ type ZoneCardProps = {
 };
 
 function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
+  const palette = usePalette();
   const setTreasure = useHuntDraft((s) => s.setTreasure);
   const addRouteStop = useHuntDraft((s) => s.addRouteStop);
   const removeRouteStop = useHuntDraft((s) => s.removeRouteStop);
