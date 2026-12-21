@@ -41,6 +41,15 @@ function requestPersistentStorage(): void {
   });
 }
 
+/**
+ * Commits now instead of on the next idle turn, which a page being reloaded or closed never gets:
+ * without it, an edit flushed while the page unloads is lost. Older browsers lack commit().
+ */
+function commitNow(tx: { commit?: () => void; done: Promise<void> }): Promise<void> {
+  tx.commit?.();
+  return tx.done;
+}
+
 export const huntRepository: HuntRepository = {
   async list() {
     const rows = await (await db()).getAll("hunts");
@@ -59,13 +68,17 @@ export const huntRepository: HuntRepository = {
 
   async save(hunt: Hunt) {
     requestPersistentStorage();
-    await (await db()).put("hunts", {
-      id: hunt.id,
-      schemaVersion: hunt.schemaVersion,
-      updatedAt: hunt.updatedAt,
-      summary: summarizeHunt(hunt),
-      document: hunt,
-    });
+    const tx = (await db()).transaction("hunts", "readwrite");
+    await Promise.all([
+      tx.store.put({
+        id: hunt.id,
+        schemaVersion: hunt.schemaVersion,
+        updatedAt: hunt.updatedAt,
+        summary: summarizeHunt(hunt),
+        document: hunt,
+      }),
+      commitNow(tx),
+    ]);
   },
 
   async remove(id) {
@@ -74,7 +87,7 @@ export const huntRepository: HuntRepository = {
     await Promise.all([
       tx.objectStore("hunts").delete(id),
       tx.objectStore("playSessions").delete(id),
-      tx.done,
+      commitNow(tx),
     ]);
   },
 
@@ -84,6 +97,7 @@ export const huntRepository: HuntRepository = {
   },
 
   async savePlaySession(session: PlaySession) {
-    await (await db()).put("playSessions", { huntId: session.huntId, document: session });
+    const tx = (await db()).transaction("playSessions", "readwrite");
+    await Promise.all([tx.store.put({ huntId: session.huntId, document: session }), commitNow(tx)]);
   },
 };
