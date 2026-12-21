@@ -13,6 +13,15 @@ import { HoldButton } from "@/ui/HoldButton";
 import { LinkButton } from "@/ui/LinkButton";
 import { Screen } from "@/ui/Screen";
 
+/** The builder header only says "Jouer": the play title (story, step, end) goes at the top of the content. */
+function Heading({ title }: { title: string }) {
+  return (
+    <Text accessibilityRole="header" className="font-display text-headline-md text-on-surface">
+      {title}
+    </Text>
+  );
+}
+
 export function PlayScreen() {
   useKeepAwake();
   const router = useRouter();
@@ -72,6 +81,7 @@ export function PlayScreen() {
   if (loadedHuntId !== hunt.id) {
     return (
       <Screen title={display(story.title.text)}>
+        <Heading title={display(story.title.text)} />
         <Text className="text-ink text-base">{fr.play.loading}</Text>
       </Screen>
     );
@@ -81,6 +91,7 @@ export function PlayScreen() {
     const canResume = session !== null && session.finishedAt === null;
     return (
       <Screen title={display(story.title.text)}>
+        <Heading title={display(story.title.text)} />
         <Text className="text-ink text-sm font-semibold">{fr.play.readAloud}</Text>
         <Text className="text-ink text-xl leading-8">{display(story.pitch.text)}</Text>
         {canResume ? (
@@ -102,6 +113,7 @@ export function PlayScreen() {
   if (session.finishedAt) {
     return (
       <Screen title={fr.play.finished}>
+        <Heading title={fr.play.finished} />
         <Text className="text-ink text-xl leading-8">{display(story.conclusion.text)}</Text>
         <Button label={fr.play.replay} onPress={begin} />
         {saveError}
@@ -122,6 +134,7 @@ export function PlayScreen() {
 
   return (
     <Screen title={fr.play.step(index + 1, total)}>
+      <Heading title={fr.play.step(index + 1, total)} />
       <Text className="text-ink text-2xl leading-9">{display(step.riddle)}</Text>
 
       {step.hints.slice(0, level).map((hint) => (

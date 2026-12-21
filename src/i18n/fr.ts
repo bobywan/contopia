@@ -46,10 +46,10 @@ export const fr = {
       position: number,
       total: number,
       name: string,
-      state: "done" | "current" | "todo",
+      state: "done" | "current" | "revisit" | "todo",
     ) =>
-      `Étape ${position} sur ${total}, ${name}${
-        state === "done" ? ", terminée" : state === "current" ? ", en cours" : ", à venir"
+      `Étape ${position} sur ${total}, ${name}, ${
+        { done: "terminée", current: "en cours", revisit: "à compléter", todo: "à venir" }[state]
       }`,
     backHome: "Retour à l’accueil",
     backTo: (name: string) => `Retour à l’étape ${name}`,

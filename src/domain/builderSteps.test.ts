@@ -29,7 +29,8 @@ describe("builder steps", () => {
     expect(stepStates(0, 0)).toEqual(["current", "todo", "todo", "todo", "todo"]);
   });
 
-  it("treats every step before the current one as done", () => {
-    expect(stepStates(4, 3)).toEqual(["done", "done", "done", "done", "current"]);
+  it("keeps an unfinished step before the current one reachable, not done", () => {
+    expect(stepStates(2, 0)).toEqual(["revisit", "revisit", "current", "todo", "todo"]);
+    expect(stepStates(4, 3)).toEqual(["done", "done", "done", "revisit", "current"]);
   });
 });

@@ -16,14 +16,13 @@ type StepperProps = {
   onHeader?: boolean;
 };
 
-const fill = (state: StepState, onHeader: boolean) =>
-  state === "done"
-    ? "bg-success"
-    : state === "current"
-      ? "bg-accent"
-      : onHeader
-        ? "bg-on-header/30"
-        : "bg-surface-container-low border border-outline";
+/** On the universe header every segment is outlined with on-header: fills like success or accent can fall under 3:1 there. */
+const fill = (state: StepState, onHeader: boolean) => {
+  const edge = onHeader ? "border border-on-header" : "";
+  if (state === "done") return `bg-success ${edge}`;
+  if (state === "current") return `bg-accent ${edge}`;
+  return onHeader ? `bg-on-header/30 ${edge}` : "bg-surface-container-low border border-outline";
+};
 
 function Segment({ item, onHeader }: { item: StepperItem; onHeader: boolean }) {
   const bar = <View className={`h-2.5 rounded-full ${fill(item.state, onHeader)}`} />;
