@@ -1,16 +1,20 @@
 import { vars } from "nativewind";
+import { createContext, useContext } from "react";
 import { useColorScheme } from "react-native";
+import { defaultUniverse, universeColors } from "./universeThemes";
 
 /** Light and dark values come from `docs/design/design-system.md`. Tailwind reads them via `tailwind.config.js`. */
+/** Tokens a universe overrides are read from `defaultUniverse`, their single owner. */
+const base = defaultUniverse.light;
 const light = {
-  primary: "#006E7F",
-  "on-primary": "#FFFFFF",
+  primary: base.primary,
+  "on-primary": base["on-primary"],
   "primary-container": "#C2EFF5",
   "on-primary-container": "#003640",
-  accent: "#FFB800",
-  "on-accent": "#0E2A38",
+  accent: base.accent,
+  "on-accent": base["on-accent"],
   surface: "#F0FAFB",
-  "on-surface": "#0E2A38",
+  "on-surface": base["on-surface"],
   "surface-container": "#FFFFFF",
   "surface-container-low": "#DCF3F5",
   "on-surface-variant": "#365563",
@@ -23,17 +27,21 @@ const light = {
   "on-warning": "#FFFFFF",
   "warning-container": "#FFF0C2",
   "on-warning-container": "#472900",
+  "surface-tint": base["surface-tint"],
+  "header-bg": base["header-bg"],
+  "on-header": base["on-header"],
 };
 
+const baseDark = defaultUniverse.dark;
 const dark: typeof light = {
-  primary: "#4DD0E1",
-  "on-primary": "#04262E",
+  primary: baseDark.primary,
+  "on-primary": baseDark["on-primary"],
   "primary-container": "#004E5C",
   "on-primary-container": "#C2EFF5",
-  accent: "#FFD54F",
-  "on-accent": "#0E2A38",
+  accent: baseDark.accent,
+  "on-accent": baseDark["on-accent"],
   surface: "#0B1F29",
-  "on-surface": "#ECFAFC",
+  "on-surface": baseDark["on-surface"],
   "surface-container": "#132E3B",
   "surface-container-low": "#1B3D4D",
   "on-surface-variant": "#B4D4DE",
@@ -46,6 +54,9 @@ const dark: typeof light = {
   "on-warning": "#332000",
   "warning-container": "#472900",
   "on-warning-container": "#FFF0C2",
+  "surface-tint": baseDark["surface-tint"],
+  "header-bg": baseDark["header-bg"],
+  "on-header": baseDark["on-header"],
 };
 
 export const colorTokens = Object.keys(light) as (keyof typeof light)[];
@@ -56,16 +67,30 @@ function toChannels(hex: string): string {
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 }
 
-function toVars(mode: typeof light) {
-  return Object.fromEntries(colorTokens.map((t) => [`--color-${t}`, toChannels(mode[t])]));
+function toVars(mode: Partial<typeof light>) {
+  return Object.fromEntries(
+    Object.entries(mode).map(([t, hex]) => [`--color-${t}`, toChannels(hex)]),
+  );
 }
 
 export const lightTheme = toVars(light);
 export const darkTheme = toVars(dark);
 
+/** Universe and mode of the nearest `UniverseTheme`, so `usePalette()` follows the sub-tree theme. */
+export const UniverseContext = createContext<{
+  id: string | undefined;
+  mode: "light" | "dark";
+} | null>(null);
+
 /** Raw colors for props that cannot take a className (icons, animated styles). Legacy names kept until PR 4. */
 export function usePalette() {
-  const t = useColorScheme() === "dark" ? dark : light;
+  const system = useColorScheme() === "dark" ? "dark" : "light";
+  const universe = useContext(UniverseContext);
+  const mode = universe?.mode ?? system;
+  const t = {
+    ...(mode === "dark" ? dark : light),
+    ...(universe ? universeColors(universe.id, mode) : {}),
+  };
   return {
     ink: t["on-surface"],
     parchment: t.surface,
@@ -74,7 +99,16 @@ export function usePalette() {
     leaf: t.success,
     coral: t.error,
     mist: t["surface-container-low"],
+    onHeader: t["on-header"],
   };
 }
 
 export const themeVars = { light: vars(lightTheme), dark: vars(darkTheme) };
+
+/** Base theme of `mode` with the universe tokens overridden. */
+export function universeVars(id: string | undefined, mode: "light" | "dark") {
+  return vars({
+    ...(mode === "dark" ? darkTheme : lightTheme),
+    ...toVars(universeColors(id, mode)),
+  });
+}
