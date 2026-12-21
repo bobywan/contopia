@@ -73,10 +73,16 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
           <LinkButton
             href={{ pathname: "/hunt/[huntId]/setup", params: { huntId: hunt.id } }}
             label={fr.home.open}
+            a11yLabel={`${fr.home.open} ${hunt.title || fr.home.untitled}`}
           />
         </View>
         <View className="flex-1">
-          <Button label={fr.home.export} variant="secondary" onPress={onExport} />
+          <Button
+            label={fr.home.export}
+            a11yLabel={`${fr.home.export} ${hunt.title || fr.home.untitled}`}
+            variant="secondary"
+            onPress={onExport}
+          />
         </View>
       </View>
     </UniverseTheme>

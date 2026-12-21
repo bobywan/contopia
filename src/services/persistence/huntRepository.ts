@@ -1,5 +1,6 @@
 import { type DBSchema, type IDBPDatabase, openDB } from "idb";
 import { summarizeHunt } from "@/domain/hunt";
+import { huntSummarySchema } from "@/domain/schemas";
 import type { Hunt, HuntSummary, PlaySession } from "@/domain/types";
 import { migrateHunt, parsePlaySession } from "./migrations";
 import type { HuntRepository } from "./types";
@@ -11,7 +12,7 @@ interface ContopiaDb extends DBSchema {
       id: string;
       schemaVersion: number;
       updatedAt: string;
-      summary: HuntSummary;
+      summary: unknown;
       document: unknown;
     };
   };
@@ -43,7 +44,12 @@ function requestPersistentStorage(): void {
 export const huntRepository: HuntRepository = {
   async list() {
     const rows = await (await db()).getAll("hunts");
-    return rows.map((row) => row.summary).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    // Same validation as native: older summaries get defaults, unreadable ones are skipped (not deleted).
+    const summaries: HuntSummary[] = rows.flatMap((row) => {
+      const summary = huntSummarySchema.safeParse(row.summary);
+      return summary.success ? [summary.data] : [];
+    });
+    return summaries.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   },
 
   async get(id) {
