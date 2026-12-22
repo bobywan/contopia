@@ -9,15 +9,15 @@ export function UpdateBanner() {
   const { updateReady } = useSyncExternalStore(subscribePwa, getPwaState);
   if (!updateReady) return null;
   return (
-    <SafeAreaView edges={["top"]} className="bg-night">
+    <SafeAreaView edges={["top"]} className="bg-primary">
       <View accessibilityLiveRegion="polite" className="flex-row items-center gap-3 px-4 py-2">
-        <Text className="text-parchment flex-1 text-sm">{fr.pwa.updateReady}</Text>
+        <Text className="font-body text-body-md text-surface flex-1">{fr.pwa.updateReady}</Text>
         <Pressable
           accessibilityRole="button"
           onPress={applyUpdate}
-          className="rounded-card bg-parchment min-h-11 justify-center px-4 active:opacity-80"
+          className="rounded-card bg-surface min-h-11 justify-center px-4 active:opacity-80"
         >
-          <Text className="text-night font-semibold">{fr.pwa.update}</Text>
+          <Text className="font-label text-label-lg text-primary">{fr.pwa.update}</Text>
         </Pressable>
       </View>
     </SafeAreaView>

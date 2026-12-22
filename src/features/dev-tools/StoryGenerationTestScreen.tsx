@@ -21,7 +21,7 @@ export function StoryGenerationTestScreen() {
 
   return (
     <Screen title={fr.dev.streamingTitle}>
-      <Text className="text-ink text-base">{fr.dev.help}</Text>
+      <Text className="font-body text-body-md text-on-surface">{fr.dev.help}</Text>
       <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-2">
         {AGE_BANDS.map((band) => (
           <Chip
@@ -37,26 +37,32 @@ export function StoryGenerationTestScreen() {
         onPress={() => (state.running ? stop() : void start(ageBand))}
       />
       <View accessibilityLiveRegion="polite" className="gap-1">
-        <Text className="text-ink text-sm">{fr.dev.lines(state.lines.length)}</Text>
-        <Text className="text-ink text-sm">{fr.dev.timing(state.firstLineMs, state.totalMs)}</Text>
+        <Text className="font-body text-body-md text-on-surface">
+          {fr.dev.lines(state.lines.length)}
+        </Text>
+        <Text className="font-body text-body-md text-on-surface">
+          {fr.dev.timing(state.firstLineMs, state.totalMs)}
+        </Text>
         {state.missing.length > 0 ? (
-          <Text className="text-coral text-sm">{fr.dev.missing(state.missing.join(", "))}</Text>
+          <Text className="font-body text-body-md text-error">
+            {fr.dev.missing(state.missing.join(", "))}
+          </Text>
         ) : null}
         {state.rejected.map((issues, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: append-only list
-          <Text key={index} className="text-coral text-sm">
+          <Text key={index} className="font-body text-body-md text-error">
             {fr.dev.rejected(issues)}
           </Text>
         ))}
         {state.error ? (
-          <Text className="text-coral text-sm">{fr.ai.errors[state.error]}</Text>
+          <Text className="font-body text-body-md text-error">{fr.ai.errors[state.error]}</Text>
         ) : null}
       </View>
       {state.lines.map((line) => (
         <Text
           key={line.type === "step" ? `step-${line.position}` : line.type}
           selectable
-          className="rounded-card text-ink bg-white p-3 text-base leading-6"
+          className="rounded-card bg-surface-container font-body text-body-md text-on-surface p-3"
         >
           {lineText(line)}
         </Text>
