@@ -1,13 +1,15 @@
+import { usePathname } from "expo-router";
 import { useSyncExternalStore } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fr } from "@/i18n/fr";
 import { applyUpdate, getPwaState, subscribePwa } from "@/services/pwa/pwa";
 
-/** Never reloads on its own: the parent picks the moment, so a running game is not cut. */
+/** Never reloads on its own, and waits for the end of a game: the child may hold the phone then. */
 export function UpdateBanner() {
   const { updateReady } = useSyncExternalStore(subscribePwa, getPwaState);
-  if (!updateReady) return null;
+  const pathname = usePathname();
+  if (!updateReady || pathname.endsWith("/play")) return null;
   return (
     <SafeAreaView edges={["top"]} className="bg-primary">
       <View accessibilityLiveRegion="polite" className="flex-row items-center gap-3 px-4 py-2">

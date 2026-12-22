@@ -2,6 +2,7 @@
 import { execFileSync } from "node:child_process";
 
 const REPO = "https://github.com/bobywan/contopia.git";
+const isShallow = () => run("git", ["rev-parse", "--is-shallow-repository"]) === "true";
 const run = (command, args) =>
   execFileSync(command, args, { encoding: "utf8", timeout: 60_000, stdio: "pipe" }).trim();
 
@@ -9,8 +10,8 @@ const run = (command, args) =>
 export function appVersion() {
   try {
     // Vercel clones a few commits only, without tags.
-    if (process.env.VERCEL) {
-      const shallow = run("git", ["rev-parse", "--is-shallow-repository"]) === "true";
+    const shallow = isShallow();
+    if (process.env.VERCEL || shallow) {
       run("git", [
         "fetch",
         "--tags",
@@ -19,6 +20,8 @@ export function appVersion() {
         "+refs/heads/*:refs/remotes/release/*",
       ]);
     }
+    // A truncated history would give a wrong number.
+    if (isShallow()) throw new Error("shallow clone");
     const planned = run("node", ["scripts/release.js"]).match(/^v\d+\.\d+\.\d+(?= \()/gm);
     return planned?.at(-1) ?? run("git", ["describe", "--tags", "--abbrev=0", "--match", "v*"]);
   } catch (error) {
