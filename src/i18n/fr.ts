@@ -27,6 +27,17 @@ export const fr = {
     exportError: "L’export a échoué.",
     imported: "Chasse importée.",
   },
+  // Keys are the catalog theme ids.
+  universeShort: {
+    pirates: "Pirates",
+    magic: "Magie",
+    space: "Espace",
+    dinosaurs: "Dinosaures",
+    detective: "Détective",
+    fairy: "Forêt",
+    knights: "Chevaliers",
+    jungle: "Jungle",
+  },
   ageBand: {
     age4to6: "4-6 ans",
     age7to9: "7-9 ans",

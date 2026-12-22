@@ -66,6 +66,7 @@ export function PlayScreen() {
   const quit = (
     <HoldButton
       label={fr.play.quit}
+      icon="gesture-tap-hold"
       hint={fr.play.quitHint}
       onComplete={() => router.replace("/")}
     />
@@ -165,6 +166,8 @@ export function PlayScreen() {
           {saveError}
           <Button
             label={isLast ? fr.play.treasureFound : fr.play.next}
+            icon={isLast ? undefined : "arrow-right"}
+            iconAfter
             onPress={() => move(isLast ? finish : () => next(total))}
           />
           {quit}
@@ -185,6 +188,7 @@ export function PlayScreen() {
         {level < 3 ? (
           <Button
             label={fr.play.revealHint(level + 1)}
+            icon="lightbulb-outline"
             variant="accent"
             onPress={() => {
               revealHint(step.id);

@@ -14,6 +14,8 @@ type ScreenProps = {
   headerAction?: ReactNode;
   /** Back button at the left of the top bar; `href` is the parent page, also on a direct visit. */
   back?: { href: Href; label: string } | undefined;
+  /** Tints the page with the universe surface (printable kit). */
+  immersive?: boolean;
 };
 
 const ALL_EDGES: Edge[] = ["top", "left", "right", "bottom"];
@@ -28,6 +30,7 @@ export function Screen({
   action,
   headerAction,
   back,
+  immersive = false,
   children,
 }: PropsWithChildren<ScreenProps>) {
   const inBuilder = useContext(BuilderChromeContext);
@@ -36,7 +39,7 @@ export function Screen({
     <SafeAreaView
       role="main"
       edges={inBuilder ? BUILDER_EDGES : ALL_EDGES}
-      className="bg-surface flex-1"
+      className={`flex-1 ${immersive ? "bg-surface-tint" : "bg-surface"}`}
     >
       {/* Under the builder the visible title, and so the page title, belong to its header. */}
       {inBuilder ? null : <PageTitle title={title} />}

@@ -31,7 +31,8 @@ export function InlineForm({
   };
 
   return (
-    <View className="flex-row items-center gap-2">
+    // On narrow screens the button wraps below, so that the placeholder is not cut.
+    <View className="flex-row flex-wrap items-center gap-2">
       <TextInput
         autoFocus={autoFocus}
         accessibilityLabel={placeholder}
@@ -44,7 +45,7 @@ export function InlineForm({
         }}
         onSubmitEditing={submit}
         returnKeyType="done"
-        className="border-outline bg-surface-container font-body text-body-md text-on-surface rounded-field min-h-12 min-w-0 flex-1 border-2 px-4 py-2"
+        className="border-outline bg-surface-container font-body text-body-md text-on-surface rounded-field min-h-12 min-w-0 shrink grow basis-60 border-2 px-4 py-2"
       />
       <Button label={submitLabel} onPress={submit} disabled={value.trim() === ""} />
     </View>

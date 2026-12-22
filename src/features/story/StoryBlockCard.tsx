@@ -258,15 +258,26 @@ export function StoryBlockCard({
           {canValidate ? (
             <Button
               label={fr.story.validate}
+              icon="check"
               onPress={() => {
                 validateBlock(blockRef);
                 focusAfterRender(titleRef);
               }}
             />
           ) : null}
-          <Button label={fr.story.edit} variant="secondary" onPress={startEdit} />
+          <Button
+            label={fr.story.edit}
+            icon="pencil-outline"
+            variant="secondary"
+            onPress={startEdit}
+          />
           {canUseAi ? (
-            <Button label={fr.story.regenerate} variant="secondary" onPress={onRegenerate} />
+            <Button
+              label={fr.story.regenerate}
+              icon="refresh"
+              variant="secondary"
+              onPress={onRegenerate}
+            />
           ) : null}
           {canUseAi && !empty ? (
             <Button label={fr.story.refine} variant="secondary" onPress={() => setMode("refine")} />

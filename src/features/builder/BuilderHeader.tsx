@@ -2,9 +2,9 @@ import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BUILDER_STEPS } from "@/domain/builderSteps";
-import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
+import { universeShortName } from "@/i18n/universes";
 import { IconButton } from "@/ui/IconButton";
 import { PageTitle } from "@/ui/PageTitle";
 import { Pictogram } from "@/ui/Pictogram";
@@ -25,11 +25,7 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
   const router = useRouter();
   const palette = usePalette();
   const { go, names, total, items } = useBuilderSteps(hunt, step);
-  const theme = hunt.setup.theme;
-  const universe =
-    themed && theme?.kind === "catalog"
-      ? SETUP_CATALOG.find((o) => o.id === theme.optionId)?.label
-      : undefined;
+  const universe = themed ? universeShortName(hunt.setup.theme) : undefined;
   const subtle = themed ? "text-on-header" : "text-on-surface-variant";
 
   return (
@@ -59,10 +55,18 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
                 />
               </Pressable>
             </View>
-            <View className="flex-1 items-center">
-              <Text className={`font-label text-label-md text-center ${subtle}`}>
-                {[fr.builder.stepOf(step + 1, total), universe].filter(Boolean).join(" · ")}
-              </Text>
+            <View className="min-w-0 flex-1 items-center">
+              <View className="max-w-full flex-row justify-center">
+                <Text className={`font-label text-label-md shrink-0 ${subtle}`}>
+                  {fr.builder.stepOf(step + 1, total)}
+                  {universe ? " · " : ""}
+                </Text>
+                {universe ? (
+                  <Text numberOfLines={1} className={`font-label text-label-md shrink ${subtle}`}>
+                    {universe}
+                  </Text>
+                ) : null}
+              </View>
               <Text
                 accessibilityRole="header"
                 className={`font-display text-headline-md ${themed ? "text-on-header" : "text-on-surface"}`}

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Animated, Easing, Pressable, Text, View } from "react-native";
+import { Pictogram } from "./Pictogram";
 import { usePalette } from "./theme";
 import { useReduceMotion } from "./useReduceMotion";
 
@@ -9,10 +10,12 @@ type HoldButtonProps = {
   hint: string;
   onComplete: () => void;
   durationMs?: number;
+  /** Decorative glyph before the label. */
+  icon?: string;
 };
 
 /** Parental gate: the action runs only after a continuous press; releasing early cancels it. */
-export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldButtonProps) {
+export function HoldButton({ label, hint, onComplete, durationMs = 3000, icon }: HoldButtonProps) {
   const palette = usePalette();
   const progress = useRef(new Animated.Value(0)).current;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,8 +70,9 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
           }}
         />
       )}
-      <View className="items-center px-6 py-2">
-        <Text className="font-label text-label-lg text-on-surface text-center">{label}</Text>
+      <View className="flex-row items-center justify-center gap-2 px-6 py-2">
+        {icon ? <Pictogram name={icon} size={20} color={palette.onSurface} /> : null}
+        <Text className="font-label text-label-lg text-on-surface shrink text-center">{label}</Text>
       </View>
     </Pressable>
   );

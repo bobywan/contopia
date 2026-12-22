@@ -74,7 +74,7 @@ export function TreasureScreen({
             <View className={saveFailed ? "rounded-card bg-surface-container p-4" : "absolute"}>
               <IssueList messages={saveFailed ? [fr.play.saveFailed] : []} />
             </View>
-            <Button label={fr.play.end} onPress={onEnd} />
+            <Button label={fr.play.end} icon="home" onPress={onEnd} />
             <Button label={fr.play.replay} variant="secondary" onPress={onReplay} />
           </View>
         </View>

@@ -38,6 +38,8 @@ export function HouseMapScreen() {
       action={
         <Button
           label={fr.map.next}
+          icon="arrow-right"
+          iconAfter
           onPress={() =>
             router.push({ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } })
           }

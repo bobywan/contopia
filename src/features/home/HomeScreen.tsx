@@ -34,6 +34,8 @@ function SettingsLink() {
 function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void }) {
   const icon = THEMES.find((t) => t.id === hunt.themeId)?.illustrationId ?? null;
   const ready = hunt.status === "ready";
+  // Status colors are the same in every universe.
+  const palette = usePalette();
   return (
     <UniverseTheme
       universe={hunt.themeId ?? undefined}
@@ -41,11 +43,20 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
     >
       <View className="flex-row items-start justify-between gap-3">
         <View className="flex-1 items-start gap-2">
-          <Text
-            className={`${pill} ${ready ? "bg-success text-on-success" : "bg-warning-container text-on-warning-container"}`}
+          <View
+            className={`flex-row items-center gap-1 rounded-full px-3 py-1 ${ready ? "bg-success" : "bg-warning-container"}`}
           >
-            {fr.home.status[hunt.status]}
-          </Text>
+            <Pictogram
+              name={ready ? "check-decagram" : "note-edit-outline"}
+              size={16}
+              color={ready ? palette.onSuccess : palette.onWarningContainer}
+            />
+            <Text
+              className={`font-label text-label-md ${ready ? "text-on-success" : "text-on-warning-container"}`}
+            >
+              {fr.home.status[hunt.status]}
+            </Text>
+          </View>
           <Text
             accessibilityRole="header"
             aria-level={2}
@@ -125,9 +136,14 @@ function EmptyHome({ onCreate, onImport }: { onCreate: () => void; onImport: () 
         </Text>
       </View>
       <View className="w-full gap-2">
-        <Button label={fr.home.createFirst} onPress={onCreate} />
+        <Button label={fr.home.createFirst} icon="plus-circle" onPress={onCreate} />
         <Button label={fr.home.importHunt} variant="secondary" onPress={onImport} />
-        <LinkButton href="/settings/privacy" label={fr.home.privacyLink} variant="secondary" />
+        <LinkButton
+          href="/settings/privacy"
+          label={fr.home.privacyLink}
+          icon="shield-outline"
+          variant="secondary"
+        />
       </View>
     </View>
   );
@@ -144,7 +160,7 @@ export function HomeScreen({ banner }: { banner?: ReactNode }) {
       headerAction={<SettingsLink />}
       action={
         hunts && !empty ? (
-          <Button label={fr.home.newHunt} onPress={() => void createHunt()} />
+          <Button label={fr.home.newHunt} icon="plus-circle" onPress={() => void createHunt()} />
         ) : undefined
       }
     >

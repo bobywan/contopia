@@ -108,6 +108,7 @@ export function usePalette() {
     onSurface: t["on-surface"],
     onSurfaceVariant: t["on-surface-variant"],
     error: t.error,
+    onError: t["on-error"],
     onHeader: t["on-header"],
   };
 }

@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
+import { universeShortName } from "@/i18n/universes";
 import { PageTitle } from "@/ui/PageTitle";
 import { Pictogram } from "@/ui/Pictogram";
 import { StickyActionBar } from "@/ui/StickyActionBar";
@@ -35,6 +36,7 @@ export function PlayFrame({
 }: PropsWithChildren<Props>) {
   const palette = usePalette();
   const theme = hunt.setup.theme;
+  const name = universeShortName(theme);
   const universe =
     theme?.kind === "catalog" ? SETUP_CATALOG.find((o) => o.id === theme.optionId) : undefined;
   return (
@@ -47,10 +49,21 @@ export function PlayFrame({
       <SafeAreaView edges={["top"]} className="border-outline bg-header-bg border-b-2">
         <View className="mx-auto w-full max-w-3xl gap-3 p-4">
           <View className="flex-row items-center justify-between gap-3">
-            <View className="flex-1">
-              <Text className="font-label text-label-md text-on-header">
-                {[universe?.label, fr.play.master].filter(Boolean).join(" · ")}
-              </Text>
+            <View className="min-w-0 flex-1">
+              <View className="flex-row">
+                {name ? (
+                  <Text
+                    numberOfLines={1}
+                    className="font-label text-label-md text-on-header shrink"
+                  >
+                    {name}
+                  </Text>
+                ) : null}
+                <Text className="font-label text-label-md text-on-header shrink-0">
+                  {name ? " · " : ""}
+                  {fr.play.master}
+                </Text>
+              </View>
               <Text
                 ref={titleRef}
                 tabIndex={-1}
