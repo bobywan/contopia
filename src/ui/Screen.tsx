@@ -1,6 +1,8 @@
+import { type Href, useRouter } from "expo-router";
 import { createContext, type PropsWithChildren, type ReactNode, useContext } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { type Edge, SafeAreaView } from "react-native-safe-area-context";
+import { IconButton } from "./IconButton";
 import { StickyActionBar } from "./StickyActionBar";
 
 type ScreenProps = {
@@ -9,6 +11,8 @@ type ScreenProps = {
   action?: ReactNode;
   /** Small control at the right of the top bar (e.g. a settings link). */
   headerAction?: ReactNode;
+  /** Back button at the left of the top bar; `href` is the parent page, also on a direct visit. */
+  back?: { href: Href; label: string } | undefined;
 };
 
 const ALL_EDGES: Edge[] = ["top", "left", "right", "bottom"];
@@ -18,13 +22,28 @@ const BUILDER_EDGES: Edge[] = ["left", "right", "bottom"];
 export const BuilderChromeContext = createContext(false);
 
 /** Neutral top bar (never universe-themed) above a centered, scrollable content column. */
-export function Screen({ title, action, headerAction, children }: PropsWithChildren<ScreenProps>) {
+export function Screen({
+  title,
+  action,
+  headerAction,
+  back,
+  children,
+}: PropsWithChildren<ScreenProps>) {
   const inBuilder = useContext(BuilderChromeContext);
+  const router = useRouter();
   return (
     <SafeAreaView edges={inBuilder ? BUILDER_EDGES : ALL_EDGES} className="bg-surface flex-1">
       {inBuilder ? null : (
         <View className="border-outline bg-surface-container border-b-2 px-6 py-4">
           <View className="mx-auto w-full max-w-3xl flex-row items-center justify-between gap-3">
+            {back ? (
+              <IconButton
+                icon="arrow-left"
+                label={back.label}
+                // Pops to the parent page if it is below, otherwise replaces this one with it.
+                onPress={() => router.dismissTo(back.href)}
+              />
+            ) : null}
             <Text
               accessibilityRole="header"
               className="font-display text-display-lg-mobile md:text-display-lg text-on-surface flex-1"

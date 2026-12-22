@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Easing, Pressable, Text, View } from "react-native";
+import { useRef } from "react";
+import { Animated, Easing, Pressable, Text, View } from "react-native";
 import { usePalette } from "./theme";
+import { useReduceMotion } from "./useReduceMotion";
 
 type HoldButtonProps = {
   label: string;
@@ -15,14 +16,7 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
   const palette = usePalette();
   const progress = useRef(new Animated.Value(0)).current;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const sync = (enabled: boolean) => setReduceMotion(enabled);
-    void AccessibilityInfo.isReduceMotionEnabled().then(sync);
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", sync);
-    return () => sub.remove();
-  }, []);
+  const reduceMotion = useReduceMotion();
 
   const start = () => {
     if (reduceMotion) {

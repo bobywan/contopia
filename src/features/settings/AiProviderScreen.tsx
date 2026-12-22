@@ -60,6 +60,8 @@ export function AiProviderScreen() {
   return (
     <Screen
       title={fr.settings.aiProvider}
+      // From the story step, the only way back is the story.
+      back={huntId ? undefined : { href: "/settings", label: fr.settings.backSettings }}
       headerAction={
         huntId ? (
           <Button label={fr.ai.backToStory} variant="secondary" onPress={backToStory} />

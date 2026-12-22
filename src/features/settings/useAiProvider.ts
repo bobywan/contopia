@@ -1,3 +1,4 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   forgetCredential,
@@ -26,16 +27,20 @@ export function useAiProvider() {
   const [status, setStatus] = useState<AiProviderStatus>({ kind: "idle" });
   const controllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    loadActiveProvider()
-      .then((provider) => !cancelled && setActive(provider?.providerId ?? null))
-      .catch(() => !cancelled && setActive(null));
-    return () => {
-      cancelled = true;
-      controllerRef.current?.abort();
-    };
-  }, []);
+  useEffect(() => () => controllerRef.current?.abort(), []);
+
+  // Read again on focus: the settings page stays mounted while the key changes above it.
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      loadActiveProvider()
+        .then((provider) => !cancelled && setActive(provider?.providerId ?? null))
+        .catch(() => !cancelled && setActive(null));
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
 
   const save = useCallback(async ({ providerId, apiKey, baseUrl, remember }: SaveRequest) => {
     controllerRef.current?.abort();
