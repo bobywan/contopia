@@ -37,22 +37,25 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
       className={`border-outline border-b-2 ${themed ? "bg-header-bg" : "bg-surface-container"}`}
     >
       <View className="px-6 pt-4 lg:pb-4">
-        <View className="mx-auto w-full max-w-3xl gap-1">
+        <View className="mx-auto w-full max-w-3xl gap-1 lg:max-w-none">
           <View className="flex-row items-center justify-between gap-2">
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={
-                step > 0 ? fr.builder.backTo(names[step - 1] ?? "") : fr.builder.backHome
-              }
-              onPress={() => (step > 0 ? go(step - 1) : router.navigate("/"))}
-              className={`h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80 ${themed ? "border-on-header/60" : "border-outline"}`}
-            >
-              <Pictogram
-                name="arrow-left"
-                size={24}
-                color={themed ? palette.onHeader : palette.onSurface}
-              />
-            </Pressable>
+            {/* Desktop: 256 px step column + the 48 px slot on the right, so the title centers over the content. */}
+            <View className="lg:w-[304px]">
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={
+                  step > 0 ? fr.builder.backTo(names[step - 1] ?? "") : fr.builder.backHome
+                }
+                onPress={() => (step > 0 ? go(step - 1) : router.navigate("/"))}
+                className={`h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80 ${themed ? "border-on-header/60" : "border-outline"}`}
+              >
+                <Pictogram
+                  name="arrow-left"
+                  size={24}
+                  color={themed ? palette.onHeader : palette.onSurface}
+                />
+              </Pressable>
+            </View>
             <View className="flex-1 items-center">
               <Text className={`font-label text-label-md text-center ${subtle}`}>
                 {[fr.builder.stepOf(step + 1, total), universe].filter(Boolean).join(" · ")}
