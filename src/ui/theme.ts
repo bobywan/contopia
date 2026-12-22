@@ -5,7 +5,7 @@ import { defaultUniverse, universeColors } from "./universeThemes";
 /** Light and dark values come from `docs/design/design-system.md`. Tailwind reads them via `tailwind.config.js`. */
 /** Tokens a universe overrides are read from `defaultUniverse`, their single owner. */
 const base = defaultUniverse.light;
-const light = {
+export const light = {
   primary: base.primary,
   "on-primary": base["on-primary"],
   "primary-container": "#C2EFF5",
@@ -32,7 +32,7 @@ const light = {
 };
 
 const baseDark = defaultUniverse.dark;
-const dark: typeof light = {
+export const dark: typeof light = {
   primary: baseDark.primary,
   "on-primary": baseDark["on-primary"],
   "primary-container": "#004E5C",
@@ -100,6 +100,7 @@ export function usePalette() {
     accent: t.accent,
     onWarningContainer: t["on-warning-container"],
     success: t.success,
+    warning: t.warning,
     onSuccess: t["on-success"],
     onWarning: t["on-warning"],
     onPrimaryContainer: t["on-primary-container"],

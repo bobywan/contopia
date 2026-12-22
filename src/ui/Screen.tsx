@@ -55,9 +55,11 @@ export function Screen({
         </View>
       )}
       <ScrollView contentContainerClassName="gap-4 p-6">
-        <View className="mx-auto w-full max-w-3xl gap-4">{children}</View>
+        <View className={`mx-auto w-full max-w-3xl gap-4 ${inBuilder ? "lg:max-w-[720px]" : ""}`}>
+          {children}
+        </View>
       </ScrollView>
-      {action ? <StickyActionBar>{action}</StickyActionBar> : null}
+      {action ? <StickyActionBar inBuilder={inBuilder}>{action}</StickyActionBar> : null}
     </SafeAreaView>
   );
 }

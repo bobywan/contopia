@@ -6,7 +6,7 @@ export function IssueList({ messages }: { messages: readonly string[] }) {
   const palette = usePalette();
   if (messages.length === 0) return null;
   return (
-    <View accessibilityLiveRegion="polite" className="gap-1">
+    <View accessibilityLiveRegion="polite" className="gap-1 lg:w-full">
       {[...new Set(messages)].map((message) => (
         <View key={message} className="flex-row items-start gap-2">
           <Pictogram name="alert-circle-outline" size={20} color={palette.error} />

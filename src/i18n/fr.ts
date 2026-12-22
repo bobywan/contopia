@@ -46,16 +46,14 @@ export const fr = {
   builder: {
     stepOf: (position: number, total: number) => `Étape ${position} sur ${total}`,
     progress: "Progression de la création",
+    stepStates: { done: "terminée", current: "en cours", revisit: "à compléter", todo: "à venir" },
     // Read aloud by screen readers on each segment of the progress bar.
     stepLabel: (
       position: number,
       total: number,
       name: string,
       state: "done" | "current" | "revisit" | "todo",
-    ) =>
-      `Étape ${position} sur ${total}, ${name}, ${
-        { done: "terminée", current: "en cours", revisit: "à compléter", todo: "à venir" }[state]
-      }`,
+    ): string => `Étape ${position} sur ${total}, ${name}, ${fr.builder.stepStates[state]}`,
     backHome: "Retour à l’accueil",
     configureKey: "Configurer la clé IA",
     backTo: (name: string) => `Retour à l’étape ${name}`,
