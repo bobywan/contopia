@@ -258,7 +258,6 @@ export const fr = {
   settings: {
     title: "Réglages",
     aiProvider: "Fournisseur d’IA",
-    privacy: "Vie privée",
     backHome: "Retour à l’accueil",
     backSettings: "Retour aux réglages",
     appearance: "Apparence",
