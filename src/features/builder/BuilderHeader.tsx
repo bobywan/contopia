@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BUILDER_STEPS, completedStepCount, stepStates } from "@/domain/builderSteps";
+import { BUILDER_STEPS } from "@/domain/builderSteps";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
@@ -9,6 +9,7 @@ import { IconButton } from "@/ui/IconButton";
 import { Pictogram } from "@/ui/Pictogram";
 import { Stepper } from "@/ui/Stepper";
 import { usePalette } from "@/ui/theme";
+import { useBuilderSteps } from "./BuilderSteps";
 
 type Props = {
   hunt: Hunt;
@@ -18,18 +19,11 @@ type Props = {
   themed: boolean;
 };
 
-/** "Étape n sur 5 · Univers" header with the five-step progress bar; finished steps lead back to their screen. */
+/** "Étape n sur 5 · Univers" header with the five-step progress bar; finished steps lead back to their screen. The bar gives way to `BuilderSteps` from `lg:`. */
 export function BuilderHeader({ hunt, step, themed }: Props) {
   const router = useRouter();
   const palette = usePalette();
-  const go = (index: number) =>
-    router.navigate({
-      pathname: `/hunt/[huntId]/${BUILDER_STEPS[index] ?? "setup"}`,
-      params: { huntId: hunt.id },
-    });
-  const names = [fr.hunt.setup, fr.hunt.map, fr.hunt.story, fr.hunt.print, fr.hunt.play];
-  const total = BUILDER_STEPS.length;
-  const states = stepStates(step, completedStepCount(hunt));
+  const { go, names, total, items } = useBuilderSteps(hunt, step);
   const theme = hunt.setup.theme;
   const universe =
     themed && theme?.kind === "catalog"
@@ -42,7 +36,7 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
       edges={["top", "left", "right"]}
       className={`border-outline border-b-2 ${themed ? "bg-header-bg" : "bg-surface-container"}`}
     >
-      <View className="px-6 pt-4">
+      <View className="px-6 pt-4 lg:pb-4">
         <View className="mx-auto w-full max-w-3xl gap-1">
           <View className="flex-row items-center justify-between gap-2">
             <Pressable
@@ -85,15 +79,9 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
               <View className="w-12" />
             )}
           </View>
-          <Stepper
-            label={fr.builder.progress}
-            onHeader={themed}
-            items={states.map((state, i) => ({
-              label: fr.builder.stepLabel(i + 1, total, names[i] ?? "", state),
-              state,
-              onPress: state === "done" || state === "revisit" ? () => go(i) : undefined,
-            }))}
-          />
+          <View className="lg:hidden">
+            <Stepper label={fr.builder.progress} onHeader={themed} items={items} />
+          </View>
         </View>
       </View>
     </SafeAreaView>

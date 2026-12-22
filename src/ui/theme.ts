@@ -100,6 +100,7 @@ export function usePalette() {
     accent: t.accent,
     onWarningContainer: t["on-warning-container"],
     success: t.success,
+    warning: t.warning,
     onSuccess: t["on-success"],
     onWarning: t["on-warning"],
     onPrimaryContainer: t["on-primary-container"],

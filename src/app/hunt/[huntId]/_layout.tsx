@@ -1,8 +1,9 @@
 import { Stack, useLocalSearchParams, useSegments } from "expo-router";
 import { useEffect } from "react";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
 import { stepIndexOf } from "@/domain/builderSteps";
 import { BuilderHeader } from "@/features/builder/BuilderHeader";
+import { BuilderSteps } from "@/features/builder/BuilderSteps";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { LinkButton } from "@/ui/LinkButton";
@@ -37,7 +38,15 @@ export default function HuntLayout() {
           {hunt && segment !== "play" ? (
             <BuilderHeader hunt={hunt} step={Math.max(step, 0)} themed={themed} />
           ) : null}
-          <Stack screenOptions={{ headerShown: false }} />
+          {/* Same tree at every width and on "play": moving the Stack would remount the screen and lose typed text. */}
+          <View className="lg:bg-surface flex-1 lg:flex-row">
+            {hunt && segment !== "play" ? (
+              <BuilderSteps hunt={hunt} step={Math.max(step, 0)} />
+            ) : null}
+            <View className="flex-1">
+              <Stack screenOptions={{ headerShown: false }} />
+            </View>
+          </View>
         </UniverseTheme>
       </BuilderChromeContext.Provider>
     );
