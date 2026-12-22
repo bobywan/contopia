@@ -5,6 +5,7 @@ import { Pressable, Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { heroAddress, substituteHero } from "@/domain/heroToken";
 import { spotLabel } from "@/domain/hunt";
+import { isResumable } from "@/domain/playRules";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { usePlaySession } from "@/state/playSessionStore";
@@ -75,7 +76,7 @@ export function PlayScreen() {
 
   if (loadedHuntId !== hunt.id) {
     return (
-      <PlayFrame hunt={hunt} title={display(story.title.text)}>
+      <PlayFrame hunt={hunt} title={display(story.title.text)} action={quit}>
         <Text accessibilityLiveRegion="polite" className="font-body text-body-lg text-on-surface">
           {fr.play.loading}
         </Text>
@@ -84,7 +85,7 @@ export function PlayScreen() {
   }
 
   if (!playing || !session) {
-    const canResume = session !== null && session.finishedAt === null;
+    const canResume = session !== null && isResumable(session, total);
     return (
       <PlayFrame
         hunt={hunt}
@@ -170,7 +171,7 @@ export function PlayScreen() {
         </Text>
       </View>
 
-      <View accessibilityLiveRegion="polite" className="gap-2">
+      <View className="gap-2">
         {level < 3 ? (
           <Button
             label={fr.play.revealHint(level + 1)}
@@ -178,16 +179,18 @@ export function PlayScreen() {
             onPress={() => revealHint(step.id)}
           />
         ) : null}
-        {step.hints.slice(0, level).map((hint) => (
-          <View
-            key={hint.level}
-            className="rounded-card border-outline bg-warning-container border-2 p-4"
-          >
-            <Text className="font-body text-body-md text-on-warning-container">
-              {fr.play.hint(hint.level, display(hint.text))}
-            </Text>
-          </View>
-        ))}
+        <View accessibilityLiveRegion="polite" className="gap-2">
+          {step.hints.slice(0, level).map((hint) => (
+            <View
+              key={hint.level}
+              className="rounded-card border-outline bg-warning-container border-2 p-4"
+            >
+              <Text className="font-body text-body-md text-on-warning-container">
+                {fr.play.hint(hint.level, display(hint.text))}
+              </Text>
+            </View>
+          ))}
+        </View>
       </View>
 
       <View className={`${card} p-4`}>

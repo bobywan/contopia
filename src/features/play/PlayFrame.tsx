@@ -43,6 +43,7 @@ export function PlayFrame({
               </Text>
               <Text
                 accessibilityRole="header"
+                accessibilityLiveRegion="polite"
                 className="font-display text-headline-md text-on-header"
               >
                 {title}
