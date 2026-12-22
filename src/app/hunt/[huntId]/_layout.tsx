@@ -16,7 +16,8 @@ export default function HuntLayout() {
   const loadError = useHuntDraft((s) => s.loadError);
   const hunt = useHuntDraft((s) => s.hunt);
   const openId = hunt?.id;
-  const step = stepIndexOf(useSegments().at(-1));
+  const segment = useSegments().at(-1);
+  const step = stepIndexOf(segment);
 
   useEffect(() => {
     void openHunt(huntId);
@@ -32,7 +33,10 @@ export default function HuntLayout() {
           className="flex-1"
           universe={themed && theme?.kind === "catalog" ? theme.optionId : undefined}
         >
-          {hunt ? <BuilderHeader hunt={hunt} step={Math.max(step, 0)} themed={themed} /> : null}
+          {/* Play mode has its own header: a back arrow here would skip the hold-to-quit gate. */}
+          {hunt && segment !== "play" ? (
+            <BuilderHeader hunt={hunt} step={Math.max(step, 0)} themed={themed} />
+          ) : null}
           <Stack screenOptions={{ headerShown: false }} />
         </UniverseTheme>
       </BuilderChromeContext.Provider>
