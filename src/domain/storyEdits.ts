@@ -222,15 +222,18 @@ export function validateAll(hunt: Hunt, now: IsoDateTime): Hunt {
   return { ...hunt, story: next, updatedAt: now };
 }
 
+/** The replaced text goes last, so repeated calls go through every version instead of swapping two. */
 export function restorePrevious(hunt: Hunt, ref: BlockRef, now: IsoDateTime): Hunt {
-  const restored = <T, B extends ContentMeta<T>>(block: B) => {
+  const restored = <T, B extends ContentMeta<T>>(block: B, current: T, texts: string[]) => {
     const [previous, ...rest] = block.previousVersions;
     if (!previous) return null;
+    const replaced = { value: current, origin: block.origin, createdAt: block.updatedAt };
+    const written = texts.some((text) => text.trim() !== "");
     return {
       value: previous.value,
       block: {
         ...block,
-        previousVersions: rest,
+        previousVersions: written ? [...rest, replaced] : rest,
         origin: previous.origin,
         status: previous.origin === "parent" ? ("edited" as const) : ("generated" as const),
         staleReason: null,
@@ -241,11 +244,12 @@ export function restorePrevious(hunt: Hunt, ref: BlockRef, now: IsoDateTime): Hu
   };
   return updateBlock(hunt, ref, now, {
     text: (block) => {
-      const r = restored<string, TextBlock>(block);
+      const r = restored<string, TextBlock>(block, block.text, [block.text]);
       return r ? { ...r.block, text: r.value } : block;
     },
     step: (step) => {
-      const r = restored<StepContent, Step>(step);
+      const texts = [step.riddle, step.answer, ...writtenHints(step)];
+      const r = restored<StepContent, Step>(step, stepContent(step), texts);
       return r ? { ...r.block, ...r.value } : step;
     },
   });
