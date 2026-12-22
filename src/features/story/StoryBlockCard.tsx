@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type RefObject, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import type { BlockRef, BlockUpdate } from "@/domain/storyEdits";
 import { isBlockEmpty } from "@/domain/storyEdits";
@@ -6,6 +6,7 @@ import type { Step, TextBlock } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { Button } from "@/ui/Button";
+import { focusAfterRender } from "@/ui/focus";
 import { IconButton } from "@/ui/IconButton";
 import { InlineForm } from "@/ui/InlineForm";
 import { Pictogram } from "@/ui/Pictogram";
@@ -25,6 +26,8 @@ type StoryBlockCardProps = {
   onRefine: (instruction: string) => void;
   onMoveUp?: (() => void) | undefined;
   onMoveDown?: (() => void) | undefined;
+  /** Lets the screen send the focus to this card's title. */
+  titleRef?: RefObject<Text | null> | undefined;
 };
 
 const NEUTRAL = {
@@ -109,6 +112,7 @@ export function StoryBlockCard({
   onRefine,
   onMoveUp,
   onMoveDown,
+  titleRef: givenTitleRef,
 }: StoryBlockCardProps) {
   const palette = usePalette();
   const validateBlock = useHuntDraft((s) => s.validateBlock);
@@ -116,6 +120,9 @@ export function StoryBlockCard({
   const restorePrevious = useHuntDraft((s) => s.restorePrevious);
   const [mode, setMode] = useState<"view" | "edit" | "refine">("view");
   const [draft, setDraft] = useState<string[]>([]);
+  const ownTitleRef = useRef<Text>(null);
+  const titleRef = givenTitleRef ?? ownTitleRef;
+  const firstFieldRef = useRef<TextInput>(null);
   const empty = isBlockEmpty(block);
   const labels = fieldLabels(block);
   const values = fieldsOf(block);
@@ -125,17 +132,28 @@ export function StoryBlockCard({
   const startEdit = () => {
     setDraft(values.map(editable));
     setMode("edit");
+    focusAfterRender(firstFieldRef);
+  };
+  const close = () => {
+    setMode("view");
+    focusAfterRender(titleRef);
   };
   const save = () => {
     editBlock(toUpdate(blockRef, block, draft));
-    setMode("view");
+    close();
   };
 
   return (
     <View
       className={`rounded-card bg-surface-container gap-3 border-2 border-b-4 p-4 ${look.border}`}
     >
-      <Text accessibilityRole="header" className="font-title text-title-lg text-on-surface">
+      <Text
+        ref={titleRef}
+        tabIndex={-1}
+        accessibilityRole="header"
+        aria-level={2}
+        className="font-title text-title-lg text-on-surface"
+      >
         {title}
       </Text>
       <View className="flex-row items-center gap-2">
@@ -182,6 +200,7 @@ export function StoryBlockCard({
                 </Text>
               ) : null}
               <TextInput
+                ref={i === 0 ? firstFieldRef : undefined}
                 accessibilityLabel={labels[i] || title}
                 multiline
                 value={value}
@@ -192,7 +211,7 @@ export function StoryBlockCard({
           ))}
           <View className="flex-row flex-wrap gap-2">
             <Button label={fr.story.save} onPress={save} disabled={draft[0]?.trim() === ""} />
-            <Button label={fr.story.cancel} variant="secondary" onPress={() => setMode("view")} />
+            <Button label={fr.story.cancel} variant="secondary" onPress={close} />
           </View>
         </View>
       ) : empty ? (
@@ -224,11 +243,12 @@ export function StoryBlockCard({
 
       {mode === "refine" ? (
         <InlineForm
+          autoFocus
           placeholder={fr.story.refinePlaceholder}
           submitLabel={fr.story.refine}
           onSubmit={(instruction) => {
             onRefine(instruction);
-            setMode("view");
+            close();
           }}
         />
       ) : null}
@@ -236,11 +256,28 @@ export function StoryBlockCard({
       {mode === "view" && !working ? (
         <View className="flex-row flex-wrap gap-2">
           {canValidate ? (
-            <Button label={fr.story.validate} onPress={() => validateBlock(blockRef)} />
+            <Button
+              label={fr.story.validate}
+              icon="check"
+              onPress={() => {
+                validateBlock(blockRef);
+                focusAfterRender(titleRef);
+              }}
+            />
           ) : null}
-          <Button label={fr.story.edit} variant="secondary" onPress={startEdit} />
+          <Button
+            label={fr.story.edit}
+            icon="pencil-outline"
+            variant="secondary"
+            onPress={startEdit}
+          />
           {canUseAi ? (
-            <Button label={fr.story.regenerate} variant="secondary" onPress={onRegenerate} />
+            <Button
+              label={fr.story.regenerate}
+              icon="refresh"
+              variant="secondary"
+              onPress={onRegenerate}
+            />
           ) : null}
           {canUseAi && !empty ? (
             <Button label={fr.story.refine} variant="secondary" onPress={() => setMode("refine")} />
@@ -249,7 +286,10 @@ export function StoryBlockCard({
             <Button
               label={fr.story.restore}
               variant="secondary"
-              onPress={() => restorePrevious(blockRef)}
+              onPress={() => {
+                restorePrevious(blockRef);
+                focusAfterRender(titleRef);
+              }}
             />
           ) : null}
         </View>

@@ -33,7 +33,7 @@ export function PrintScreen() {
 
   if (hunt.status !== "ready" || !hunt.story) {
     return (
-      <Screen title={fr.print.title}>
+      <Screen immersive title={fr.print.title}>
         <Text className="font-body text-body-md text-on-surface">{fr.print.notReady}</Text>
         <LinkButton
           href={{ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } }}
@@ -56,6 +56,7 @@ export function PrintScreen() {
 
   return (
     <Screen
+      immersive
       title={fr.print.title}
       action={
         <>
@@ -68,9 +69,11 @@ export function PrintScreen() {
           <LinkButton
             href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
             label={fr.print.startGame}
+            icon="play"
           />
           <Button
             label={fr.print.print}
+            icon="printer"
             variant="secondary"
             onPress={() => run(printHtml)}
             disabled={nothing}
@@ -101,6 +104,7 @@ export function PrintScreen() {
         <View className="gap-2">
           <Text
             accessibilityRole="header"
+            aria-level={2}
             className="font-headline text-headline-md text-on-surface"
           >
             {parts.cards ? fr.print.previewTitle : fr.print.previewDiplomaTitle}

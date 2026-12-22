@@ -1,8 +1,14 @@
 import { type Href, Link } from "expo-router";
-import { Pressable, Text } from "react-native";
-import { type ButtonVariant, buttonBase, buttonLabel, buttonStyles } from "./Button";
+import { Pressable } from "react-native";
+import {
+  ButtonContent,
+  type ButtonIcon,
+  type ButtonVariant,
+  buttonBase,
+  buttonStyles,
+} from "./Button";
 
-type LinkButtonProps = {
+type LinkButtonProps = ButtonIcon & {
   href: Href;
   label: string;
   variant?: ButtonVariant;
@@ -10,7 +16,14 @@ type LinkButtonProps = {
   a11yLabel?: string;
 };
 
-export function LinkButton({ href, label, variant = "primary", a11yLabel }: LinkButtonProps) {
+export function LinkButton({
+  href,
+  label,
+  variant = "primary",
+  a11yLabel,
+  icon,
+  iconAfter,
+}: LinkButtonProps) {
   const style = buttonStyles[variant];
   return (
     <Link href={href} asChild>
@@ -19,7 +32,7 @@ export function LinkButton({ href, label, variant = "primary", a11yLabel }: Link
         accessibilityLabel={a11yLabel ?? label}
         className={`${buttonBase} ${style.box}`}
       >
-        <Text className={`${buttonLabel} ${style.text}`}>{label}</Text>
+        <ButtonContent label={label} variant={variant} icon={icon} iconAfter={iconAfter} />
       </Pressable>
     </Link>
   );

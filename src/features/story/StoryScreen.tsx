@@ -1,4 +1,5 @@
 import { NetworkStateType, useNetworkState } from "expo-network";
+import { useRef } from "react";
 import { Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { generateGate } from "@/domain/generateGate";
@@ -11,6 +12,7 @@ import { fr } from "@/i18n/fr";
 import { describeIssue } from "@/i18n/issues";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { Button } from "@/ui/Button";
+import { focusAfterRender } from "@/ui/focus";
 import { IssueList } from "@/ui/IssueList";
 import { LinkButton } from "@/ui/LinkButton";
 import { Pictogram } from "@/ui/Pictogram";
@@ -29,8 +31,11 @@ export function StoryScreen() {
   const hunt = useHuntDraft((s) => s.hunt);
   const moveStep = useHuntDraft((s) => s.moveStep);
   const validateAll = useHuntDraft((s) => s.validateAll);
+  const startStory = useHuntDraft((s) => s.startStory);
   const network = useNetworkState();
   const palette = usePalette();
+  const firstCardRef = useRef<Text>(null);
+  const outcomeRef = useRef<View>(null);
   const { provider, busy, error, generateStory, regenerate, refine, stop } = useStoryGeneration();
   if (!hunt) return null;
 
@@ -56,11 +61,11 @@ export function StoryScreen() {
   const missing = story ? emptyBlocks(hunt).length : 0;
   const total = 3 + hunt.route.length;
   const lastMovable = hunt.route.length - 2;
-  const hasToReview = story
-    ? [story.title, story.pitch, story.conclusion, ...story.steps].some(
-        (b) => !isBlockEmpty(b) && (b.status === "generated" || b.status === "edited"),
-      )
-    : false;
+  const blocks = story ? [story.title, story.pitch, story.conclusion, ...story.steps] : [];
+  const hasToReview = blocks.some(
+    (b) => !isBlockEmpty(b) && (b.status === "generated" || b.status === "edited"),
+  );
+  const remaining = blocks.filter((b) => b.status !== "validated").length;
 
   const card = (
     ref: BlockRef,
@@ -97,7 +102,14 @@ export function StoryScreen() {
               label={fr.hunt.print}
             />
           ) : (
-            <Button label={fr.story.validateAll} onPress={validateAll} disabled={!hasToReview} />
+            <Button
+              label={fr.story.validateAll}
+              disabled={!hasToReview}
+              onPress={() => {
+                validateAll();
+                focusAfterRender(outcomeRef);
+              }}
+            />
           )
         ) : undefined
       }
@@ -168,21 +180,28 @@ export function StoryScreen() {
           />
         )
       ) : null}
-
-      {error?.kind === "llm" ? (
-        <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
-          <Pictogram name="alert-circle-outline" size={20} color={palette.error} />
-          <Text className="font-body text-body-md text-error flex-1">
-            {fr.ai.errors[error.code]}
-          </Text>
-        </View>
-      ) : error ? (
-        <IssueList messages={error.issues.map(describeIssue)} />
+      {!story && built.ok && busy === null ? (
+        <Button
+          label={fr.story.writeMyself}
+          variant="secondary"
+          onPress={() => {
+            startStory(null);
+            focusAfterRender(firstCardRef);
+          }}
+        />
       ) : null}
+
+      <IssueList
+        messages={
+          error?.kind === "llm"
+            ? [fr.ai.errors[error.code]]
+            : (error?.issues.map(describeIssue) ?? [])
+        }
+      />
 
       {story ? (
         <View className="gap-4">
-          {card({ kind: "title" }, fr.story.blocks.title)}
+          {card({ kind: "title" }, fr.story.blocks.title, { titleRef: firstCardRef })}
           {card({ kind: "pitch" }, fr.story.blocks.pitch)}
           {story.steps.map((step, index) => {
             const isTreasure = step.targetSpotId === hunt.houseMap.treasureSpotId;
@@ -199,7 +218,7 @@ export function StoryScreen() {
             {fr.story.validateAllHelp}
           </Text>
           {hunt.status === "ready" ? (
-            <View className="gap-2">
+            <View ref={outcomeRef} tabIndex={-1} className="gap-2">
               <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
                 <Pictogram name="check-circle" size={20} color={palette.success} />
                 <Text className="font-body text-body-md text-success flex-1">{fr.story.ready}</Text>
@@ -208,6 +227,12 @@ export function StoryScreen() {
                 href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
                 label={fr.story.play}
               />
+            </View>
+          ) : remaining > 0 ? (
+            <View ref={outcomeRef} tabIndex={-1} accessible>
+              <Text className="font-title text-title-md text-on-surface">
+                {fr.story.remaining(remaining)}
+              </Text>
             </View>
           ) : null}
         </View>

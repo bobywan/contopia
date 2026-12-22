@@ -1,5 +1,7 @@
+import { SETUP_CATALOG } from "./catalog/setupOptions";
+import { heroAddress, substituteHero } from "./heroToken";
 import type { Hunt, HuntSummary, Id, IsoDateTime } from "./types";
-import { HUNT_SCHEMA_VERSION } from "./types";
+import { HERO_TOKEN, HUNT_SCHEMA_VERSION } from "./types";
 
 export function createHunt(id: Id, now: IsoDateTime): Hunt {
   return {
@@ -30,11 +32,15 @@ export function spotLabel(hunt: Hunt, spotId: Id): string {
   return [zone?.label, spot?.label].filter(Boolean).join(" · ");
 }
 
-/** Empty title means "untitled"; the UI provides the fallback copy. */
+/** Empty title means "untitled", a hero token left means no name is known: the UI provides both copies. */
 export function summarizeHunt(hunt: Hunt): HuntSummary {
   return {
     id: hunt.id,
-    title: hunt.story?.title.text.trim() ?? "",
+    title: substituteHero(
+      hunt.story?.title.text.trim() ?? "",
+      hunt.child.firstName,
+      heroAddress(hunt, SETUP_CATALOG) ?? HERO_TOKEN,
+    ),
     status: hunt.status,
     ageBand: hunt.setup.ageBand,
     themeId: hunt.setup.theme?.kind === "catalog" ? hunt.setup.theme.optionId : null,

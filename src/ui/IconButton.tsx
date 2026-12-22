@@ -6,6 +6,7 @@ type IconButtonProps = {
   icon: string;
   label: string;
   onPress: () => void;
+  /** Passed by toggle buttons only: it is announced as their pressed state. */
   active?: boolean;
   disabled?: boolean;
   activeColor?: string;
@@ -15,7 +16,7 @@ export function IconButton({
   icon,
   label,
   onPress,
-  active = false,
+  active,
   disabled = false,
   activeColor,
 }: IconButtonProps) {
@@ -25,7 +26,7 @@ export function IconButton({
       accessibilityRole="button"
       accessibilityLabel={label}
       aria-disabled={disabled}
-      aria-selected={active}
+      aria-pressed={active}
       disabled={disabled}
       onPress={onPress}
       className={`border-outline h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80 disabled:opacity-30 ${

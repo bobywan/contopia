@@ -36,6 +36,8 @@ export function SetupScreen() {
       action={
         <Button
           label={fr.setup.next}
+          icon="arrow-right"
+          iconAfter
           onPress={() =>
             router.push({ pathname: "/hunt/[huntId]/map", params: { huntId: hunt.id } })
           }

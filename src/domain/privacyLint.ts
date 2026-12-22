@@ -1,3 +1,4 @@
+import { fold } from "./heroToken";
 import type { Issue, IssueCode } from "./types";
 
 // ponytail: French-oriented regex heuristics; they warn the parent, they are not a PII classifier.
@@ -10,10 +11,6 @@ const PATTERNS: readonly [IssueCode, RegExp][] = [
   ],
   ["privacy.postalCode", /\b\d{5}\b/],
 ];
-
-function fold(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
 
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

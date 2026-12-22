@@ -8,6 +8,7 @@ import {
   syncStepsWithRoute,
   validateAll,
   validateBlock,
+  writtenHints,
 } from "./storyEdits";
 import type { Hunt, Story } from "./types";
 
@@ -40,6 +41,35 @@ describe("startStory", () => {
     const started = startStory(hunt, GENERATION, LATER);
     expect(story(started).title).toBe(story(hunt).title);
     expect(story(started).generation).toEqual(GENERATION);
+  });
+});
+
+describe("story written by hand", () => {
+  it("starts without a generation and keeps parent texts when the model fills the rest", () => {
+    let hunt = startStory(buildHunt(3), null, NOW);
+    expect(story(hunt).generation).toBeNull();
+    hunt = editBlock(hunt, { kind: "title", text: "Mon titre" }, null, NOW);
+    hunt = startStory(hunt, GENERATION, LATER);
+    hunt = applyGenerated(hunt, { kind: "title", text: "Titre IA" }, LATER);
+    hunt = applyGenerated(hunt, { kind: "pitch", text: "Texte IA" }, LATER);
+    expect(story(hunt).title.text).toBe("Mon titre");
+    expect(story(hunt).pitch.text).toBe("Texte IA");
+    expect(story(validateAll(hunt, LATER)).title.status).toBe("validated");
+  });
+});
+
+describe("writtenHints", () => {
+  it("skips the hints left empty", () => {
+    const [step] = story(startStory(buildHunt(3), null, NOW)).steps;
+    if (!step) throw new Error("step expected");
+    expect(writtenHints(step)).toEqual([]);
+    const [first, second, third] = step.hints;
+    const hints: typeof step.hints = [
+      first,
+      { ...second, text: "Sous le lit" },
+      { ...third, text: " " },
+    ];
+    expect(writtenHints({ ...step, hints })).toEqual(["Sous le lit"]);
   });
 });
 

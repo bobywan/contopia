@@ -1,6 +1,7 @@
 export const fr = {
   app: {
     name: "Contopia",
+    pageTitle: (title: string) => (title === "Contopia" ? title : `${title} · Contopia`),
   },
   home: {
     title: "Mes chasses au trésor",
@@ -25,6 +26,17 @@ export const fr = {
     importFutureVersion: "Cette chasse vient d’une version plus récente de l’application.",
     exportError: "L’export a échoué.",
     imported: "Chasse importée.",
+  },
+  // Keys are the catalog theme ids.
+  universeShort: {
+    pirates: "Pirates",
+    magic: "Magie",
+    space: "Espace",
+    dinosaurs: "Dinosaures",
+    detective: "Détective",
+    fairy: "Forêt",
+    knights: "Chevaliers",
+    jungle: "Jungle",
   },
   ageBand: {
     age4to6: "4-6 ans",
@@ -127,6 +139,11 @@ export const fr = {
     goSetup: "Compléter l’univers",
     goMap: "Compléter la maison",
     generate: "Écrire l’histoire",
+    writeMyself: "Écrire moi-même",
+    remaining: (count: number) =>
+      count === 1
+        ? "Il reste 1 texte à écrire ou à valider."
+        : `Il reste ${count} textes à écrire ou à valider.`,
     generateMissing: "Écrire les textes manquants",
     writing: (received: number, total: number) => `Écriture en cours… ${received} / ${total}`,
     stop: "Arrêter",
@@ -182,7 +199,7 @@ export const fr = {
     restart: "Recommencer",
     step: (position: number, total: number) => `Étape ${position} sur ${total}`,
     hint: (level: number, text: string) => `Indice ${level} : ${text}`,
-    revealHint: (level: number) => `Révéler un indice (${level}/3)`,
+    revealHint: (level: number, total: number) => `Révéler un indice (${level}/${total})`,
     parentBlock: "Cachette & réponse (parent)",
     answer: (answer: string) => `Réponse : ${answer}`,
     hidingSpot: (label: string) => `Cachette : ${label}`,
@@ -350,7 +367,7 @@ export const fr = {
     rememberHelp: "Sinon, elle est oubliée à la fermeture de l’application.",
     dataTitle: "Ce qui est envoyé à l’IA",
     dataSent:
-      "Seulement l’univers, les personnages, la quête, le ton, la tranche d’âge et les noms des pièces et cachettes du parcours. Jamais le prénom de l’enfant, tes notes ni le reste de la maison.",
+      "Seulement l’univers, les personnages, la quête, le ton, la tranche d’âge et les noms des pièces et cachettes du parcours. Si tu fais réécrire un passage, ta demande et les textes de l’histoire utiles à cette réécriture partent aussi. Jamais le prénom de l’enfant, tes notes ni le reste de la maison.",
     notices: {
       gemini:
         "Compte Google, 18 ans ou plus. En France et dans l’EEE, Google demande un projet avec facturation activée pour une appli : tes textes ne servent alors pas à entraîner leurs modèles (conservation limitée pour la sécurité). Hors EEE, l’offre gratuite sans facturation peut servir à améliorer les produits Google.",

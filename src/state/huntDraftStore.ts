@@ -58,7 +58,7 @@ type HuntDraftCommands = {
   addRouteStop: (spotId: Id) => void;
   removeRouteStop: (spotId: Id) => void;
   moveStep: (from: number, to: number) => void;
-  startStory: (generation: GenerationMeta) => void;
+  startStory: (generation: GenerationMeta | null) => void;
   /** One call per validated model line. `force` is an explicit regenerate of that block. */
   applyGenerated: (update: BlockUpdate, force?: boolean) => void;
   editBlock: (update: BlockUpdate) => void;

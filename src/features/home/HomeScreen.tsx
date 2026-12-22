@@ -2,6 +2,7 @@ import { Link } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { THEMES } from "@/domain/catalog/setupOptions";
+import { substituteHero } from "@/domain/heroToken";
 import type { HuntSummary } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { Button } from "@/ui/Button";
@@ -34,6 +35,9 @@ function SettingsLink() {
 function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void }) {
   const icon = THEMES.find((t) => t.id === hunt.themeId)?.illustrationId ?? null;
   const ready = hunt.status === "ready";
+  const title = substituteHero(hunt.title, null, fr.story.heroFallback) || fr.home.untitled;
+  // Status colors are the same in every universe.
+  const palette = usePalette();
   return (
     <UniverseTheme
       universe={hunt.themeId ?? undefined}
@@ -41,17 +45,26 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
     >
       <View className="flex-row items-start justify-between gap-3">
         <View className="flex-1 items-start gap-2">
-          <Text
-            className={`${pill} ${ready ? "bg-success text-on-success" : "bg-warning-container text-on-warning-container"}`}
+          <View
+            className={`flex-row items-center gap-1 rounded-full px-3 py-1 ${ready ? "bg-success" : "bg-warning-container"}`}
           >
-            {fr.home.status[hunt.status]}
-          </Text>
+            <Pictogram
+              name={ready ? "check-decagram" : "note-edit-outline"}
+              size={16}
+              color={ready ? palette.onSuccess : palette.onWarningContainer}
+            />
+            <Text
+              className={`font-label text-label-md ${ready ? "text-on-success" : "text-on-warning-container"}`}
+            >
+              {fr.home.status[hunt.status]}
+            </Text>
+          </View>
           <Text
             accessibilityRole="header"
             aria-level={2}
             className="font-headline text-headline-md text-on-surface"
           >
-            {hunt.title || fr.home.untitled}
+            {title}
           </Text>
         </View>
         <UniverseIcon name={icon} />
@@ -80,13 +93,13 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
           <LinkButton
             href={{ pathname: "/hunt/[huntId]/setup", params: { huntId: hunt.id } }}
             label={fr.home.open}
-            a11yLabel={`${fr.home.open} ${hunt.title || fr.home.untitled}`}
+            a11yLabel={`${fr.home.open} ${title}`}
           />
         </View>
         <View className="flex-1">
           <Button
             label={fr.home.export}
-            a11yLabel={`${fr.home.export} ${hunt.title || fr.home.untitled}`}
+            a11yLabel={`${fr.home.export} ${title}`}
             variant="secondary"
             onPress={onExport}
           />
@@ -115,6 +128,7 @@ function EmptyHome({ onCreate, onImport }: { onCreate: () => void; onImport: () 
       <View className="max-w-xs items-center gap-2">
         <Text
           accessibilityRole="header"
+          aria-level={2}
           className="font-display text-display-lg-mobile text-on-surface text-center"
         >
           {fr.home.emptyTitle}
@@ -124,9 +138,14 @@ function EmptyHome({ onCreate, onImport }: { onCreate: () => void; onImport: () 
         </Text>
       </View>
       <View className="w-full gap-2">
-        <Button label={fr.home.createFirst} onPress={onCreate} />
+        <Button label={fr.home.createFirst} icon="plus-circle" onPress={onCreate} />
         <Button label={fr.home.importHunt} variant="secondary" onPress={onImport} />
-        <LinkButton href="/settings/privacy" label={fr.home.privacyLink} variant="secondary" />
+        <LinkButton
+          href="/settings/privacy"
+          label={fr.home.privacyLink}
+          icon="shield-outline"
+          variant="secondary"
+        />
       </View>
     </View>
   );
@@ -143,7 +162,7 @@ export function HomeScreen({ banner }: { banner?: ReactNode }) {
       headerAction={<SettingsLink />}
       action={
         hunts && !empty ? (
-          <Button label={fr.home.newHunt} onPress={() => void createHunt()} />
+          <Button label={fr.home.newHunt} icon="plus-circle" onPress={() => void createHunt()} />
         ) : undefined
       }
     >

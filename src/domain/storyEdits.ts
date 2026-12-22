@@ -57,6 +57,10 @@ export function stepContent(step: Step): StepContent {
   return { kind: step.kind, riddle: step.riddle, hints: step.hints, answer: step.answer };
 }
 
+/** Hints a parent left empty are skipped in play and on the roadmap. */
+export const writtenHints = (step: Step): string[] =>
+  step.hints.map((hint) => hint.text).filter((text) => text.trim() !== "");
+
 /** Steps follow the route: removed stops lose their step, moved ones become stale, new ones are pending. */
 export function syncStepsWithRoute(hunt: Hunt, now: IsoDateTime): Hunt {
   const story = hunt.story;
@@ -72,7 +76,8 @@ export function syncStepsWithRoute(hunt: Hunt, now: IsoDateTime): Hunt {
   return unchanged ? hunt : { ...hunt, story: { ...story, steps }, updatedAt: now };
 }
 
-export function startStory(hunt: Hunt, generation: GenerationMeta, now: IsoDateTime): Hunt {
+/** `generation` is null when the parent writes by hand. */
+export function startStory(hunt: Hunt, generation: GenerationMeta | null, now: IsoDateTime): Hunt {
   if (hunt.story) return { ...hunt, story: { ...hunt.story, generation }, updatedAt: now };
   const story: Story = {
     title: emptyText(now),

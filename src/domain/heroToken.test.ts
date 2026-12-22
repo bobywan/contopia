@@ -26,6 +26,11 @@ describe("retokenizeHero", () => {
     );
   });
 
+  it("accepts another hyphen, space or apostrophe than the one in the name", () => {
+    expect(retokenizeHero("Bravo Anne Lise !", "Anne-Lise")).toBe("Bravo [[HERO]] !");
+    expect(retokenizeHero("Bravo N’Golo !", "N'Golo")).toBe("Bravo [[HERO]] !");
+  });
+
   it("leaves words that merely contain the name and empty names alone", () => {
     expect(retokenizeHero("Le Léandre de Léa", "Léa")).toBe("Le Léandre de [[HERO]]");
     expect(retokenizeHero("Bravo Léa", null)).toBe("Bravo Léa");

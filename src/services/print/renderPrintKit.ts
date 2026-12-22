@@ -1,5 +1,6 @@
 import { heroAddress, substituteHero } from "@/domain/heroToken";
 import { spotLabel } from "@/domain/hunt";
+import { writtenHints } from "@/domain/storyEdits";
 import type { CatalogOption, Hunt, SetupChoice, Step } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 
@@ -126,10 +127,10 @@ export function renderPrintKit(
     const entry = (step: Step, index: number) => {
       const previous = steps[index - 1];
       const where = previous ? fr.print.hideAt(place(previous.targetSpotId)) : fr.print.handToChild;
-      const hints = step.hints
-        .map((h) => `<p>${fr.print.hint(h.level, hero(h.text))}</p>`)
+      const hints = writtenHints(step)
+        .map((text, i) => `<p>${fr.print.hint(i + 1, hero(text))}</p>`)
         .join("");
-      return `<div class="box"><h2>${fr.print.cardNumber(index + 1)}</h2><p class="strong">${where}</p><p>${fr.print.leadsTo(place(step.targetSpotId))}</p><p>${fr.print.answer(hero(step.answer))}</p>${hints}</div>`;
+      return `<div class="box"><h2>${fr.print.cardNumber(index + 1)}</h2><p class="strong">${where}</p><p>${fr.print.leadsTo(place(step.targetSpotId))}</p>${step.answer.trim() ? `<p>${fr.print.answer(hero(step.answer))}</p>` : ""}${hints}</div>`;
     };
     sheets.push(
       `<section class="sheet doc"><h1>${fr.print.roadmapTitle} · ${title}</h1><p class="note">${fr.print.roadmapIntro}</p><div class="box"><h2>${fr.print.readAtStart}</h2><p>${hero(story.pitch.text)}</p></div><div class="box"><h2>${fr.print.readAtEnd}</h2><p>${hero(story.conclusion.text)}</p></div></section>`,
