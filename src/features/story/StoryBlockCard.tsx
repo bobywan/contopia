@@ -211,7 +211,7 @@ export function StoryBlockCard({
           ))}
           <View className="flex-row flex-wrap gap-2">
             <Button label={fr.story.save} onPress={save} disabled={draft[0]?.trim() === ""} />
-            <Button label={fr.story.cancel} variant="secondary" onPress={close} />
+            <Button label={fr.common.cancel} variant="secondary" onPress={close} />
           </View>
         </View>
       ) : empty ? (

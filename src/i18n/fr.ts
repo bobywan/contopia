@@ -72,6 +72,7 @@ export const fr = {
   },
   common: {
     add: "Ajouter",
+    cancel: "Annuler",
     remove: "Supprimer",
     moveUp: "Monter",
     moveDown: "Descendre",
@@ -114,6 +115,12 @@ export const fr = {
     removeFromRoute: "Retirer du parcours",
     removeZone: (label: string) => `Supprimer la pièce ${label}`,
     removeSpot: (label: string) => `Supprimer la cachette ${label}`,
+    confirmAction: (action: string) => `${action} ?`,
+    stepsLost: (places: readonly string[]) =>
+      places.length === 1
+        ? `1 énigme sera perdue, avec ses indices et sa réponse : ${places[0]}.`
+        : `${places.length} énigmes seront perdues, avec leurs indices et leurs réponses : ${places.join(", ")}.`,
+    confirmLoss: "Effacer et continuer",
     route: "Parcours",
     routeHelp:
       "La première carte est remise à l’enfant. Chaque carte suivante est cachée là où la précédente l’envoie.",
@@ -174,7 +181,6 @@ export const fr = {
     validate: "Valider",
     edit: "Modifier",
     save: "Enregistrer",
-    cancel: "Annuler",
     regenerate: "Régénérer",
     refine: "Reformuler",
     refinePlaceholder: "Ex. : plus drôle, plus court, avec un dragon",

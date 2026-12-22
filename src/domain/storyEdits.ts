@@ -76,6 +76,16 @@ export function syncStepsWithRoute(hunt: Hunt, now: IsoDateTime): Hunt {
   return unchanged ? hunt : { ...hunt, story: { ...story, steps }, updatedAt: now };
 }
 
+/** Steps holding text that going from `before` to `after` would delete (see `syncStepsWithRoute`). */
+export function writtenStepsLost(before: Hunt, after: Hunt): Step[] {
+  const kept = new Set(after.route);
+  return (before.story?.steps ?? []).filter(
+    (step) =>
+      !kept.has(step.targetSpotId) &&
+      (!isBlockEmpty(step) || writtenHints(step).length > 0 || step.answer.trim() !== ""),
+  );
+}
+
 /** `generation` is null when the parent writes by hand. */
 export function startStory(hunt: Hunt, generation: GenerationMeta | null, now: IsoDateTime): Hunt {
   if (hunt.story) return { ...hunt, story: { ...hunt.story, generation }, updatedAt: now };

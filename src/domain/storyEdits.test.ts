@@ -1,4 +1,5 @@
 import { buildHunt, buildStepContent, LATER, NOW } from "@/test/factories";
+import { removeHidingSpot, removeRouteStop, removeZone, setTreasure } from "./houseMapRules";
 import {
   applyGenerated,
   editBlock,
@@ -9,6 +10,7 @@ import {
   validateAll,
   validateBlock,
   writtenHints,
+  writtenStepsLost,
 } from "./storyEdits";
 import type { Hunt, Story } from "./types";
 
@@ -209,5 +211,51 @@ describe("syncStepsWithRoute", () => {
   it("returns the same hunt when steps already match", () => {
     const hunt = buildHunt(3, true);
     expect(syncStepsWithRoute(hunt, LATER)).toBe(hunt);
+  });
+});
+
+describe("writtenStepsLost", () => {
+  const lostSpots = (before: Hunt, after: Hunt) =>
+    writtenStepsLost(before, after).map((step) => step.targetSpotId);
+
+  it("lists the written steps whose spot leaves the route", () => {
+    const hunt = buildHunt(4, true);
+    expect(lostSpots(hunt, removeRouteStop(hunt, "spot-2"))).toEqual(["spot-2"]);
+    expect(lostSpots(hunt, removeHidingSpot(hunt, "spot-4"))).toEqual(["spot-4"]);
+    expect(lostSpots(hunt, removeZone(hunt, "living"))).toEqual(hunt.route);
+  });
+
+  it("is empty without a story or when the removed step has no text", () => {
+    const bare = buildHunt(3);
+    expect(lostSpots(bare, removeRouteStop(bare, "spot-1"))).toEqual([]);
+    const pending = startStory(bare, null, NOW);
+    expect(lostSpots(pending, removeRouteStop(pending, "spot-1"))).toEqual([]);
+  });
+
+  it.each(["riddle", "hint", "answer"])("counts a step where only the %s is written", (field) => {
+    const pending = startStory(buildHunt(3), null, NOW);
+    const [step] = story(pending).steps;
+    if (!step) throw new Error("step expected");
+    const [first, second, third] = step.hints;
+    const content = {
+      kind: step.kind,
+      riddle: field === "riddle" ? "Texte" : " ",
+      hints: [
+        first,
+        second,
+        { ...third, text: field === "hint" ? "Texte" : "" },
+      ] as typeof step.hints,
+      answer: field === "answer" ? "Texte" : "",
+    };
+    const hunt = editBlock(pending, { kind: "step", index: 0, content }, null, NOW);
+    expect(lostSpots(hunt, removeRouteStop(hunt, "spot-1"))).toEqual(["spot-1"]);
+  });
+
+  it("loses nothing when the treasure moves to another spot", () => {
+    const hunt = buildHunt(4, true);
+    const moved = setTreasure(hunt, "spot-2");
+    expect(lostSpots(hunt, moved)).toEqual([]);
+    const riddles = (h: Hunt) => new Map(story(h).steps.map((s) => [s.targetSpotId, s.riddle]));
+    expect(riddles(syncStepsWithRoute(moved, LATER))).toEqual(riddles(hunt));
   });
 });

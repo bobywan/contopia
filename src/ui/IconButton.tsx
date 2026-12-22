@@ -1,11 +1,11 @@
-import { Pressable } from "react-native";
+import { type GestureResponderEvent, Pressable } from "react-native";
 import { Pictogram } from "./Pictogram";
 import { usePalette } from "./theme";
 
 type IconButtonProps = {
   icon: string;
   label: string;
-  onPress: () => void;
+  onPress: (event: GestureResponderEvent) => void;
   /** Passed by toggle buttons only: it is announced as their pressed state. */
   active?: boolean;
   disabled?: boolean;
