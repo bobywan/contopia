@@ -47,7 +47,6 @@ export function HouseMapScreen() {
           {TERRAINS.map((t) => (
             <Chip
               key={t}
-              accessibilityRole="button"
               label={fr.map.terrains[t]}
               selected={terrain === t}
               onPress={() => setTerrain(t)}
@@ -63,7 +62,6 @@ export function HouseMapScreen() {
               {presets.map((preset) => (
                 <Chip
                   key={preset.id}
-                  accessibilityRole="button"
                   label={`+ ${preset.label}`}
                   pictogram={preset.pictogramId}
                   onPress={() => addZone(preset.label, preset.location, preset.id)}
@@ -76,7 +74,6 @@ export function HouseMapScreen() {
               {LOCATIONS.map((l) => (
                 <Chip
                   key={l}
-                  accessibilityRole="button"
                   label={fr.map.locations[l]}
                   selected={customLocation === l}
                   onPress={() => setCustomLocation(l)}

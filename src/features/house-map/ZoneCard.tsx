@@ -96,7 +96,6 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
           {suggestions.map((preset) => (
             <Chip
               key={preset.id}
-              accessibilityRole="button"
               label={`+ ${preset.label}`}
               pictogram={preset.pictogramId}
               onPress={() => addHidingSpot(zone.id, preset.label, preset.id, preset.pictogramId)}

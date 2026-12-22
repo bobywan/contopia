@@ -57,7 +57,6 @@ export function ChoiceSection({ category, title, options, value, firstName }: Ch
         <View className="flex-row flex-wrap gap-2">
           {options.map((option) => (
             <Chip
-              accessibilityRole="button"
               key={option.id}
               label={option.label}
               selected={selectedId === option.id}
@@ -65,7 +64,6 @@ export function ChoiceSection({ category, title, options, value, firstName }: Ch
             />
           ))}
           <Chip
-            accessibilityRole="button"
             label={custom ?? fr.common.other}
             selected={custom !== null}
             onPress={() => setEditingCustom(true)}

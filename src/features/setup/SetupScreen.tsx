@@ -82,7 +82,6 @@ export function SetupScreen() {
         <View className="flex-row flex-wrap gap-2">
           {AGE_BANDS.map((band) => (
             <Chip
-              accessibilityRole="button"
               key={band}
               label={fr.ageBand[band]}
               selected={setup.ageBand === band}
@@ -96,7 +95,6 @@ export function SetupScreen() {
         <View className="flex-row flex-wrap gap-2">
           {TONES.map((tone) => (
             <Chip
-              accessibilityRole="button"
               key={tone}
               label={fr.setup.tones[tone]}
               selected={setup.tone === tone}

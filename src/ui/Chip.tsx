@@ -7,24 +7,17 @@ type ChipProps = {
   onPress: () => void;
   selected?: boolean;
   pictogram?: string;
-  accessibilityRole?: "radio" | "checkbox" | "button";
 };
 
-export function Chip({
-  label,
-  onPress,
-  selected = false,
-  pictogram,
-  accessibilityRole = "radio",
-}: ChipProps) {
+/** Toggle button: react-native-web only handles the Space key on the "button" role. */
+export function Chip({ label, onPress, selected = false, pictogram }: ChipProps) {
   const palette = usePalette();
   const color = selected ? palette.onPrimary : palette.onSurface;
   return (
     <Pressable
-      accessibilityRole={accessibilityRole}
+      accessibilityRole="button"
       accessibilityLabel={label}
-      aria-checked={accessibilityRole === "button" ? undefined : selected}
-      aria-pressed={accessibilityRole === "button" ? selected : undefined}
+      aria-pressed={selected}
       onPress={onPress}
       className={`min-h-12 max-w-full flex-row items-center justify-center gap-2 rounded-full border-2 px-4 py-2 active:opacity-80 ${
         selected ? "border-primary bg-primary" : "border-outline bg-surface-container"
