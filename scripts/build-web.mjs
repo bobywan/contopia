@@ -38,7 +38,7 @@ const privacyBody = fr.privacy.sections
   .join("");
 writeFileSync(
   "dist/privacy.html",
-  `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(fr.privacy.title)} – Contopia</title><style>body{font-family:-apple-system,"Segoe UI",sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#1F2933;background:#FFF8EC;line-height:1.5}h1,h2{color:#1F3A5F}a{color:#1F3A5F}</style></head><body><h1>${escapeHtml(fr.privacy.title)}</h1><p>${escapeHtml(fr.privacy.updated)}</p>${privacyBody}<p><a href="/">${escapeHtml(fr.notFound.backHome)}</a></p></body></html>`,
+  `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(fr.privacy.title)} – Contopia</title><style>body{font-family:-apple-system,"Segoe UI",sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#1F2933;background:#FFF8EC;line-height:1.5}h1,h2{color:#1F3A5F}a{color:#1F3A5F}</style></head><body><h1>${escapeHtml(fr.privacy.title)}</h1><p>${escapeHtml(fr.privacy.updated)}</p><p>${escapeHtml(fr.privacy.intro)}</p>${privacyBody}<p><a href="/">${escapeHtml(fr.notFound.backHome)}</a></p></body></html>`,
 );
 console.log("privacy.html written");
 

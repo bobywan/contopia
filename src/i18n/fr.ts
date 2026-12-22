@@ -289,7 +289,7 @@ export const fr = {
       {
         title: "Ce qui part vers une IA",
         icon: "cloud-upload-outline",
-        body: "Seulement si tu lances une écriture : l’univers, le rôle, le compagnon, la quête, le ton, la tranche d’âge, le terrain, et les noms des pièces et cachettes du parcours. Jamais le prénom, tes notes, une adresse, une photo ou une position GPS. Le prénom est remplacé par [[HERO]] avant l’envoi.",
+        body: "Seulement si tu lances une écriture : l’univers, le rôle, le compagnon, la quête, le ton, la tranche d’âge, le terrain, et les noms des pièces et cachettes du parcours. Jamais le prénom, tes notes, une adresse, une photo ou une position GPS. Le prénom est remplacé par [[HERO]] avant l’envoi. Si tu fais réécrire un passage, ta demande et les textes de l’histoire utiles à cette réécriture partent aussi.",
       },
       {
         title: "Ta clé d’IA",
@@ -299,7 +299,7 @@ export const fr = {
       {
         title: "Mesure d’audience",
         icon: "eye-off-outline",
-        body: "Pas de compteur, pas de publicité, pas de script tiers. Les seuls appels réseau, hors installation de l’app, vont au service d’IA que tu as choisi, et seulement quand tu écris une histoire.",
+        body: "Pas de compteur, pas de publicité, pas de script tiers. Les seuls appels réseau, hors installation de l’app, vont au service d’IA que tu as choisi : quand tu enregistres ta clé, pour la vérifier, et quand tu fais écrire une histoire.",
       },
       {
         title: "Application installée (PWA)",
@@ -309,7 +309,7 @@ export const fr = {
       {
         title: "Tes droits",
         icon: "scale-balance",
-        body: "Tu peux exporter une chasse (fichier JSON, sans clé), la supprimer, ou effacer les données du site dans les réglages du navigateur. Sur un téléphone, désinstaller l’app efface les chasses et la clé de cet appareil.",
+        body: "Tu peux exporter une chasse (fichier JSON, sans clé). Pour supprimer tes chasses, efface les données du site dans les réglages du navigateur. Sur un téléphone, désinstaller l’app efface les chasses et la clé de cet appareil.",
       },
     ],
   },
