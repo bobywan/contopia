@@ -15,7 +15,7 @@ export function UpdateBanner() {
         <Pressable
           accessibilityRole="button"
           onPress={applyUpdate}
-          className="rounded-card bg-surface min-h-11 justify-center px-4 active:opacity-80"
+          className="rounded-card bg-surface min-h-12 justify-center px-4 active:opacity-80"
         >
           <Text className="font-label text-label-lg text-primary">{fr.pwa.update}</Text>
         </Pressable>

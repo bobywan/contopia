@@ -112,7 +112,7 @@ export function PrintScreen() {
           ) : null}
           <View className="rounded-card border-outline bg-surface-container gap-3 border-2 border-b-4 p-4">
             <View className="flex-row items-center gap-3">
-              <Text className="font-title text-title-md text-on-surface flex-1">
+              <Text className="font-title text-title-md text-on-surface min-w-0 flex-1">
                 {preview.title}
               </Text>
               <UniverseMotif className="h-12 w-12" />
