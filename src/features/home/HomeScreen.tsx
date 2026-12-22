@@ -9,6 +9,7 @@ import { LinkButton } from "@/ui/LinkButton";
 import { Pictogram } from "@/ui/Pictogram";
 import { Screen } from "@/ui/Screen";
 import { usePalette } from "@/ui/theme";
+import { UniverseMotif } from "@/ui/UniverseMotif";
 import { UniverseTheme } from "@/ui/UniverseTheme";
 import { useHuntLibrary } from "./useHuntLibrary";
 
@@ -55,19 +56,25 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
         </View>
         <UniverseIcon name={icon} />
       </View>
-      <View className="flex-row flex-wrap gap-2">
-        {hunt.ageBand ? (
-          <Text className={`${pill} bg-surface-container text-on-surface`}>
-            {fr.ageBand[hunt.ageBand]}
+      {/* The motif has its own column beside the short lines, so nothing is ever drawn over it. */}
+      <View className="flex-row items-end gap-3">
+        <View className="flex-1 gap-4">
+          <View className="flex-row flex-wrap gap-2">
+            {hunt.ageBand ? (
+              <Text className={`${pill} bg-surface-container text-on-surface`}>
+                {fr.ageBand[hunt.ageBand]}
+              </Text>
+            ) : null}
+            <Text className={`${pill} bg-surface-container text-on-surface`}>
+              {fr.home.stepCount(hunt.stepCount)}
+            </Text>
+          </View>
+          <Text className="text-body-md text-on-surface">
+            {fr.home.updatedOn(new Date(hunt.updatedAt).toLocaleDateString("fr-FR"))}
           </Text>
-        ) : null}
-        <Text className={`${pill} bg-surface-container text-on-surface`}>
-          {fr.home.stepCount(hunt.stepCount)}
-        </Text>
+        </View>
+        <UniverseMotif className="h-16 w-16" />
       </View>
-      <Text className="text-body-md text-on-surface">
-        {fr.home.updatedOn(new Date(hunt.updatedAt).toLocaleDateString("fr-FR"))}
-      </Text>
       <View className="flex-row gap-3">
         <View className="flex-1">
           <LinkButton

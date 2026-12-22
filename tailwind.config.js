@@ -36,15 +36,6 @@ module.exports = {
     extend: {
       colors: {
         ...Object.fromEntries(tokens.map((t) => [t, token(t)])),
-        // Legacy names, aliases to the tokens until the components are restyled.
-        ink: token("on-surface"),
-        parchment: token("surface"),
-        night: token("primary"),
-        treasure: token("accent"),
-        leaf: token("success"),
-        coral: token("error"),
-        mist: token("surface-container-low"),
-        white: token("surface-container"),
       },
       borderRadius: {
         card: "24px",

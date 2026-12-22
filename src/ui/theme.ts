@@ -84,7 +84,7 @@ export const UniverseContext = createContext<{
   mode: "light" | "dark";
 } | null>(null);
 
-/** Raw colors for props that cannot take a className (icons, animated styles). Legacy names stay until the screens migrate (PR 6 to 12). */
+/** Raw colors for props that cannot take a className (icons, animated styles). */
 export function usePalette() {
   const appMode = useContext(ModeContext);
   const universe = useContext(UniverseContext);
@@ -108,11 +108,6 @@ export function usePalette() {
     onSurface: t["on-surface"],
     onSurfaceVariant: t["on-surface-variant"],
     error: t.error,
-    ink: t["on-surface"],
-    parchment: t.surface,
-    night: t.primary,
-    coral: t.error,
-    mist: t["surface-container-low"],
     onHeader: t["on-header"],
   };
 }
