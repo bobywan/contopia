@@ -63,6 +63,12 @@ export function startPwa(): void {
       registration.addEventListener("updatefound", () => {
         if (registration.installing) track(registration.installing);
       });
+      // An installed app is resumed far more often than reloaded: look for a new version then.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        // Offline: the next return to the app tries again.
+        registration.update().catch(() => {});
+      });
     })
     .catch((error: unknown) => console.warn("service worker registration failed", error));
 }
@@ -93,6 +99,11 @@ export function isIos(): boolean {
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
   );
+}
+
+/** Written into the page by scripts/build-web.mjs; null in dev. */
+export function getAppVersion(): string | null {
+  return document.querySelector<HTMLMetaElement>('meta[name="app-version"]')?.content ?? null;
 }
 
 export function isInstallHelpDismissed(): boolean {

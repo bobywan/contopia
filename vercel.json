@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!_expo/|assets/|sw\\.js$|manifest\\.json$|privacy\\.html$|favicon\\.ico$|icon-512\\.png$).*)",
+      "source": "/((?!_expo/|assets/|sw\\.js$|manifest\\.json$|privacy\\.html$|favicon\\.ico$|icon-[^/]*\\.png$|apple-touch-icon\\.png$).*)",
       "destination": "/index.html"
     }
   ]

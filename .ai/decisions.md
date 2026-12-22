@@ -262,7 +262,8 @@ Les notices dans Réglages reprennent ces points, sans copier les contrats.
 **Décision :** `vercel.json` (rewrite SPA) et un job GitHub sur `main` après un `ci` vert. Si
 `VERCEL_TOKEN` / `ORG_ID` / `PROJECT_ID` manquent, le job se termine sans échec.
 
-**Conséquences :** Tant que les secrets ne sont pas posés, `main` est vert mais rien n’est en ligne.
+**Conséquences :** Tant que les secrets ne sont pas posés, ce job est vert sans rien déployer. Depuis,
+l’intégration GitHub de Vercel déploie `main` : voir `docs/deploy-vercel.md`.
 
 ## [2026-12-12] Cursor abandonné, seul Claude Code
 

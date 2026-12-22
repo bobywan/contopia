@@ -290,6 +290,7 @@ export const fr = {
     off: "Inactif",
     privacyCard: "Vie privée et données",
     privacyDetail: "Sans compte ni publicité",
+    version: (tag: string) => `Version ${tag.slice(1)}`,
   },
   privacy: {
     title: "Vie privée",

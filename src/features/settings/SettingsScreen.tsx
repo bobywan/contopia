@@ -4,6 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { appearanceSchema } from "@/domain/appearance";
 import { fr } from "@/i18n/fr";
 import { PROVIDER_CONFIG } from "@/services/ai/providers/config";
+import { getAppVersion } from "@/services/pwa/pwa";
 import { useSettings } from "@/state/settingsStore";
 import { Chip } from "@/ui/Chip";
 import { Pictogram } from "@/ui/Pictogram";
@@ -59,7 +60,8 @@ function LinkCard({ href, label, children }: { href: Href; label: string; childr
   );
 }
 
-export function SettingsScreen() {
+export function SettingsScreen({ install }: { install: ReactNode }) {
+  const version = getAppVersion();
   const appearance = useSettings((state) => state.appearance);
   const chooseAppearance = useSettings((state) => state.chooseAppearance);
   const { active } = useAiProvider();
@@ -127,6 +129,13 @@ export function SettingsScreen() {
           detail={fr.settings.privacyDetail}
         />
       </LinkCard>
+
+      {install}
+      {version ? (
+        <Text className="font-body text-label-md text-on-surface-variant text-center">
+          {fr.settings.version(version)}
+        </Text>
+      ) : null}
     </Screen>
   );
 }
