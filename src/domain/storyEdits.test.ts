@@ -8,6 +8,7 @@ import {
   syncStepsWithRoute,
   validateAll,
   validateBlock,
+  writtenHints,
 } from "./storyEdits";
 import type { Hunt, Story } from "./types";
 
@@ -54,6 +55,21 @@ describe("story written by hand", () => {
     expect(story(hunt).title.text).toBe("Mon titre");
     expect(story(hunt).pitch.text).toBe("Texte IA");
     expect(story(validateAll(hunt, LATER)).title.status).toBe("validated");
+  });
+});
+
+describe("writtenHints", () => {
+  it("skips the hints left empty", () => {
+    const [step] = story(startStory(buildHunt(3), null, NOW)).steps;
+    if (!step) throw new Error("step expected");
+    expect(writtenHints(step)).toEqual([]);
+    const [first, second, third] = step.hints;
+    const hints: typeof step.hints = [
+      first,
+      { ...second, text: "Sous le lit" },
+      { ...third, text: " " },
+    ];
+    expect(writtenHints({ ...step, hints })).toEqual(["Sous le lit"]);
   });
 });
 

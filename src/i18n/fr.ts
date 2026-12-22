@@ -195,7 +195,7 @@ export const fr = {
     restart: "Recommencer",
     step: (position: number, total: number) => `Étape ${position} sur ${total}`,
     hint: (level: number, text: string) => `Indice ${level} : ${text}`,
-    revealHint: (level: number) => `Révéler un indice (${level}/3)`,
+    revealHint: (level: number, total: number) => `Révéler un indice (${level}/${total})`,
     parentBlock: "Cachette & réponse (parent)",
     answer: (answer: string) => `Réponse : ${answer}`,
     hidingSpot: (label: string) => `Cachette : ${label}`,

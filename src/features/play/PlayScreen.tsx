@@ -6,6 +6,7 @@ import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { heroAddress, substituteHero } from "@/domain/heroToken";
 import { spotLabel } from "@/domain/hunt";
 import { isResumable } from "@/domain/playRules";
+import { writtenHints } from "@/domain/storyEdits";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { usePlaySession } from "@/state/playSessionStore";
@@ -147,6 +148,7 @@ export function PlayScreen() {
   const step = story.steps[index];
   if (!step) return null;
   const level = session.revealedHintLevels[step.id] ?? 0;
+  const hints = writtenHints(step);
   const isLast = index === total - 1;
   const move = (go: () => void) => {
     setShowAnswer(false);
@@ -185,29 +187,30 @@ export function PlayScreen() {
       </View>
 
       <View className="gap-2">
-        {level < 3 ? (
+        {level < hints.length ? (
           <Button
-            label={fr.play.revealHint(level + 1)}
+            label={fr.play.revealHint(level + 1, hints.length)}
             icon="lightbulb-outline"
             variant="accent"
             onPress={() => {
               revealHint(step.id);
-              // The third hint removes the button that had the focus.
-              if (level === 2) focusAfterRender(hintRef);
+              // The last hint removes the button that had the focus.
+              if (level === hints.length - 1) focusAfterRender(hintRef);
             }}
           />
         ) : null}
         <View accessibilityLiveRegion="polite" className="gap-2">
-          {step.hints.slice(0, level).map((hint) => (
+          {hints.slice(0, level).map((hint, i) => (
             <View
-              key={hint.level}
-              ref={hint.level === 3 ? hintRef : undefined}
+              // biome-ignore lint/suspicious/noArrayIndexKey: fixed order, append-only list
+              key={i}
+              ref={i === hints.length - 1 ? hintRef : undefined}
               accessible
               tabIndex={-1}
               className="rounded-card border-outline bg-warning-container border-2 p-4"
             >
               <Text className="font-body text-body-md text-on-warning-container">
-                {fr.play.hint(hint.level, display(hint.text))}
+                {fr.play.hint(i + 1, display(hint))}
               </Text>
             </View>
           ))}
@@ -236,9 +239,11 @@ export function PlayScreen() {
             <Text className="font-title text-title-md text-on-surface">
               {fr.play.hidingSpot(spotLabel(hunt, step.targetSpotId))}
             </Text>
-            <Text className="font-body text-body-md text-on-surface-variant">
-              {fr.play.answer(display(step.answer))}
-            </Text>
+            {step.answer.trim() ? (
+              <Text className="font-body text-body-md text-on-surface-variant">
+                {fr.play.answer(display(step.answer))}
+              </Text>
+            ) : null}
           </View>
         ) : null}
       </View>
