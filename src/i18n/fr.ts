@@ -205,9 +205,14 @@ export const fr = {
       alignment: "Page de test d’impression",
     },
     summary: (cards: number, pages: number) =>
-      `${cards} carte${cards > 1 ? "s" : ""} sur ${pages} page${pages > 1 ? "s" : ""}`,
+      `${cards} carte${cards > 1 ? "s" : ""} sur ${pages} page${pages > 1 ? "s" : ""} A4`,
     nothing: "Coche au moins une partie du kit.",
-    print: "Imprimer",
+    previewTitle: "Aperçu des cartes à découper",
+    previewDiploma: "Diplôme",
+    beforeTitle: "Avant de commencer",
+    beforeText:
+      "Cache chaque carte à l’endroit indiqué sur la feuille de route et garde ton téléphone en mode Maître du jeu.",
+    print: "Exporter le kit PDF",
     startGame: "Lancer la partie",
     share: "Partager le PDF",
     tips: "Dans la fenêtre d’impression : papier A4, échelle 100 % (pas « Ajuster »), sans en-têtes ni pieds de page. Imprime d’abord la page de test pour vérifier l’échelle.",

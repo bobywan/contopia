@@ -1,5 +1,5 @@
 import { buildHunt, buildStep, buildStepContent, CATALOG } from "@/test/factories";
-import { ALL_PARTS, cardPageCount, renderPrintKit } from "./renderPrintKit";
+import { ALL_PARTS, cardPageCount, previewKit, renderPrintKit } from "./renderPrintKit";
 
 const hunt = { ...buildHunt(5, true), child: { firstName: "Léa" } };
 const only = (part: keyof typeof ALL_PARTS) => ({
@@ -62,5 +62,21 @@ describe("renderPrintKit", () => {
   it("uses the character's address on the diploma without a first name", () => {
     const anonymous = { ...hunt, child: { firstName: null } };
     expect(renderPrintKit(anonymous, CATALOG, only("diploma"))).toContain("Bravo Moussaillon !");
+  });
+
+  it("previews only numbers and riddles, hero token replaced", () => {
+    const anonymous = {
+      ...hunt,
+      child: { firstName: null },
+      story: hunt.story && {
+        ...hunt.story,
+        steps: hunt.story.steps.map((s) => ({ ...s, riddle: "[[HERO]], cherche." })),
+      },
+    };
+    const preview = previewKit(anonymous, CATALOG);
+    expect(preview.cards).toHaveLength(5);
+    expect(preview.cards.map((c) => Object.keys(c))).toEqual(Array(5).fill(["position", "riddle"]));
+    expect(preview.cards[0]?.riddle).toBe("Moussaillon, cherche.");
+    expect(preview.bravoName).toBe("Moussaillon");
   });
 });

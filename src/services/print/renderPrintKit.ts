@@ -77,6 +77,26 @@ function riddleSize(text: string): "lg" | "md" | "sm" {
   return words <= 25 ? "lg" : words <= 45 ? "md" : "sm";
 }
 
+function heroName(hunt: Hunt, catalog: readonly CatalogOption[]): string {
+  return hunt.child.firstName?.trim() || heroAddress(hunt, catalog) || fr.story.heroFallback;
+}
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Pure: what the on-screen preview may show. Riddles only, never answers, hints or hiding spots. */
+export function previewKit(hunt: Hunt, catalog: readonly CatalogOption[]) {
+  const name = heroName(hunt, catalog);
+  const hero = (text: string) => substituteHero(text, hunt.child.firstName, name);
+  return {
+    title: hero(hunt.story?.title.text ?? ""),
+    cards: (hunt.story?.steps ?? []).map((step, i) => ({
+      position: i + 1,
+      riddle: hero(step.riddle),
+    })),
+    bravoName: capitalize(name),
+  };
+}
+
 /** Pure: the complete printable kit as one HTML document. Child cards never carry answers or hints. */
 export function renderPrintKit(
   hunt: Hunt,
@@ -84,7 +104,7 @@ export function renderPrintKit(
   parts: PrintParts,
 ): string {
   const story = hunt.story;
-  const name = hunt.child.firstName?.trim() || heroAddress(hunt, catalog) || fr.story.heroFallback;
+  const name = heroName(hunt, catalog);
   const hero = (text: string) => escapeHtml(substituteHero(text, hunt.child.firstName, name));
   const title = hero(story?.title.text ?? "");
   const steps: readonly Step[] = story?.steps ?? [];
@@ -124,7 +144,7 @@ export function renderPrintKit(
 
   if (parts.diploma) {
     const quest = escapeHtml(choiceLabel(hunt.setup.quest, catalog));
-    const bravo = escapeHtml(name.charAt(0).toUpperCase() + name.slice(1));
+    const bravo = escapeHtml(capitalize(name));
     sheets.push(
       `<section class="sheet diploma"><div class="frame"><h1>${fr.print.diplomaTitle}</h1><p class="bravo">${fr.print.diplomaBravo(bravo)}</p>${quest ? `<p class="quest">${fr.print.diplomaQuest(quest)}</p>` : ""}<p>${fr.print.diplomaDate}</p></div></section>`,
     );
