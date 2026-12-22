@@ -57,7 +57,9 @@ export function HoldButton({ label, hint, onComplete, durationMs = 3000 }: HoldB
       accessibilityHint={hint}
       onPressIn={start}
       onPressOut={cancel}
-      className="border-outline bg-surface-container min-h-12 justify-center overflow-hidden rounded-full border-2"
+      // Web, touch: without a handler here the context menu opens and ends the press before it completes.
+      onLongPress={() => {}}
+      className="border-outline bg-surface-container min-h-12 justify-center overflow-hidden rounded-full border-2 select-none"
     >
       {reduceMotion ? null : (
         <Animated.View

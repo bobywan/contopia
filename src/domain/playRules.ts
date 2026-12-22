@@ -29,3 +29,8 @@ export function goToStep(session: PlaySession, index: number, stepCount: number)
 export function finishSession(session: PlaySession, now: IsoDateTime): PlaySession {
   return session.finishedAt ? session : { ...session, finishedAt: now };
 }
+
+/** False once the game is over, or when the route was shortened below the saved step. */
+export function isResumable(session: PlaySession, stepCount: number): boolean {
+  return session.finishedAt === null && session.currentStepIndex < stepCount;
+}

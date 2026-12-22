@@ -1,26 +1,25 @@
 import { useKeepAwake } from "expo-keep-awake";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { heroAddress, substituteHero } from "@/domain/heroToken";
 import { spotLabel } from "@/domain/hunt";
+import { isResumable } from "@/domain/playRules";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { usePlaySession } from "@/state/playSessionStore";
 import { Button } from "@/ui/Button";
 import { HoldButton } from "@/ui/HoldButton";
+import { IssueList } from "@/ui/IssueList";
 import { LinkButton } from "@/ui/LinkButton";
-import { Screen } from "@/ui/Screen";
+import { Pictogram } from "@/ui/Pictogram";
+import { usePalette } from "@/ui/theme";
+import { PlayFrame } from "./PlayFrame";
+import { StepProgress } from "./StepProgress";
+import { TreasureScreen } from "./TreasureScreen";
 
-/** The builder header only says "Jouer": the play title (story, step, end) goes at the top of the content. */
-function Heading({ title }: { title: string }) {
-  return (
-    <Text accessibilityRole="header" className="font-display text-headline-md text-on-surface">
-      {title}
-    </Text>
-  );
-}
+const card = "rounded-card border-outline bg-surface-container border-2";
 
 export function PlayScreen() {
   useKeepAwake();
@@ -37,6 +36,7 @@ export function PlayScreen() {
   const finish = usePlaySession((s) => s.finish);
   const [playing, setPlaying] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
+  const palette = usePalette();
   const huntId = hunt?.id;
 
   useEffect(() => {
@@ -47,13 +47,13 @@ export function PlayScreen() {
   const story = hunt.story;
   if (hunt.status !== "ready" || !story) {
     return (
-      <Screen title={fr.hunt.play}>
-        <Text className="text-ink text-base">{fr.play.notReady}</Text>
+      <PlayFrame hunt={hunt} title={fr.hunt.play}>
+        <Text className="font-body text-body-lg text-on-surface">{fr.play.notReady}</Text>
         <LinkButton
           href={{ pathname: "/hunt/[huntId]/story", params: { huntId: hunt.id } }}
           label={fr.play.goStory}
         />
-      </Screen>
+      </PlayFrame>
     );
   }
 
@@ -67,11 +67,7 @@ export function PlayScreen() {
       onComplete={() => router.replace("/")}
     />
   );
-  const saveError = saveFailed ? (
-    <Text accessibilityLiveRegion="polite" className="text-coral text-sm">
-      {fr.play.saveFailed}
-    </Text>
-  ) : null;
+  const saveError = <IssueList messages={saveFailed ? [fr.play.saveFailed] : []} />;
   const begin = () => {
     start(hunt.id);
     setShowAnswer(false);
@@ -80,45 +76,61 @@ export function PlayScreen() {
 
   if (loadedHuntId !== hunt.id) {
     return (
-      <Screen title={display(story.title.text)}>
-        <Heading title={display(story.title.text)} />
-        <Text className="text-ink text-base">{fr.play.loading}</Text>
-      </Screen>
+      <PlayFrame hunt={hunt} title={display(story.title.text)} action={quit}>
+        <Text accessibilityLiveRegion="polite" className="font-body text-body-lg text-on-surface">
+          {fr.play.loading}
+        </Text>
+      </PlayFrame>
     );
   }
 
   if (!playing || !session) {
-    const canResume = session !== null && session.finishedAt === null;
+    const canResume = session !== null && isResumable(session, total);
     return (
-      <Screen title={display(story.title.text)}>
-        <Heading title={display(story.title.text)} />
-        <Text className="text-ink text-sm font-semibold">{fr.play.readAloud}</Text>
-        <Text className="text-ink text-xl leading-8">{display(story.pitch.text)}</Text>
-        {canResume ? (
+      <PlayFrame
+        hunt={hunt}
+        title={display(story.title.text)}
+        action={
           <>
-            <Button
-              label={fr.play.resume(session.currentStepIndex + 1)}
-              onPress={() => setPlaying(true)}
-            />
-            <Button label={fr.play.restart} variant="secondary" onPress={begin} />
+            {saveError}
+            {canResume ? (
+              <>
+                <Button
+                  label={fr.play.resume(session.currentStepIndex + 1)}
+                  onPress={() => setPlaying(true)}
+                />
+                <Button label={fr.play.restart} variant="secondary" onPress={begin} />
+              </>
+            ) : (
+              <Button label={fr.play.start} onPress={begin} />
+            )}
+            {quit}
           </>
-        ) : (
-          <Button label={fr.play.start} onPress={begin} />
-        )}
-        {quit}
-      </Screen>
+        }
+      >
+        <View className={`${card} gap-4 border-b-4 p-6`}>
+          <Text className="font-title text-title-md text-on-surface-variant">
+            {fr.play.readAtStart}
+          </Text>
+          <Text className="font-display text-headline-md text-on-surface">
+            {display(story.pitch.text)}
+          </Text>
+        </View>
+      </PlayFrame>
     );
   }
 
   if (session.finishedAt) {
+    const last = story.steps[total - 1];
     return (
-      <Screen title={fr.play.finished}>
-        <Heading title={fr.play.finished} />
-        <Text className="text-ink text-xl leading-8">{display(story.conclusion.text)}</Text>
-        <Button label={fr.play.replay} onPress={begin} />
-        {saveError}
-        {quit}
-      </Screen>
+      <TreasureScreen
+        total={total}
+        conclusion={display(story.conclusion.text)}
+        hidingSpot={last ? spotLabel(hunt, last.targetSpotId) : ""}
+        saveFailed={saveFailed}
+        onEnd={() => router.replace("/")}
+        onReplay={begin}
+      />
     );
   }
 
@@ -133,44 +145,83 @@ export function PlayScreen() {
   };
 
   return (
-    <Screen title={fr.play.step(index + 1, total)}>
-      <Heading title={fr.play.step(index + 1, total)} />
-      <Text className="text-ink text-2xl leading-9">{display(step.riddle)}</Text>
-
-      {step.hints.slice(0, level).map((hint) => (
-        <Text key={hint.level} className="text-night text-base">
-          {fr.play.hint(hint.level, display(hint.text))}
-        </Text>
-      ))}
-      {level < 3 ? (
-        <Button
-          label={fr.play.giveHint(level + 1)}
-          variant="secondary"
-          onPress={() => revealHint(step.id)}
-        />
-      ) : null}
-
-      {showAnswer ? (
-        <View className="rounded-card gap-1 bg-white p-4">
-          <Text className="text-night text-base font-semibold">
-            {fr.play.answer} : {display(step.answer)}
-          </Text>
-          <Text className="text-ink text-sm">
-            {fr.play.hidingSpot(spotLabel(hunt, step.targetSpotId))}
-          </Text>
+    <PlayFrame
+      hunt={hunt}
+      title={fr.play.step(index + 1, total)}
+      progress={<StepProgress position={index + 1} total={total} />}
+      scrollKey={step.id}
+      action={
+        <>
+          {saveError}
+          <Button
+            label={isLast ? fr.play.treasureFound : fr.play.next}
+            onPress={() => move(isLast ? finish : () => next(total))}
+          />
+          {quit}
+        </>
+      }
+    >
+      <View className={`${card} gap-4 border-b-4 p-6`}>
+        <View className="border-primary bg-surface-tint flex-row items-center gap-1 self-start rounded-full border px-4 py-1">
+          <Pictogram name="account-voice" size={18} />
+          <Text className="font-label text-label-md text-primary">{fr.play.readAloud}</Text>
         </View>
-      ) : (
-        <Button
-          label={fr.play.showAnswer}
-          variant="secondary"
-          onPress={() => setShowAnswer(true)}
-        />
-      )}
+        <Text className="font-display text-headline-md text-on-surface">
+          {display(step.riddle)}
+        </Text>
+      </View>
 
-      <Button
-        label={isLast ? fr.play.treasureFound : fr.play.found}
-        onPress={() => move(isLast ? finish : () => next(total))}
-      />
+      <View className="gap-2">
+        {level < 3 ? (
+          <Button
+            label={fr.play.revealHint(level + 1)}
+            variant="accent"
+            onPress={() => revealHint(step.id)}
+          />
+        ) : null}
+        <View accessibilityLiveRegion="polite" className="gap-2">
+          {step.hints.slice(0, level).map((hint) => (
+            <View
+              key={hint.level}
+              className="rounded-card border-outline bg-warning-container border-2 p-4"
+            >
+              <Text className="font-body text-body-md text-on-warning-container">
+                {fr.play.hint(hint.level, display(hint.text))}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View className={`${card} p-4`}>
+        <Pressable
+          accessibilityRole="button"
+          aria-expanded={showAnswer}
+          onPress={() => setShowAnswer(!showAnswer)}
+          className="min-h-12 flex-row items-center gap-2 active:opacity-80"
+        >
+          <Pictogram name="eye-outline" size={24} color={palette.onSurface} />
+          <Text className="font-label text-label-lg text-on-surface flex-1">
+            {fr.play.parentBlock}
+          </Text>
+          <Pictogram
+            name={showAnswer ? "chevron-up" : "chevron-down"}
+            size={24}
+            color={palette.onSurface}
+          />
+        </Pressable>
+        {showAnswer ? (
+          <View className="border-surface-container-low mt-2 gap-1 border-t-2 pt-4">
+            <Text className="font-title text-title-md text-on-surface">
+              {fr.play.hidingSpot(spotLabel(hunt, step.targetSpotId))}
+            </Text>
+            <Text className="font-body text-body-md text-on-surface-variant">
+              {fr.play.answer(display(step.answer))}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+
       {index > 0 ? (
         <Button
           label={fr.play.previous}
@@ -178,8 +229,6 @@ export function PlayScreen() {
           onPress={() => move(() => previous(total))}
         />
       ) : null}
-      {saveError}
-      {quit}
-    </Screen>
+    </PlayFrame>
   );
 }

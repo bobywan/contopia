@@ -1,5 +1,5 @@
 import { LATER, NOW } from "@/test/factories";
-import { finishSession, goToStep, revealNextHint, startSession } from "./playRules";
+import { finishSession, goToStep, isResumable, revealNextHint, startSession } from "./playRules";
 
 describe("play rules", () => {
   it("starts on the first step with no hint", () => {
@@ -34,5 +34,12 @@ describe("play rules", () => {
     const finished = finishSession(startSession("h1", NOW), LATER);
     expect(finished.finishedAt).toBe(LATER);
     expect(finishSession(finished, "2026-10-18T12:00:00.000Z")).toBe(finished);
+  });
+
+  it("cannot resume a finished game or a step removed from the route", () => {
+    const session = goToStep(startSession("h1", NOW), 4, 5);
+    expect(isResumable(session, 5)).toBe(true);
+    expect(isResumable(session, 4)).toBe(false);
+    expect(isResumable(finishSession(session, LATER), 5)).toBe(false);
   });
 });
