@@ -1,6 +1,5 @@
 import { vars } from "nativewind";
 import { createContext, useContext } from "react";
-import { useColorScheme } from "react-native";
 import { defaultUniverse, universeColors } from "./universeThemes";
 
 /** Light and dark values come from `docs/design/design-system.md`. Tailwind reads them via `tailwind.config.js`. */
@@ -76,6 +75,9 @@ function toVars(mode: Partial<typeof light>) {
 export const lightTheme = toVars(light);
 export const darkTheme = toVars(dark);
 
+/** Mode resolved by the root layout from the parent's choice and the device setting. */
+export const ModeContext = createContext<"light" | "dark">("light");
+
 /** Universe and mode of the nearest `UniverseTheme`, so `usePalette()` follows the sub-tree theme. */
 export const UniverseContext = createContext<{
   id: string | undefined;
@@ -84,9 +86,9 @@ export const UniverseContext = createContext<{
 
 /** Raw colors for props that cannot take a className (icons, animated styles). Legacy names stay until the screens migrate (PR 6 to 12). */
 export function usePalette() {
-  const system = useColorScheme() === "dark" ? "dark" : "light";
+  const appMode = useContext(ModeContext);
   const universe = useContext(UniverseContext);
-  const mode = universe?.mode ?? system;
+  const mode = universe?.mode ?? appMode;
   const t = {
     ...(mode === "dark" ? dark : light),
     ...(universe ? universeColors(universe.id, mode) : {}),
