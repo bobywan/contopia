@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Text, View } from "react-native";
 import { ZONE_PRESETS } from "@/domain/catalog/housePresets";
+import * as map from "@/domain/houseMapRules";
 import { lintPrivacy } from "@/domain/privacyLint";
 import type { HidingSpot, Hunt, Zone } from "@/domain/types";
 import { fr } from "@/i18n/fr";
@@ -13,6 +14,7 @@ import { InlineForm } from "@/ui/InlineForm";
 import { IssueList } from "@/ui/IssueList";
 import { Pictogram } from "@/ui/Pictogram";
 import { usePalette } from "@/ui/theme";
+import { LossConfirmPanel, useLossConfirm } from "./lossConfirm";
 
 type ZoneCardProps = {
   zone: Zone;
@@ -29,6 +31,7 @@ function SpotRow({ spot, hunt, onRemoved }: SpotRowProps) {
   const removeRouteStop = useHuntDraft((s) => s.removeRouteStop);
   const removeHidingSpot = useHuntDraft((s) => s.removeHidingSpot);
   const isTreasure = hunt.houseMap.treasureSpotId === spot.id;
+  const confirm = useLossConfirm(hunt);
   const inRoute = hunt.route.includes(spot.id);
 
   return (
@@ -50,17 +53,37 @@ function SpotRow({ spot, hunt, onRemoved }: SpotRowProps) {
           active={inRoute}
           activeColor={palette.success}
           disabled={isTreasure}
-          onPress={() => (inRoute ? removeRouteStop(spot.id) : addRouteStop(spot.id))}
+          onPress={(event) =>
+            inRoute
+              ? confirm.request(event, {
+                  targetId: spot.id,
+                  action: fr.map.removeFromRoute,
+                  after: map.removeRouteStop(hunt, spot.id),
+                  remove: () => {
+                    removeRouteStop(spot.id);
+                    focusAfterRender(confirm.triggerRef);
+                  },
+                })
+              : addRouteStop(spot.id)
+          }
         />
         <IconButton
           icon="trash-can-outline"
           label={fr.map.removeSpot(spot.label)}
-          onPress={() => {
-            removeHidingSpot(spot.id);
-            onRemoved();
-          }}
+          onPress={(event) =>
+            confirm.request(event, {
+              targetId: spot.id,
+              action: fr.map.removeSpot(spot.label),
+              after: map.removeHidingSpot(hunt, spot.id),
+              remove: () => {
+                removeHidingSpot(spot.id);
+                onRemoved();
+              },
+            })
+          }
         />
       </View>
+      <LossConfirmPanel confirm={confirm} />
       <IssueList messages={lintPrivacy(spot.label, hunt.child.firstName).map(describeIssue)} />
     </View>
   );
@@ -70,6 +93,7 @@ export function ZoneCard({ zone, hunt, onRemoved }: ZoneCardProps) {
   const titleRef = useRef<Text>(null);
   const addHidingSpot = useHuntDraft((s) => s.addHidingSpot);
   const removeZone = useHuntDraft((s) => s.removeZone);
+  const confirm = useLossConfirm(hunt);
   const spots = hunt.houseMap.hidingSpots.filter((s) => s.zoneId === zone.id);
   const usedPresets = new Set(spots.map((s) => s.presetId));
   const suggestions =
@@ -91,12 +115,20 @@ export function ZoneCard({ zone, hunt, onRemoved }: ZoneCardProps) {
         <IconButton
           icon="trash-can-outline"
           label={fr.map.removeZone(zone.label)}
-          onPress={() => {
-            removeZone(zone.id);
-            onRemoved();
-          }}
+          onPress={(event) =>
+            confirm.request(event, {
+              targetId: zone.id,
+              action: fr.map.removeZone(zone.label),
+              after: map.removeZone(hunt, zone.id),
+              remove: () => {
+                removeZone(zone.id);
+                onRemoved();
+              },
+            })
+          }
         />
       </View>
+      <LossConfirmPanel confirm={confirm} />
       <IssueList messages={lintPrivacy(zone.label, hunt.child.firstName).map(describeIssue)} />
 
       {spots.length === 0 ? (

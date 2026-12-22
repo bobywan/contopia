@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Text, View } from "react-native";
 import { getAgeProfile } from "@/domain/ageProfiles";
+import { removeRouteStop as withoutRouteStop } from "@/domain/houseMapRules";
 import { validateRoute } from "@/domain/routeRules";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
@@ -12,12 +13,14 @@ import { IssueList } from "@/ui/IssueList";
 import { Pictogram } from "@/ui/Pictogram";
 import { Section } from "@/ui/Section";
 import { usePalette } from "@/ui/theme";
+import { LossConfirmPanel, useLossConfirm } from "./lossConfirm";
 
 export function RouteList({ hunt }: { hunt: Hunt }) {
   const palette = usePalette();
   const titleRef = useRef<Text>(null);
   const moveStep = useHuntDraft((s) => s.moveStep);
   const removeRouteStop = useHuntDraft((s) => s.removeRouteStop);
+  const confirm = useLossConfirm(hunt);
   const { route, houseMap, setup } = hunt;
   const spots = new Map(houseMap.hidingSpots.map((s) => [s.id, s]));
   const zones = new Map(houseMap.zones.map((z) => [z.id, z]));
@@ -89,13 +92,21 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
                 <IconButton
                   icon="close"
                   label={`${fr.map.removeFromRoute} : ${label}`}
-                  onPress={() => {
-                    removeRouteStop(spotId);
-                    focusAfterRender(titleRef);
-                  }}
+                  onPress={(event) =>
+                    confirm.request(event, {
+                      targetId: spotId,
+                      action: fr.map.removeFromRoute,
+                      after: withoutRouteStop(hunt, spotId),
+                      remove: () => {
+                        removeRouteStop(spotId);
+                        focusAfterRender(titleRef);
+                      },
+                    })
+                  }
                 />
               </View>
             )}
+            {confirm.pending?.targetId === spotId ? <LossConfirmPanel confirm={confirm} /> : null}
           </View>
         );
       })}
