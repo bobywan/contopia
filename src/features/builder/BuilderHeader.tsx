@@ -6,6 +6,7 @@ import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { IconButton } from "@/ui/IconButton";
+import { PageTitle } from "@/ui/PageTitle";
 import { Pictogram } from "@/ui/Pictogram";
 import { Stepper } from "@/ui/Stepper";
 import { usePalette } from "@/ui/theme";
@@ -33,9 +34,11 @@ export function BuilderHeader({ hunt, step, themed }: Props) {
 
   return (
     <SafeAreaView
+      role="banner"
       edges={["top", "left", "right"]}
       className={`border-outline border-b-2 ${themed ? "bg-header-bg" : "bg-surface-container"}`}
     >
+      <PageTitle title={names[step] ?? fr.app.name} />
       <View className="px-6 pt-4 lg:pb-4">
         <View className="mx-auto w-full max-w-3xl gap-1 lg:max-w-none">
           <View className="flex-row items-center justify-between gap-2">

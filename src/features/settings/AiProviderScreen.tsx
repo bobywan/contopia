@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Linking, Switch, Text, TextInput, View } from "react-native";
+import { Linking, Pressable, Text, TextInput, View } from "react-native";
 import { fr } from "@/i18n/fr";
 import { PROVIDER_CONFIG } from "@/services/ai/providers/config";
 import { availableProviders } from "@/services/ai/providers/registry";
@@ -138,14 +138,21 @@ export function AiProviderScreen() {
             className={inputClass}
           />
         )}
-        <View className="flex-row items-center gap-3">
-          <Switch
-            accessibilityLabel={fr.ai.remember}
-            value={remember}
-            onValueChange={setRemember}
+        {/* One control for the whole row; a toggle button, so that Space works on the web. */}
+        <Pressable
+          accessibilityRole="button"
+          aria-pressed={remember}
+          accessibilityLabel={fr.ai.remember}
+          onPress={() => setRemember(!remember)}
+          className="min-h-12 flex-row items-center gap-3 active:opacity-80"
+        >
+          <Pictogram
+            name={remember ? "toggle-switch" : "toggle-switch-off-outline"}
+            size={48}
+            color={remember ? palette.primary : palette.onSurfaceVariant}
           />
           <Text className="font-body text-body-md text-on-surface flex-1">{fr.ai.remember}</Text>
-        </View>
+        </Pressable>
         <Text className="font-body text-label-md text-on-surface-variant">
           {fr.ai.rememberHelp}
         </Text>

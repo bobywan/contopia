@@ -1,6 +1,7 @@
 export const fr = {
   app: {
     name: "Contopia",
+    pageTitle: (title: string) => `${title} · Contopia`,
   },
   home: {
     title: "Mes chasses au trésor",

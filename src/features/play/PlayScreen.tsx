@@ -1,6 +1,6 @@
 import { useKeepAwake } from "expo-keep-awake";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { heroAddress, substituteHero } from "@/domain/heroToken";
@@ -10,6 +10,7 @@ import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { usePlaySession } from "@/state/playSessionStore";
 import { Button } from "@/ui/Button";
+import { focusAfterRender } from "@/ui/focus";
 import { HoldButton } from "@/ui/HoldButton";
 import { IssueList } from "@/ui/IssueList";
 import { LinkButton } from "@/ui/LinkButton";
@@ -37,6 +38,8 @@ export function PlayScreen() {
   const [playing, setPlaying] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
   const palette = usePalette();
+  const titleRef = useRef<Text>(null);
+  const hintRef = useRef<View>(null);
   const huntId = hunt?.id;
 
   useEffect(() => {
@@ -72,6 +75,7 @@ export function PlayScreen() {
     start(hunt.id);
     setShowAnswer(false);
     setPlaying(true);
+    focusAfterRender(titleRef);
   };
 
   if (loadedHuntId !== hunt.id) {
@@ -97,7 +101,10 @@ export function PlayScreen() {
               <>
                 <Button
                   label={fr.play.resume(session.currentStepIndex + 1)}
-                  onPress={() => setPlaying(true)}
+                  onPress={() => {
+                    setPlaying(true);
+                    focusAfterRender(titleRef);
+                  }}
                 />
                 <Button label={fr.play.restart} variant="secondary" onPress={begin} />
               </>
@@ -124,6 +131,7 @@ export function PlayScreen() {
     const last = story.steps[total - 1];
     return (
       <TreasureScreen
+        titleRef={titleRef}
         total={total}
         conclusion={display(story.conclusion.text)}
         hidingSpot={last ? spotLabel(hunt, last.targetSpotId) : ""}
@@ -142,12 +150,14 @@ export function PlayScreen() {
   const move = (go: () => void) => {
     setShowAnswer(false);
     go();
+    focusAfterRender(titleRef);
   };
 
   return (
     <PlayFrame
       hunt={hunt}
       title={fr.play.step(index + 1, total)}
+      titleRef={titleRef}
       progress={<StepProgress position={index + 1} total={total} />}
       scrollKey={step.id}
       action={
@@ -176,13 +186,20 @@ export function PlayScreen() {
           <Button
             label={fr.play.revealHint(level + 1)}
             variant="accent"
-            onPress={() => revealHint(step.id)}
+            onPress={() => {
+              revealHint(step.id);
+              // The third hint removes the button that had the focus.
+              if (level === 2) focusAfterRender(hintRef);
+            }}
           />
         ) : null}
         <View accessibilityLiveRegion="polite" className="gap-2">
           {step.hints.slice(0, level).map((hint) => (
             <View
               key={hint.level}
+              ref={hint.level === 3 ? hintRef : undefined}
+              accessible
+              tabIndex={-1}
               className="rounded-card border-outline bg-warning-container border-2 p-4"
             >
               <Text className="font-body text-body-md text-on-warning-container">

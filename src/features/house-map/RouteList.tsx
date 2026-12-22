@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Text, View } from "react-native";
 import { getAgeProfile } from "@/domain/ageProfiles";
 import { validateRoute } from "@/domain/routeRules";
@@ -5,6 +6,7 @@ import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { describeIssue } from "@/i18n/issues";
 import { useHuntDraft } from "@/state/huntDraftStore";
+import { focusAfterRender } from "@/ui/focus";
 import { IconButton } from "@/ui/IconButton";
 import { IssueList } from "@/ui/IssueList";
 import { Pictogram } from "@/ui/Pictogram";
@@ -13,6 +15,7 @@ import { usePalette } from "@/ui/theme";
 
 export function RouteList({ hunt }: { hunt: Hunt }) {
   const palette = usePalette();
+  const titleRef = useRef<Text>(null);
   const moveStep = useHuntDraft((s) => s.moveStep);
   const removeRouteStop = useHuntDraft((s) => s.removeRouteStop);
   const { route, houseMap, setup } = hunt;
@@ -23,7 +26,7 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
   const profile = setup.ageBand ? getAgeProfile(setup.ageBand) : null;
 
   return (
-    <Section title={fr.map.route}>
+    <Section title={fr.map.route} titleRef={titleRef}>
       <Text className="font-body text-body-md text-on-surface-variant">{fr.map.routeHelp}</Text>
       {profile && setup.ageBand ? (
         <Text className="font-label text-label-lg text-on-surface">
@@ -86,7 +89,10 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
                 <IconButton
                   icon="close"
                   label={`${fr.map.removeFromRoute} : ${label}`}
-                  onPress={() => removeRouteStop(spotId)}
+                  onPress={() => {
+                    removeRouteStop(spotId);
+                    focusAfterRender(titleRef);
+                  }}
                 />
               </View>
             )}
@@ -98,9 +104,8 @@ export function RouteList({ hunt }: { hunt: Hunt }) {
         <Text accessibilityLiveRegion="polite" className="font-label text-label-lg text-success">
           {fr.map.routeValid}
         </Text>
-      ) : (
-        <IssueList messages={issues.map(describeIssue)} />
-      )}
+      ) : null}
+      <IssueList messages={issues.map(describeIssue)} />
     </Section>
   );
 }

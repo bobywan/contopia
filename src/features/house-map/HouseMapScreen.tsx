@@ -1,12 +1,13 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { View } from "react-native";
+import { useRef, useState } from "react";
+import { type Text, View } from "react-native";
 import { zonePresetsForTerrain } from "@/domain/catalog/housePresets";
 import type { SpotLocation, Terrain } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { Button } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
+import { focusAfterRender } from "@/ui/focus";
 import { InlineForm } from "@/ui/InlineForm";
 import { Screen } from "@/ui/Screen";
 import { Section } from "@/ui/Section";
@@ -22,6 +23,7 @@ export function HouseMapScreen() {
   const setTerrain = useHuntDraft((s) => s.setTerrain);
   const addZone = useHuntDraft((s) => s.addZone);
   const [customLocation, setCustomLocation] = useState<SpotLocation>("indoor");
+  const zonesTitleRef = useRef<Text>(null);
   if (!hunt) return null;
 
   const { terrain, zones } = hunt.houseMap;
@@ -56,7 +58,7 @@ export function HouseMapScreen() {
       </Section>
 
       {terrain ? (
-        <Section title={fr.map.zones}>
+        <Section title={fr.map.zones} titleRef={zonesTitleRef}>
           {presets.length > 0 ? (
             <View className="flex-row flex-wrap gap-2">
               {presets.map((preset) => (
@@ -87,7 +89,12 @@ export function HouseMapScreen() {
             onSubmit={(label) => addZone(label, location, null)}
           />
           {zones.map((zone) => (
-            <ZoneCard key={zone.id} zone={zone} hunt={hunt} />
+            <ZoneCard
+              key={zone.id}
+              zone={zone}
+              hunt={hunt}
+              onRemoved={() => focusAfterRender(zonesTitleRef)}
+            />
           ))}
         </Section>
       ) : null}

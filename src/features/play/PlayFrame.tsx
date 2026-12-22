@@ -1,9 +1,10 @@
-import type { PropsWithChildren, ReactNode } from "react";
+import type { PropsWithChildren, ReactNode, Ref } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import type { Hunt } from "@/domain/types";
 import { fr } from "@/i18n/fr";
+import { PageTitle } from "@/ui/PageTitle";
 import { Pictogram } from "@/ui/Pictogram";
 import { StickyActionBar } from "@/ui/StickyActionBar";
 import { usePalette } from "@/ui/theme";
@@ -12,6 +13,8 @@ import { UniverseMotifFiller } from "@/ui/UniverseMotif";
 type Props = {
   hunt: Hunt;
   title: string;
+  /** Focus target when the pressed control leaves the screen. */
+  titleRef?: Ref<Text>;
   /** Drawn in the header, under the title. */
   progress?: ReactNode;
   /** Pinned under the scroll area. */
@@ -24,6 +27,7 @@ type Props = {
 export function PlayFrame({
   hunt,
   title,
+  titleRef,
   progress,
   action,
   scrollKey,
@@ -34,7 +38,12 @@ export function PlayFrame({
   const universe =
     theme?.kind === "catalog" ? SETUP_CATALOG.find((o) => o.id === theme.optionId) : undefined;
   return (
-    <SafeAreaView edges={["left", "right", "bottom"]} className="bg-surface-tint flex-1">
+    <SafeAreaView
+      role="main"
+      edges={["left", "right", "bottom"]}
+      className="bg-surface-tint flex-1"
+    >
+      <PageTitle title={fr.hunt.play} />
       <SafeAreaView edges={["top"]} className="border-outline bg-header-bg border-b-2">
         <View className="mx-auto w-full max-w-3xl gap-3 p-4">
           <View className="flex-row items-center justify-between gap-3">
@@ -43,8 +52,9 @@ export function PlayFrame({
                 {[universe?.label, fr.play.master].filter(Boolean).join(" · ")}
               </Text>
               <Text
+                ref={titleRef}
+                tabIndex={-1}
                 accessibilityRole="header"
-                accessibilityLiveRegion="polite"
                 className="font-display text-headline-md text-on-header"
               >
                 {title}

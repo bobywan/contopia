@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Text, View } from "react-native";
 import { ZONE_PRESETS } from "@/domain/catalog/housePresets";
 import { lintPrivacy } from "@/domain/privacyLint";
@@ -6,6 +7,7 @@ import { fr } from "@/i18n/fr";
 import { describeIssue } from "@/i18n/issues";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { Chip } from "@/ui/Chip";
+import { focusAfterRender } from "@/ui/focus";
 import { IconButton } from "@/ui/IconButton";
 import { InlineForm } from "@/ui/InlineForm";
 import { IssueList } from "@/ui/IssueList";
@@ -15,9 +17,12 @@ import { usePalette } from "@/ui/theme";
 type ZoneCardProps = {
   zone: Zone;
   hunt: Hunt;
+  onRemoved: () => void;
 };
 
-function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
+type SpotRowProps = { spot: HidingSpot; hunt: Hunt; onRemoved: () => void };
+
+function SpotRow({ spot, hunt, onRemoved }: SpotRowProps) {
   const palette = usePalette();
   const setTreasure = useHuntDraft((s) => s.setTreasure);
   const addRouteStop = useHuntDraft((s) => s.addRouteStop);
@@ -50,7 +55,10 @@ function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
         <IconButton
           icon="trash-can-outline"
           label={fr.map.removeSpot(spot.label)}
-          onPress={() => removeHidingSpot(spot.id)}
+          onPress={() => {
+            removeHidingSpot(spot.id);
+            onRemoved();
+          }}
         />
       </View>
       <IssueList messages={lintPrivacy(spot.label, hunt.child.firstName).map(describeIssue)} />
@@ -58,7 +66,8 @@ function SpotRow({ spot, hunt }: { spot: HidingSpot; hunt: Hunt }) {
   );
 }
 
-export function ZoneCard({ zone, hunt }: ZoneCardProps) {
+export function ZoneCard({ zone, hunt, onRemoved }: ZoneCardProps) {
+  const titleRef = useRef<Text>(null);
   const addHidingSpot = useHuntDraft((s) => s.addHidingSpot);
   const removeZone = useHuntDraft((s) => s.removeZone);
   const spots = hunt.houseMap.hidingSpots.filter((s) => s.zoneId === zone.id);
@@ -71,7 +80,10 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
     <View className="rounded-card border-outline bg-surface-container-low gap-3 border-2 p-4">
       <View className="flex-row items-center gap-2">
         <Text
+          ref={titleRef}
+          tabIndex={-1}
           accessibilityRole="header"
+          aria-level={3}
           className="font-headline text-title-lg text-on-surface flex-1"
         >
           {zone.label}
@@ -79,7 +91,10 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
         <IconButton
           icon="trash-can-outline"
           label={fr.map.removeZone(zone.label)}
-          onPress={() => removeZone(zone.id)}
+          onPress={() => {
+            removeZone(zone.id);
+            onRemoved();
+          }}
         />
       </View>
       <IssueList messages={lintPrivacy(zone.label, hunt.child.firstName).map(describeIssue)} />
@@ -88,7 +103,12 @@ export function ZoneCard({ zone, hunt }: ZoneCardProps) {
         <Text className="font-body text-body-md text-on-surface-variant">{fr.map.noSpots}</Text>
       ) : null}
       {spots.map((spot) => (
-        <SpotRow key={spot.id} spot={spot} hunt={hunt} />
+        <SpotRow
+          key={spot.id}
+          spot={spot}
+          hunt={hunt}
+          onRemoved={() => focusAfterRender(titleRef)}
+        />
       ))}
 
       {suggestions.length > 0 ? (

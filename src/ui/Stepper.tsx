@@ -41,6 +41,7 @@ function Segment({ item, onHeader }: { item: StepperItem; onHeader: boolean }) {
   return (
     <View
       accessible
+      role="img"
       accessibilityLabel={item.label}
       aria-current={item.state === "current" ? "step" : undefined}
       className="flex-1 py-[19px]"

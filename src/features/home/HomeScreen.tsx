@@ -115,6 +115,7 @@ function EmptyHome({ onCreate, onImport }: { onCreate: () => void; onImport: () 
       <View className="max-w-xs items-center gap-2">
         <Text
           accessibilityRole="header"
+          aria-level={2}
           className="font-display text-display-lg-mobile text-on-surface text-center"
         >
           {fr.home.emptyTitle}

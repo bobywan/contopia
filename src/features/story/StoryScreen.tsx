@@ -1,4 +1,5 @@
 import { NetworkStateType, useNetworkState } from "expo-network";
+import { useRef } from "react";
 import { Text, View } from "react-native";
 import { SETUP_CATALOG } from "@/domain/catalog/setupOptions";
 import { generateGate } from "@/domain/generateGate";
@@ -11,6 +12,7 @@ import { fr } from "@/i18n/fr";
 import { describeIssue } from "@/i18n/issues";
 import { useHuntDraft } from "@/state/huntDraftStore";
 import { Button } from "@/ui/Button";
+import { focusAfterRender } from "@/ui/focus";
 import { IssueList } from "@/ui/IssueList";
 import { LinkButton } from "@/ui/LinkButton";
 import { Pictogram } from "@/ui/Pictogram";
@@ -32,6 +34,8 @@ export function StoryScreen() {
   const startStory = useHuntDraft((s) => s.startStory);
   const network = useNetworkState();
   const palette = usePalette();
+  const firstCardRef = useRef<Text>(null);
+  const readyRef = useRef<View>(null);
   const { provider, busy, error, generateStory, regenerate, refine, stop } = useStoryGeneration();
   if (!hunt) return null;
 
@@ -98,7 +102,14 @@ export function StoryScreen() {
               label={fr.hunt.print}
             />
           ) : (
-            <Button label={fr.story.validateAll} onPress={validateAll} disabled={!hasToReview} />
+            <Button
+              label={fr.story.validateAll}
+              disabled={!hasToReview}
+              onPress={() => {
+                validateAll();
+                focusAfterRender(readyRef);
+              }}
+            />
           )
         ) : undefined
       }
@@ -170,23 +181,27 @@ export function StoryScreen() {
         )
       ) : null}
       {!story && built.ok && busy === null ? (
-        <Button label={fr.story.writeMyself} variant="secondary" onPress={() => startStory(null)} />
+        <Button
+          label={fr.story.writeMyself}
+          variant="secondary"
+          onPress={() => {
+            startStory(null);
+            focusAfterRender(firstCardRef);
+          }}
+        />
       ) : null}
 
-      {error?.kind === "llm" ? (
-        <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
-          <Pictogram name="alert-circle-outline" size={20} color={palette.error} />
-          <Text className="font-body text-body-md text-error flex-1">
-            {fr.ai.errors[error.code]}
-          </Text>
-        </View>
-      ) : error ? (
-        <IssueList messages={error.issues.map(describeIssue)} />
-      ) : null}
+      <IssueList
+        messages={
+          error?.kind === "llm"
+            ? [fr.ai.errors[error.code]]
+            : (error?.issues.map(describeIssue) ?? [])
+        }
+      />
 
       {story ? (
         <View className="gap-4">
-          {card({ kind: "title" }, fr.story.blocks.title)}
+          {card({ kind: "title" }, fr.story.blocks.title, { titleRef: firstCardRef })}
           {card({ kind: "pitch" }, fr.story.blocks.pitch)}
           {story.steps.map((step, index) => {
             const isTreasure = step.targetSpotId === hunt.houseMap.treasureSpotId;
@@ -203,7 +218,7 @@ export function StoryScreen() {
             {fr.story.validateAllHelp}
           </Text>
           {hunt.status === "ready" ? (
-            <View className="gap-2">
+            <View ref={readyRef} tabIndex={-1} className="gap-2">
               <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
                 <Pictogram name="check-circle" size={20} color={palette.success} />
                 <Text className="font-body text-body-md text-success flex-1">{fr.story.ready}</Text>

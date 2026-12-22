@@ -93,6 +93,7 @@ export function BuilderSteps({ hunt, step }: { hunt: Hunt; step: number }) {
               <View
                 key={item.name}
                 accessible
+                role="group"
                 accessibilityLabel={item.label}
                 aria-current={current ? "step" : undefined}
                 className={box}

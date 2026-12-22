@@ -3,6 +3,7 @@ import { createContext, type PropsWithChildren, type ReactNode, useContext } fro
 import { ScrollView, Text, View } from "react-native";
 import { type Edge, SafeAreaView } from "react-native-safe-area-context";
 import { IconButton } from "./IconButton";
+import { PageTitle } from "./PageTitle";
 import { StickyActionBar } from "./StickyActionBar";
 
 type ScreenProps = {
@@ -32,7 +33,13 @@ export function Screen({
   const inBuilder = useContext(BuilderChromeContext);
   const router = useRouter();
   return (
-    <SafeAreaView edges={inBuilder ? BUILDER_EDGES : ALL_EDGES} className="bg-surface flex-1">
+    <SafeAreaView
+      role="main"
+      edges={inBuilder ? BUILDER_EDGES : ALL_EDGES}
+      className="bg-surface flex-1"
+    >
+      {/* Under the builder the visible title, and so the page title, belong to its header. */}
+      {inBuilder ? null : <PageTitle title={title} />}
       {inBuilder ? null : (
         <View className="border-outline bg-surface-container border-b-2 px-6 py-4">
           <View className="mx-auto w-full max-w-3xl flex-row items-center justify-between gap-3">

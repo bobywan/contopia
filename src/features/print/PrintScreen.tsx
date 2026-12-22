@@ -101,6 +101,7 @@ export function PrintScreen() {
         <View className="gap-2">
           <Text
             accessibilityRole="header"
+            aria-level={2}
             className="font-headline text-headline-md text-on-surface"
           >
             {parts.cards ? fr.print.previewTitle : fr.print.previewDiplomaTitle}

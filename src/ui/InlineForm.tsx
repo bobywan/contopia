@@ -9,6 +9,7 @@ type InlineFormProps = {
   onSubmit: (value: string) => void;
   onChange?: (value: string) => void;
   initialValue?: string;
+  autoFocus?: boolean;
 };
 
 /** One-line text entry with its own submit button; clears itself after submitting. */
@@ -18,6 +19,7 @@ export function InlineForm({
   onSubmit,
   onChange,
   initialValue = "",
+  autoFocus = false,
 }: InlineFormProps) {
   const palette = usePalette();
   const [value, setValue] = useState(initialValue);
@@ -31,6 +33,7 @@ export function InlineForm({
   return (
     <View className="flex-row items-center gap-2">
       <TextInput
+        autoFocus={autoFocus}
         accessibilityLabel={placeholder}
         placeholder={placeholder}
         placeholderTextColor={palette.onSurfaceVariant}

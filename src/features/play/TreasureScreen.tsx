@@ -1,13 +1,16 @@
+import type { Ref } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fr } from "@/i18n/fr";
 import { Button } from "@/ui/Button";
 import { IssueList } from "@/ui/IssueList";
+import { PageTitle } from "@/ui/PageTitle";
 import { Pictogram } from "@/ui/Pictogram";
 import { usePalette } from "@/ui/theme";
 import { UniverseMotifFiller } from "@/ui/UniverseMotif";
 
 type Props = {
+  titleRef: Ref<Text>;
   total: number;
   conclusion: string;
   hidingSpot: string;
@@ -17,6 +20,7 @@ type Props = {
 };
 
 export function TreasureScreen({
+  titleRef,
   total,
   conclusion,
   hidingSpot,
@@ -26,7 +30,8 @@ export function TreasureScreen({
 }: Props) {
   const palette = usePalette();
   return (
-    <SafeAreaView className="bg-accent flex-1">
+    <SafeAreaView role="main" className="bg-accent flex-1">
+      <PageTitle title={fr.hunt.play} />
       <ScrollView contentContainerClassName="grow p-6">
         <View className="mx-auto w-full max-w-md grow">
           <View className="border-outline bg-surface-container self-center rounded-full border-2 px-4 py-1">
@@ -44,6 +49,8 @@ export function TreasureScreen({
             </View>
             <View className="gap-2">
               <Text
+                ref={titleRef}
+                tabIndex={-1}
                 accessibilityRole="header"
                 className="font-display text-display-lg-mobile text-on-accent text-center"
               >
@@ -64,11 +71,9 @@ export function TreasureScreen({
           <View className="min-h-8 flex-1" />
 
           <View className="gap-2">
-            {saveFailed ? (
-              <View className="rounded-card bg-surface-container p-4">
-                <IssueList messages={[fr.play.saveFailed]} />
-              </View>
-            ) : null}
+            <View className={saveFailed ? "rounded-card bg-surface-container p-4" : "absolute"}>
+              <IssueList messages={saveFailed ? [fr.play.saveFailed] : []} />
+            </View>
             <Button label={fr.play.end} onPress={onEnd} />
             <Button label={fr.play.replay} variant="secondary" onPress={onReplay} />
           </View>

@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 import Animated, {
+  Easing,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  withSpring,
+  withTiming,
 } from "react-native-reanimated";
 import { Pictogram } from "./Pictogram";
 import { usePalette } from "./theme";
@@ -19,7 +20,7 @@ type ChoiceCardProps = {
   universe?: string;
 };
 
-/** A toggle button (not a radio): react-native-web only lets Space press buttons. The selection bounce is skipped when the system asks for reduced motion (the selected look stays). */
+/** A toggle button (not a radio): react-native-web only lets Space press buttons. The selection growth is skipped when the system asks for reduced motion (the selected look stays). */
 export function ChoiceCard({ universe, ...props }: ChoiceCardProps) {
   return (
     <View className="w-[47%]">
@@ -35,7 +36,9 @@ function Tile({ label, pictogram, selected, onPress }: Omit<ChoiceCardProps, "un
   const reduceMotion = useReducedMotion();
   const scale = useSharedValue(1);
   useEffect(() => {
-    scale.value = reduceMotion ? 1 : withSpring(selected ? 1.04 : 1, { damping: 12 });
+    scale.value = reduceMotion
+      ? 1
+      : withTiming(selected ? 1.04 : 1, { duration: 150, easing: Easing.out(Easing.quad) });
   }, [selected, reduceMotion, scale]);
   const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
