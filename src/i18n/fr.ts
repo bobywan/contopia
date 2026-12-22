@@ -4,7 +4,8 @@ export const fr = {
     pageTitle: (title: string) => (title === "Contopia" ? title : `${title} · Contopia`),
   },
   home: {
-    title: "Mes chasses au trésor",
+    title: "Mes chasses",
+    count: (count: number) => `${count} chasse${count > 1 ? "s" : ""}`,
     loading: "Chargement des chasses…",
     emptyTitle: "Prêt pour la première chasse ?",
     emptyBody:
@@ -16,9 +17,18 @@ export const fr = {
     settings: "Réglages",
     untitled: "Chasse sans titre",
     open: "Ouvrir",
+    launch: "Lancer",
+    // Drafts open on their first unfinished step.
+    resume: {
+      setup: "Compléter l’univers",
+      map: "Compléter la maison",
+      story: "Continuer l’histoire",
+    },
+    print: "Kit à imprimer :",
     export: "Exporter",
     stepCount: (count: number) => `${count} étape${count > 1 ? "s" : ""}`,
     status: { draft: "Brouillon", ready: "Prête à jouer" },
+    draftProgress: (step: number, total: number) => `Brouillon · ${step}/${total}`,
     updatedOn: (date: string) => `modifiée le ${date}`,
     loadError: "Impossible de lire la liste des chasses.",
     createError: "Impossible de créer la chasse.",

@@ -1,3 +1,4 @@
+import { completedStepCount } from "./builderSteps";
 import { SETUP_CATALOG } from "./catalog/setupOptions";
 import { heroAddress, substituteHero } from "./heroToken";
 import type { Hunt, HuntSummary, Id, IsoDateTime } from "./types";
@@ -45,6 +46,7 @@ export function summarizeHunt(hunt: Hunt): HuntSummary {
     ageBand: hunt.setup.ageBand,
     themeId: hunt.setup.theme?.kind === "catalog" ? hunt.setup.theme.optionId : null,
     stepCount: hunt.route.length,
+    completedSteps: completedStepCount(hunt),
     updatedAt: hunt.updatedAt,
   };
 }

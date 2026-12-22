@@ -24,6 +24,12 @@ describe("summarizeHunt", () => {
 });
 
 describe("huntSummarySchema", () => {
+  it("still reads a summary saved before completedSteps existed", () => {
+    const { completedSteps, ...old } = summarizeHunt(buildHunt());
+    expect(completedSteps).toBe(2);
+    expect(huntSummarySchema.parse(old).completedSteps).toBeNull();
+  });
+
   it("still reads a summary saved before themeId existed", () => {
     const { themeId: _themeId, ...old } = summarizeHunt(buildHunt());
     expect(huntSummarySchema.parse(old).themeId).toBeNull();
