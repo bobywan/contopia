@@ -16,6 +16,7 @@ import { IssueList } from "@/ui/IssueList";
 import { LinkButton } from "@/ui/LinkButton";
 import { Screen } from "@/ui/Screen";
 import { Section } from "@/ui/Section";
+import { UniverseMotif } from "@/ui/UniverseMotif";
 
 const PART_KEYS: readonly (keyof PrintParts)[] = ["cards", "roadmap", "diploma", "alignment"];
 
@@ -110,7 +111,12 @@ export function PrintScreen() {
             </Text>
           ) : null}
           <View className="rounded-card border-outline bg-surface-container gap-3 border-2 border-b-4 p-4">
-            <Text className="font-title text-title-md text-on-surface">{preview.title}</Text>
+            <View className="flex-row items-center gap-3">
+              <Text className="font-title text-title-md text-on-surface flex-1">
+                {preview.title}
+              </Text>
+              <UniverseMotif className="h-12 w-12" />
+            </View>
             <View className="-m-1 flex-row flex-wrap">
               {parts.cards
                 ? preview.cards.map((card) => (

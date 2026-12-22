@@ -7,6 +7,7 @@ import { fr } from "@/i18n/fr";
 import { Pictogram } from "@/ui/Pictogram";
 import { StickyActionBar } from "@/ui/StickyActionBar";
 import { usePalette } from "@/ui/theme";
+import { UniverseMotifFiller } from "@/ui/UniverseMotif";
 
 type Props = {
   hunt: Hunt;
@@ -58,8 +59,11 @@ export function PlayFrame({
           {progress}
         </View>
       </SafeAreaView>
-      <ScrollView key={scrollKey} className="flex-1" contentContainerClassName="p-4">
-        <View className="mx-auto w-full max-w-3xl gap-6">{children}</View>
+      <ScrollView key={scrollKey} className="flex-1" contentContainerClassName="grow p-4">
+        <View className="mx-auto w-full max-w-3xl grow">
+          <View className="gap-6">{children}</View>
+          <UniverseMotifFiller />
+        </View>
       </ScrollView>
       {action ? <StickyActionBar>{action}</StickyActionBar> : null}
     </SafeAreaView>
