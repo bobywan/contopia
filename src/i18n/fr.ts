@@ -127,6 +127,7 @@ export const fr = {
     goSetup: "Compléter l’univers",
     goMap: "Compléter la maison",
     generate: "Écrire l’histoire",
+    writeMyself: "Écrire moi-même",
     generateMissing: "Écrire les textes manquants",
     writing: (received: number, total: number) => `Écriture en cours… ${received} / ${total}`,
     stop: "Arrêter",

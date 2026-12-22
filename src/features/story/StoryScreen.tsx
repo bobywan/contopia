@@ -29,6 +29,7 @@ export function StoryScreen() {
   const hunt = useHuntDraft((s) => s.hunt);
   const moveStep = useHuntDraft((s) => s.moveStep);
   const validateAll = useHuntDraft((s) => s.validateAll);
+  const startStory = useHuntDraft((s) => s.startStory);
   const network = useNetworkState();
   const palette = usePalette();
   const { provider, busy, error, generateStory, regenerate, refine, stop } = useStoryGeneration();
@@ -167,6 +168,9 @@ export function StoryScreen() {
             disabled={gate === "disabled"}
           />
         )
+      ) : null}
+      {!story && built.ok && busy === null ? (
+        <Button label={fr.story.writeMyself} variant="secondary" onPress={() => startStory(null)} />
       ) : null}
 
       {error?.kind === "llm" ? (

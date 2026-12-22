@@ -43,6 +43,20 @@ describe("startStory", () => {
   });
 });
 
+describe("story written by hand", () => {
+  it("starts without a generation and keeps parent texts when the model fills the rest", () => {
+    let hunt = startStory(buildHunt(3), null, NOW);
+    expect(story(hunt).generation).toBeNull();
+    hunt = editBlock(hunt, { kind: "title", text: "Mon titre" }, null, NOW);
+    hunt = startStory(hunt, GENERATION, LATER);
+    hunt = applyGenerated(hunt, { kind: "title", text: "Titre IA" }, LATER);
+    hunt = applyGenerated(hunt, { kind: "pitch", text: "Texte IA" }, LATER);
+    expect(story(hunt).title.text).toBe("Mon titre");
+    expect(story(hunt).pitch.text).toBe("Texte IA");
+    expect(story(validateAll(hunt, LATER)).title.status).toBe("validated");
+  });
+});
+
 describe("applyGenerated", () => {
   it("fills a pending block without keeping an empty version", () => {
     const hunt = startStory(buildHunt(3), GENERATION, NOW);
