@@ -1,7 +1,7 @@
 export const fr = {
   app: {
     name: "Contopia",
-    pageTitle: (title: string) => `${title} · Contopia`,
+    pageTitle: (title: string) => (title === "Contopia" ? title : `${title} · Contopia`),
   },
   home: {
     title: "Mes chasses au trésor",
@@ -140,6 +140,10 @@ export const fr = {
     goMap: "Compléter la maison",
     generate: "Écrire l’histoire",
     writeMyself: "Écrire moi-même",
+    remaining: (count: number) =>
+      count === 1
+        ? "Il reste 1 texte à écrire ou à valider."
+        : `Il reste ${count} textes à écrire ou à valider.`,
     generateMissing: "Écrire les textes manquants",
     writing: (received: number, total: number) => `Écriture en cours… ${received} / ${total}`,
     stop: "Arrêter",
@@ -363,7 +367,7 @@ export const fr = {
     rememberHelp: "Sinon, elle est oubliée à la fermeture de l’application.",
     dataTitle: "Ce qui est envoyé à l’IA",
     dataSent:
-      "Seulement l’univers, les personnages, la quête, le ton, la tranche d’âge et les noms des pièces et cachettes du parcours. Jamais le prénom de l’enfant, tes notes ni le reste de la maison.",
+      "Seulement l’univers, les personnages, la quête, le ton, la tranche d’âge et les noms des pièces et cachettes du parcours. Si tu fais réécrire un passage, ta demande et les textes de l’histoire utiles à cette réécriture partent aussi. Jamais le prénom de l’enfant, tes notes ni le reste de la maison.",
     notices: {
       gemini:
         "Compte Google, 18 ans ou plus. En France et dans l’EEE, Google demande un projet avec facturation activée pour une appli : tes textes ne servent alors pas à entraîner leurs modèles (conservation limitée pour la sécurité). Hors EEE, l’offre gratuite sans facturation peut servir à améliorer les produits Google.",

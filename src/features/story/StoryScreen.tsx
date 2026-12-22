@@ -35,7 +35,7 @@ export function StoryScreen() {
   const network = useNetworkState();
   const palette = usePalette();
   const firstCardRef = useRef<Text>(null);
-  const readyRef = useRef<View>(null);
+  const outcomeRef = useRef<View>(null);
   const { provider, busy, error, generateStory, regenerate, refine, stop } = useStoryGeneration();
   if (!hunt) return null;
 
@@ -61,11 +61,11 @@ export function StoryScreen() {
   const missing = story ? emptyBlocks(hunt).length : 0;
   const total = 3 + hunt.route.length;
   const lastMovable = hunt.route.length - 2;
-  const hasToReview = story
-    ? [story.title, story.pitch, story.conclusion, ...story.steps].some(
-        (b) => !isBlockEmpty(b) && (b.status === "generated" || b.status === "edited"),
-      )
-    : false;
+  const blocks = story ? [story.title, story.pitch, story.conclusion, ...story.steps] : [];
+  const hasToReview = blocks.some(
+    (b) => !isBlockEmpty(b) && (b.status === "generated" || b.status === "edited"),
+  );
+  const remaining = blocks.filter((b) => b.status !== "validated").length;
 
   const card = (
     ref: BlockRef,
@@ -107,7 +107,7 @@ export function StoryScreen() {
               disabled={!hasToReview}
               onPress={() => {
                 validateAll();
-                focusAfterRender(readyRef);
+                focusAfterRender(outcomeRef);
               }}
             />
           )
@@ -218,7 +218,7 @@ export function StoryScreen() {
             {fr.story.validateAllHelp}
           </Text>
           {hunt.status === "ready" ? (
-            <View ref={readyRef} tabIndex={-1} className="gap-2">
+            <View ref={outcomeRef} tabIndex={-1} className="gap-2">
               <View accessibilityLiveRegion="polite" className="flex-row items-start gap-2">
                 <Pictogram name="check-circle" size={20} color={palette.success} />
                 <Text className="font-body text-body-md text-success flex-1">{fr.story.ready}</Text>
@@ -227,6 +227,12 @@ export function StoryScreen() {
                 href={{ pathname: "/hunt/[huntId]/play", params: { huntId: hunt.id } }}
                 label={fr.story.play}
               />
+            </View>
+          ) : remaining > 0 ? (
+            <View ref={outcomeRef} tabIndex={-1} accessible>
+              <Text className="font-title text-title-md text-on-surface">
+                {fr.story.remaining(remaining)}
+              </Text>
             </View>
           ) : null}
         </View>

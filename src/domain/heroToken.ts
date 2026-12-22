@@ -10,7 +10,14 @@ export function heroAddress(hunt: Hunt, catalog: readonly CatalogOption[]): stri
 
 const HERO_PATTERN = /\[\[\s*hero\s*\]\]/gi;
 
-const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/** Ignores case, accents, and which apostrophe, hyphen or space is typed ("Anne-Lise", "anne lise"). */
+export const fold = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[‘’ʼ`´]/g, "'")
+    .replace(/[\p{Pd}\s]/gu, " ")
+    .toLowerCase();
 const isLetter = (char: string | undefined) => char !== undefined && /\p{L}/u.test(char);
 
 /**

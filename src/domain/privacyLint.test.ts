@@ -20,6 +20,7 @@ describe("lintPrivacy", () => {
   it("flags the child's first name regardless of case and accents", () => {
     expect(codes("La chambre de Zoé", "Zoe")).toEqual(["privacy.firstName"]);
     expect(codes("la chambre de ZOÉ", "Zoé")).toEqual(["privacy.firstName"]);
+    expect(codes("la chambre d’Anne Lise", "Anne-Lise")).toEqual(["privacy.firstName"]);
   });
 
   it("matches whole words only", () => {

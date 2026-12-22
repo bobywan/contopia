@@ -43,6 +43,20 @@ describe("renderPrintKit", () => {
     expect(roadmap).toContain("Indice 3 : Sur l&#39;étagère.");
   });
 
+  it("leaves out the hints and the answer the parent did not write", () => {
+    const step = buildStep("spot-1", { answer: "" });
+    step.hints[0].text = "";
+    step.hints[2].text = " ";
+    const partial = {
+      ...hunt,
+      story: hunt.story && { ...hunt.story, steps: [step] },
+      route: ["spot-1"],
+    };
+    const html = renderPrintKit(partial, CATALOG, only("roadmap"));
+    expect(html.match(/Indice \d/g)).toEqual(["Indice 1"]);
+    expect(html).not.toContain("Réponse :");
+  });
+
   it("substitutes the hero and escapes parent text", () => {
     const risky = {
       ...hunt,

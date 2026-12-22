@@ -142,6 +142,8 @@ export function AiProviderScreen() {
         <Pressable
           accessibilityRole="button"
           aria-pressed={remember}
+          // React Native has no aria-pressed: this is what VoiceOver and TalkBack read.
+          accessibilityState={{ selected: remember }}
           accessibilityLabel={fr.ai.remember}
           onPress={() => setRemember(!remember)}
           className="min-h-12 flex-row items-center gap-3 active:opacity-80"

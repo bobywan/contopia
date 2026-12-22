@@ -2,6 +2,7 @@ import { Link } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { THEMES } from "@/domain/catalog/setupOptions";
+import { substituteHero } from "@/domain/heroToken";
 import type { HuntSummary } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { Button } from "@/ui/Button";
@@ -34,6 +35,7 @@ function SettingsLink() {
 function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void }) {
   const icon = THEMES.find((t) => t.id === hunt.themeId)?.illustrationId ?? null;
   const ready = hunt.status === "ready";
+  const title = substituteHero(hunt.title, null, fr.story.heroFallback) || fr.home.untitled;
   // Status colors are the same in every universe.
   const palette = usePalette();
   return (
@@ -62,7 +64,7 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
             aria-level={2}
             className="font-headline text-headline-md text-on-surface"
           >
-            {hunt.title || fr.home.untitled}
+            {title}
           </Text>
         </View>
         <UniverseIcon name={icon} />
@@ -91,13 +93,13 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
           <LinkButton
             href={{ pathname: "/hunt/[huntId]/setup", params: { huntId: hunt.id } }}
             label={fr.home.open}
-            a11yLabel={`${fr.home.open} ${hunt.title || fr.home.untitled}`}
+            a11yLabel={`${fr.home.open} ${title}`}
           />
         </View>
         <View className="flex-1">
           <Button
             label={fr.home.export}
-            a11yLabel={`${fr.home.export} ${hunt.title || fr.home.untitled}`}
+            a11yLabel={`${fr.home.export} ${title}`}
             variant="secondary"
             onPress={onExport}
           />
