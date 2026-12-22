@@ -208,6 +208,7 @@ export const fr = {
       `${cards} carte${cards > 1 ? "s" : ""} sur ${pages} page${pages > 1 ? "s" : ""} A4`,
     nothing: "Coche au moins une partie du kit.",
     previewTitle: "Aperçu des cartes à découper",
+    previewDiplomaTitle: "Aperçu du diplôme",
     previewDiploma: "Diplôme",
     beforeTitle: "Avant de commencer",
     beforeText:

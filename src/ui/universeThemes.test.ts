@@ -19,6 +19,7 @@ const pairs = [
   ["on-primary", "primary"],
   ["on-accent", "accent"],
   ["on-surface", "surface-tint"],
+  ["primary", "surface-tint"],
   ["on-header", "header-bg"],
 ] as const;
 

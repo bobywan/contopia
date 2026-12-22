@@ -89,7 +89,6 @@ export function PrintScreen() {
         {PART_KEYS.map((key) => (
           <Chip
             key={key}
-            accessibilityRole="checkbox"
             label={fr.print.parts[key]}
             selected={parts[key]}
             onPress={() => setParts((p) => ({ ...p, [key]: !p[key] }))}
@@ -103,7 +102,7 @@ export function PrintScreen() {
             accessibilityRole="header"
             className="font-headline text-headline-md text-on-surface"
           >
-            {fr.print.previewTitle}
+            {parts.cards ? fr.print.previewTitle : fr.print.previewDiplomaTitle}
           </Text>
           {parts.cards ? (
             <Text className="font-body text-body-md text-on-surface-variant">
