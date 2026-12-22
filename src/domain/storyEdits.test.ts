@@ -10,7 +10,7 @@ import {
   validateBlock,
   writtenHints,
 } from "./storyEdits";
-import type { Hunt, Story } from "./types";
+import { type Hunt, MAX_CONTENT_VERSIONS, type StepContent, type Story } from "./types";
 
 const GENERATION = {
   providerId: "gemini",
@@ -165,15 +165,56 @@ describe("validation", () => {
 });
 
 describe("restorePrevious and markFailed", () => {
-  it("brings back the last version with its origin", () => {
+  it("brings back the last version with its origin and keeps the replaced text", () => {
     const edited = editBlock(buildHunt(3, true), { kind: "title", text: "Mien" }, null, NOW);
     const restored = restorePrevious(edited, { kind: "title" }, LATER);
     expect(story(restored).title).toMatchObject({
       text: "Le trésor du salon",
       status: "generated",
       origin: "model",
-      previousVersions: [],
+      previousVersions: [{ value: "Mien", origin: "parent", createdAt: NOW }],
     });
+  });
+
+  it("goes through every kept version before coming back to the replaced text", () => {
+    let hunt = buildHunt(3, true);
+    for (const text of ["A", "B", "C", "D"]) {
+      hunt = editBlock(hunt, { kind: "pitch", text }, null, NOW);
+    }
+    const seen = ["C", "B", "A", "D"].map(() => {
+      hunt = restorePrevious(hunt, { kind: "pitch" }, LATER);
+      expect(story(hunt).pitch.previousVersions).toHaveLength(MAX_CONTENT_VERSIONS);
+      return story(hunt).pitch.text;
+    });
+    expect(seen).toEqual(["C", "B", "A", "D"]);
+  });
+
+  it("keeps the whole replaced step, even when only a hint is written", () => {
+    const ref = { kind: "step", index: 0 } as const;
+    const base = buildStepContent();
+    const [first, second, third] = base.hints;
+    const content: StepContent = {
+      ...base,
+      riddle: "",
+      answer: "",
+      hints: [
+        { ...first, text: "Sous le lit" },
+        { ...second, text: "" },
+        { ...third, text: "" },
+      ],
+    };
+    const edited = editBlock(buildHunt(3, true), { ...ref, content }, null, NOW);
+    const failed = markFailed(edited, ref, "offline", NOW);
+    const restored = restorePrevious(failed, ref, LATER);
+    expect(story(restored).steps[0]?.previousVersions).toEqual([
+      { value: content, origin: "parent", createdAt: NOW },
+    ]);
+  });
+
+  it("does not keep an empty text", () => {
+    const edited = editBlock(buildHunt(3, true), { kind: "title", text: " " }, null, NOW);
+    const restored = restorePrevious(edited, { kind: "title" }, LATER);
+    expect(story(restored).title.previousVersions).toEqual([]);
   });
 
   it("records a failure on an empty block only", () => {
