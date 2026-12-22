@@ -201,6 +201,8 @@ export interface HuntSummary {
   /** Catalog theme id (tints the home card); null for a custom or missing theme. */
   themeId: Id | null;
   stepCount: number;
+  /** Finished builder steps, in order; null for a summary saved before this field existed. */
+  completedSteps: number | null;
   updatedAt: IsoDateTime;
 }
 

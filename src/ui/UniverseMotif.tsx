@@ -29,13 +29,10 @@ export function UniverseMotif({ className }: { className: string }) {
 const FILLER_MOTIF = 96;
 
 /** Fills the height a screen leaves empty. The motif is out of flow: in flow, it would hold the space open and never go away. */
-export function UniverseMotifFiller({ className = "" }: { className?: string }) {
+export function UniverseMotifFiller() {
   const [fits, setFits] = useState(false);
   return (
-    <View
-      className={`flex-1 ${className}`}
-      onLayout={(e) => setFits(e.nativeEvent.layout.height >= FILLER_MOTIF)}
-    >
+    <View className="flex-1" onLayout={(e) => setFits(e.nativeEvent.layout.height >= FILLER_MOTIF)}>
       {fits ? <UniverseMotif className="absolute right-0 bottom-0 h-24 w-24" /> : null}
     </View>
   );

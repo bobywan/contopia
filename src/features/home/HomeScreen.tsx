@@ -1,11 +1,13 @@
-import { Link } from "expo-router";
+import { type Href, Link } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
+import { BUILDER_STEPS } from "@/domain/builderSteps";
 import { THEMES } from "@/domain/catalog/setupOptions";
 import { substituteHero } from "@/domain/heroToken";
 import type { HuntSummary } from "@/domain/types";
 import { fr } from "@/i18n/fr";
 import { Button } from "@/ui/Button";
+import { IconButton } from "@/ui/IconButton";
 import { LinkButton } from "@/ui/LinkButton";
 import { Pictogram } from "@/ui/Pictogram";
 import { Screen } from "@/ui/Screen";
@@ -16,19 +18,56 @@ import { useHuntLibrary } from "./useHuntLibrary";
 
 const pill = "text-label-md font-label rounded-full px-3 py-1";
 
-function SettingsLink() {
+function IconLink({ href, icon, label }: { href: Href; icon: string; label: string }) {
   const palette = usePalette();
   return (
-    <Link href="/settings" asChild>
+    <Link href={href} asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={fr.home.settings}
+        accessibilityLabel={label}
         className="border-outline bg-surface-container h-12 w-12 items-center justify-center rounded-full border-2 active:opacity-80"
       >
-        <Pictogram name="cog-outline" size={24} color={palette.onSurface} />
+        <Pictogram name={icon} size={24} color={palette.onSurface} />
       </Pressable>
     </Link>
   );
+}
+
+function Brand() {
+  const palette = usePalette();
+  return (
+    <View className="flex-1 flex-row items-center gap-3">
+      <View className="border-outline bg-accent h-11 w-11 items-center justify-center rounded-full border-2">
+        <Pictogram name="compass" size={28} color={palette.onAccent} />
+      </View>
+      <Text className="font-display text-headline-md text-on-surface">Contopia</Text>
+    </View>
+  );
+}
+
+/** Where the card's main button leads: the game when ready, else the first unfinished step. */
+function mainAction({ id, status, completedSteps }: HuntSummary) {
+  const params = { huntId: id };
+  if (status === "ready") {
+    return {
+      href: { pathname: "/hunt/[huntId]/play", params },
+      label: fr.home.launch,
+      icon: "play",
+    } as const;
+  }
+  const step = completedSteps === null ? undefined : BUILDER_STEPS[completedSteps];
+  if (step === "map" || step === "story") {
+    return {
+      href: { pathname: `/hunt/[huntId]/${step}`, params },
+      label: fr.home.resume[step],
+      icon: step === "map" ? "home-outline" : "book-open-variant",
+    } as const;
+  }
+  return {
+    href: { pathname: "/hunt/[huntId]/setup", params },
+    label: step ? fr.home.resume.setup : fr.home.open,
+    icon: "compass-outline",
+  } as const;
 }
 
 /** Card tinted with the hunt's universe; the rest of the page stays neutral. */
@@ -36,6 +75,7 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
   const icon = THEMES.find((t) => t.id === hunt.themeId)?.illustrationId ?? null;
   const ready = hunt.status === "ready";
   const title = substituteHero(hunt.title, null, fr.story.heroFallback) || fr.home.untitled;
+  const main = mainAction(hunt);
   // Status colors are the same in every universe.
   const palette = usePalette();
   return (
@@ -56,7 +96,9 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
             <Text
               className={`font-label text-label-md ${ready ? "text-on-success" : "text-on-warning-container"}`}
             >
-              {fr.home.status[hunt.status]}
+              {ready || hunt.completedSteps === null
+                ? fr.home.status[hunt.status]
+                : fr.home.draftProgress(hunt.completedSteps + 1, BUILDER_STEPS.length)}
             </Text>
           </View>
           <Text
@@ -88,22 +130,23 @@ function HuntCard({ hunt, onExport }: { hunt: HuntSummary; onExport: () => void 
         </View>
         <UniverseMotif className="h-16 w-16" />
       </View>
-      <View className="flex-row gap-3">
+      <View className="flex-row items-center gap-3">
         <View className="flex-1">
           <LinkButton
-            href={{ pathname: "/hunt/[huntId]/setup", params: { huntId: hunt.id } }}
-            label={fr.home.open}
-            a11yLabel={`${fr.home.open} ${title}`}
+            href={main.href}
+            label={main.label}
+            icon={main.icon}
+            a11yLabel={`${main.label} ${title}`}
           />
         </View>
-        <View className="flex-1">
-          <Button
-            label={fr.home.export}
-            a11yLabel={`${fr.home.export} ${title}`}
-            variant="secondary"
-            onPress={onExport}
+        {ready ? (
+          <IconLink
+            href={{ pathname: "/hunt/[huntId]/print", params: { huntId: hunt.id } }}
+            icon="printer-outline"
+            label={`${fr.home.print} ${title}`}
           />
-        </View>
+        ) : null}
+        <IconButton icon="download" label={`${fr.home.export} ${title}`} onPress={onExport} />
       </View>
     </UniverseTheme>
   );
@@ -128,7 +171,6 @@ function EmptyHome({ onCreate, onImport }: { onCreate: () => void; onImport: () 
       <View className="max-w-xs items-center gap-2">
         <Text
           accessibilityRole="header"
-          aria-level={2}
           className="font-display text-display-lg-mobile text-on-surface text-center"
         >
           {fr.home.emptyTitle}
@@ -159,13 +201,29 @@ export function HomeScreen({ banner }: { banner?: ReactNode }) {
   return (
     <Screen
       title={fr.home.title}
-      headerAction={<SettingsLink />}
+      brand={<Brand />}
+      headerAction={<IconLink href="/settings" icon="cog-outline" label={fr.home.settings} />}
       action={
         hunts && !empty ? (
           <Button label={fr.home.newHunt} icon="plus-circle" onPress={() => void createHunt()} />
         ) : undefined
       }
     >
+      {empty ? null : (
+        <View className="flex-row flex-wrap items-center justify-between gap-2">
+          <Text
+            accessibilityRole="header"
+            className="font-display text-display-lg-mobile text-on-surface"
+          >
+            {fr.home.title}
+          </Text>
+          {hunts ? (
+            <Text className={`${pill} bg-surface-container-low text-on-surface`}>
+              {fr.home.count(hunts.length)}
+            </Text>
+          ) : null}
+        </View>
+      )}
       {banner}
 
       {notice ? (

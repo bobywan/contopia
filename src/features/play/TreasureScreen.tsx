@@ -7,7 +7,6 @@ import { IssueList } from "@/ui/IssueList";
 import { PageTitle } from "@/ui/PageTitle";
 import { Pictogram } from "@/ui/Pictogram";
 import { usePalette } from "@/ui/theme";
-import { UniverseMotifFiller } from "@/ui/UniverseMotif";
 
 type Props = {
   titleRef: Ref<Text>;
@@ -41,7 +40,7 @@ export function TreasureScreen({
           </View>
 
           {/* The two spacers (at least 32 px) centre the middle block. */}
-          <UniverseMotifFiller className="min-h-8" />
+          <View className="min-h-8 flex-1" />
 
           <View className="gap-6">
             <View className="rounded-card border-outline bg-surface-container h-36 w-36 items-center justify-center self-center border-2 border-b-4">

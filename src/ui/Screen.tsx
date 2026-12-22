@@ -8,6 +8,8 @@ import { StickyActionBar } from "./StickyActionBar";
 
 type ScreenProps = {
   title: string;
+  /** Replaces the title in the top bar; the page then draws its own first-level heading. */
+  brand?: ReactNode;
   /** Primary action(s), pinned under the scroll area. */
   action?: ReactNode;
   /** Small control at the right of the top bar (e.g. a settings link). */
@@ -27,6 +29,7 @@ export const BuilderChromeContext = createContext(false);
 /** Neutral top bar (never universe-themed) above a centered, scrollable content column. */
 export function Screen({
   title,
+  brand,
   action,
   headerAction,
   back,
@@ -54,12 +57,14 @@ export function Screen({
                 onPress={() => router.dismissTo(back.href)}
               />
             ) : null}
-            <Text
-              accessibilityRole="header"
-              className="font-display text-display-lg-mobile md:text-display-lg text-on-surface flex-1"
-            >
-              {title}
-            </Text>
+            {brand ?? (
+              <Text
+                accessibilityRole="header"
+                className="font-display text-display-lg-mobile md:text-display-lg text-on-surface flex-1"
+              >
+                {title}
+              </Text>
+            )}
             {headerAction}
           </View>
         </View>

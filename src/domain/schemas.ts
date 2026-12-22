@@ -148,6 +148,7 @@ export const huntSummarySchema = z.object({
   // catch: summaries saved before this field existed stay readable.
   themeId: id.nullable().catch(null),
   stepCount: z.int().nonnegative(),
+  completedSteps: z.int().nonnegative().nullable().catch(null),
   updatedAt: isoDateTime,
 });
 
